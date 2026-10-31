@@ -1,0 +1,15 @@
+{
+  "CostWorkbookSha256": "afa58bdde79a6e2dd3ef589bb2aa145313a1cf1a9c2f9d3d60a66d2991c2b37e",
+  "RegistrySha256": "b4f45f8263ff701be2083ac17191b0309a5a3e22c89f95516f4db0396f85485b",
+  "PricedFromWorkbook": [
+    2,
+    220
+  ],
+  "ProvisionalLevels": [
+    221,
+    250
+  ],
+  "Policy": "2026-10-31: owner authorized extrapolation. Ceil(cost220 * growth^(L-220)); shards/fragments growth = (48/8)^(1/49), badges growth = (900/500)^(1/49), measured over levels151..200. Plateau201..220 excluded.",
+  "ShardGrowth": "1.037243298919182506718944439166139178335",
+  "BadgeGrowth": "1.012067882538102339256992853190422638502"
+}

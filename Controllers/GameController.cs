@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using AncientServer.Data;
 using AncientServer.Models;
 using AncientServer.Models.DTOs;
+using AncientServer.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -79,7 +80,13 @@ namespace AncientServer.Controllers
                    IsOverlappingWithSettlements(x, z, city.Settlements, minDist);
         }
 
-        private static void RespawnMine(City city, Mine oldMine)
+        /// <summary>
+        /// Заменить выработанную шахту новой. Вызывается после того, как остаток стал нулевым.
+        /// Возвращает новую шахту: вызывающий код обязан сообщить её Id в ответе (BASELINE.md, GAME-004).
+        /// Внутренний метод, чтобы порядок замены и Id новой шахты можно было проверить тестами
+        /// без базы данных.
+        /// </summary>
+        internal static Mine RespawnMine(City city, Mine oldMine)
         {
             city.Mines.Remove(oldMine);
             float newX, newZ;
@@ -93,7 +100,7 @@ namespace AncientServer.Controllers
             } while (IsTooCloseToCenter(newX, newZ, CENTER_RADIUS) ||
                      IsOverlappingWithAll(newX, newZ, city, MIN_DISTANCE));
 
-            city.Mines.Add(new Mine
+            var newMine = new Mine
             {
                 Id = Guid.NewGuid().ToString(),
                 Type = oldMine.Type,
@@ -101,7 +108,10 @@ namespace AncientServer.Controllers
                 LocalZ = newZ,
                 Amount = oldMine.MaxAmount,
                 MaxAmount = oldMine.MaxAmount
-            });
+            };
+
+            city.Mines.Add(newMine);
+            return newMine;
         }
 
         // ========== СИСТЕМНЫЕ МЕТОДЫ ==========
@@ -332,53 +342,121 @@ namespace AncientServer.Controllers
             if (string.IsNullOrEmpty(playerId))
                 return Unauthorized(new { error = "Токен не содержит playerId" });
 
-            var player = await _context.Players.FindAsync(playerId);
+            // Количество добычи должно быть задано и положительно. Проверка идёт
+            // до любого чтения/сохранения БД, чтобы некорректный запрос не менял
+            // ни игрока, ни шахту.
+            if (request == null || !request.Amount.HasValue || request.Amount.Value <= 0)
+                return BadRequest(new { error = "Количество добычи должно быть положительным" });
+
+            return await GatherMineAtomicAsync(playerId, mineId, request.Amount.Value);
+        }
+
+        /// <summary>
+        /// Один сбор из шахты, защищённый от конкурентных запросов (S13). Шахты хранятся
+        /// в JSONB-колонке <c>Cities.Mines</c>, поэтому EF не может обновить одну шахту
+        /// частично: читается и записывается весь массив. Чтобы два одновременных запроса
+        /// (в том числе из разных процессов сервера) не выдали ресурс дважды и не затёрли
+        /// обновление друг друга, порядок такой:
+        /// <list type="number">
+        /// <item>поиск города и игрока без блокировки — только проверки 404;</item>
+        /// <item>открытие транзакции;</item>
+        /// <item><c>FOR UPDATE</c> по строке города, затем по строке игрока — блокировка в БД,
+        /// а не в памяти процесса;</item>
+        /// <item>повторное чтение города и игрока уже под блокировкой, поэтому расчёт идёт
+        /// по актуальному остатку шахты;</item>
+        /// <item>один <c>SaveChanges</c> на шахту и игрока и явный <c>Commit</c>. Любая ошибка
+        /// сохранения откатывает обе стороны, а не только одну.</item>
+        /// </list>
+        /// При раннем выходе (404/400) транзакция закрывается без Commit и тоже откатывается.
+        /// Внутренний метод, чтобы конкурентные сценарии проверялись тестами без HTTP.
+        /// </summary>
+        internal async Task<IActionResult> GatherMineAtomicAsync(string playerId, string mineId, int requested)
+        {
+            // Предварительные проверки вне транзакции: они не меняют данные и нужны только
+            // для прежних ответов 404. Актуальность перепроверяется ниже, под блокировкой.
+            var playerExists = await _context.Players.AsNoTracking().AnyAsync(p => p.Id == playerId);
+            if (!playerExists) return NotFound(new { error = "Игрок не найден" });
+
+            var cityId = await GatheringLock.FindCityIdByMineAsync(_context, mineId);
+            if (cityId == null) return NotFound(new { error = "Шахта не найдена" });
+
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+
+            // Блокировки берутся всегда в одном порядке: город → игрок.
+            await GatheringLock.LockCityAsync(_context, cityId.Value);
+            await GatheringLock.LockPlayerAsync(_context, playerId);
+
+            // Сущности читаются заново после блокировки: если другой процесс успел изменить
+            // город, здесь будет его актуальное состояние, а не копия до ожидания.
+            var city = await _context.Cities.FirstOrDefaultAsync(c => c.Id == cityId.Value);
+            if (city == null) return NotFound(new { error = "Шахта не найдена" });
+
+            var player = await _context.Players.FirstOrDefaultAsync(p => p.Id == playerId);
             if (player == null) return NotFound(new { error = "Игрок не найден" });
 
-            var cities = await _context.Cities.ToListAsync();
-            var city = cities.FirstOrDefault(c => c.Mines.Any(m => m.Id == mineId));
-            if (city == null) return NotFound(new { error = "Шахта не найдена" });
             if (player.CityId != city.Id) return BadRequest(new { error = "Вы находитесь не в том городе" });
 
-            var mine = city.Mines.First(m => m.Id == mineId);
+            // Шахта могла быть заменена новой (респавн) другим запросом — тогда её Id уже нет.
+            var mine = city.Mines.FirstOrDefault(m => m.Id == mineId);
+            if (mine == null) return NotFound(new { error = "Шахта не найдена" });
             if (mine.Amount <= 0) return BadRequest(new { error = "Шахта истощена" });
 
-            int gathered = Math.Min(request?.Amount ?? 100, mine.Amount);
-
+            // Арифметика вынесена в чистый расчёт (S11): остаток шахты всегда 0..MaxAmount,
+            // выданное количество не больше остатка, бонус континента сохраняется.
             var continent = await _context.Continents.FindAsync(player.ContinentId);
-            if (continent != null)
-            {
-                if (continent.BonusType == "defense" && mine.Type == "platinum")
-                    gathered = (int)(gathered * 1.1f);
-                else if (continent.BonusType == "speed" && mine.Type == "spirit")
-                    gathered = (int)(gathered * 1.1f);
-            }
+            var outcome = MineGathering.Apply(
+                requested,
+                mine.Amount,
+                mine.MaxAmount,
+                mine.Type,
+                continent?.BonusType);
 
-            mine.Amount -= gathered;
+            mine.Amount = outcome.RemainingAfter;
 
             if (mine.Type == "platinum")
-                player.Platinum += gathered;
+                player.Platinum = MineGathering.AddClamped(player.Platinum, outcome.Gathered);
             else
-                player.SpiritEnergy += gathered;
+                player.SpiritEnergy = MineGathering.AddClamped(player.SpiritEnergy, outcome.Gathered);
 
-            if (mine.Amount <= 0)
-            {
-                RespawnMine(city, mine);
-            }
+            // Выработанная шахта заменяется новой, её Id и остаток уходят в ответ.
+            Mine? respawnedMine = outcome.Respawned ? RespawnMine(city, mine) : null;
 
             _context.Entry(city).Property(c => c.Mines).IsModified = true;
 
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
-            return Ok(new
+            return Ok(BuildGatherResponse(
+                outcome,
+                mine.Type,
+                respawnedMine,
+                player.Platinum,
+                player.SpiritEnergy));
+        }
+
+        /// <summary>
+        /// Ответ на сбор ресурсов. Отдельный внутренний метод, чтобы форму ответа (остаток после
+        /// операции и Id/остаток новой шахты при респавне) можно было проверить тестами без БД.
+        /// Поля прежнего ответа сохранены, новые (<c>respawned</c>, <c>newMineId</c>,
+        /// <c>newMineAmount</c>) добавлены и в обычном сборе равны null/false.
+        /// </summary>
+        internal static object BuildGatherResponse(
+            GatherOutcome outcome,
+            string resourceType,
+            Mine? respawnedMine,
+            int platinum,
+            int spiritEnergy) =>
+            new
             {
                 success = true,
-                gathered = gathered,
-                resourceType = mine.Type,
-                remaining = mine.Amount,
-                playerResources = new { player.Platinum, player.SpiritEnergy }
-            });
-        }
+                gathered = outcome.Gathered,
+                resourceType,
+                remaining = outcome.RemainingAfter,
+                respawned = outcome.Respawned,
+                newMineId = respawnedMine?.Id,
+                newMineAmount = respawnedMine?.Amount,
+                playerResources = new { platinum, spiritEnergy }
+            };
 
         // ========== ГОРОДА ==========
         [HttpGet("cities")]
@@ -406,6 +484,10 @@ namespace AncientServer.Controllers
         [HttpGet("cities/{cityId}")]
         public async Task<IActionResult> GetCity(int cityId)
         {
+            // CODEX-REVIEW: респавн меняет тот же JSONB, что и AttackMob.
+            // Блокируем город ДО чтения, чтобы не затереть параллельный удар.
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+            await GatheringLock.LockCityAsync(_context, cityId);
             var city = await _context.Cities.FindAsync(cityId);
             if (city == null) return NotFound("City not found");
 
@@ -426,6 +508,8 @@ namespace AncientServer.Controllers
                 _context.Entry(city).Property(c => c.MobCamps).IsModified = true;
                 await _context.SaveChangesAsync();
             }
+
+            await transaction.CommitAsync();
 
             return Ok(new
             {
@@ -510,43 +594,23 @@ namespace AncientServer.Controllers
             return Ok(new { continents = result, connections, centerContinentId = 5, timestamp = DateTime.UtcNow });
         }
 
-        // ========== ОПЫТ (ЗАЩИЩЁН JWT) ==========
+        // ========== ОПЫТ: НАЧИСЛЕНИЕ ТОЛЬКО СЕРВЕРОМ ==========
+        /// <summary>
+        /// Прямое начисление опыта клиентом закрыто: любой авторизованный игрок мог
+        /// передать произвольный Amount и начислить себе опыт (B01).
+        /// Опыт начисляется только серверными сценариями: моб, подземелье, промокод.
+        /// Ответ остаётся понятным для старого клиента: 403 + success=false, error, message;
+        /// поля запроса (PlayerId, Amount) больше не читаются.
+        /// </summary>
         [Authorize]
         [HttpPost("gain-experience")]
-        public async Task<IActionResult> GainExperience([FromBody] ExperienceRequest? request)
+        public IActionResult GainExperience([FromBody] ExperienceRequest? request)
         {
-            var playerId = GetPlayerIdFromToken();
-            if (string.IsNullOrEmpty(playerId))
-                return Unauthorized(new { error = "Токен не содержит playerId" });
-
-            var player = await _context.Players.FindAsync(playerId);
-            if (player == null) return NotFound(new { error = "Игрок не найден" });
-            if (request == null || request.Amount <= 0) return BadRequest(new { error = "Опыт должен быть положительным" });
-
-            player.Experience += request.Amount;
-            int levels = 0;
-            int expToNext = 100 + (player.Level - 1) * 50;
-            while (player.Experience >= expToNext)
+            return StatusCode(StatusCodes.Status403Forbidden, new
             {
-                player.Experience -= expToNext;
-                player.Level++;
-                levels++;
-                expToNext = 100 + (player.Level - 1) * 50;
-            }
-            player.LastLogin = DateTime.UtcNow;
-
-            await _context.SaveChangesAsync();
-
-            return Ok(new
-            {
-                success = true,
-                playerId = player.Id,
-                username = player.Username,
-                newLevel = player.Level,
-                levelsGained = levels,
-                currentExperience = player.Experience,
-                experienceToNextLevel = expToNext,
-                canEnterAtlantis = player.Level >= 10
+                success = false,
+                error = "Прямое начисление опыта клиентом отключено",
+                message = "Опыт начисляется только сервером за игровые действия: победа над мобом, подземелье, промокод."
             });
         }
 
@@ -585,15 +649,56 @@ namespace AncientServer.Controllers
             if (string.IsNullOrEmpty(playerId))
                 return Unauthorized(new { error = "Токен не содержит playerId" });
 
-            var player = await _context.Players.FindAsync(playerId);
+            return await AttackMobAtomicAsync(playerId, mobId);
+        }
+
+        /// <summary>
+        /// Один удар по мобу, защищённый от конкурентных запросов (S14). Мобы лежат в JSONB-колонке
+        /// <c>Cities.MobCamps</c>, поэтому EF записывает весь массив. Без блокировки два одновременных
+        /// завершающих удара оба прочитали бы живого моба, оба посчитали его убитым и оба выдали награду,
+        /// а второй затёр бы изменение первого. Порядок такой же, как у сбора (S13):
+        /// <list type="number">
+        /// <item>поиск игрока и города без блокировки — только проверки 404;</item>
+        /// <item>открытие транзакции;</item>
+        /// <item><c>FOR UPDATE</c> по строке города, затем по строке игрока — блокировка в БД,
+        /// а не в памяти процесса, поэтому действует и для других экземпляров сервера;</item>
+        /// <item>повторное чтение города, игрока и моба уже под блокировкой: второй удар увидит
+        /// <c>IsAlive = false</c> и получит прежний отказ «Моб уже повержен»;</item>
+        /// <item>переход живого моба в поверженного и награда игроку сохраняются одним
+        /// <c>SaveChanges</c> в этой же транзакции, поэтому ошибка откатывает обе стороны.</item>
+        /// </list>
+        /// При раннем выходе (404/400) транзакция закрывается без Commit и откатывается.
+        /// Боевая математика не менялась: урон <c>Level * 10</c>, здоровье и награды моба — прежние.
+        /// Внутренний метод, чтобы конкурентные сценарии проверялись тестами без HTTP.
+        /// </summary>
+        internal async Task<IActionResult> AttackMobAtomicAsync(string playerId, string mobId)
+        {
+            // Предварительные проверки вне транзакции: не меняют данные и сохраняют прежние 404.
+            // Актуальность перепроверяется ниже, под блокировкой.
+            var playerExists = await _context.Players.AsNoTracking().AnyAsync(p => p.Id == playerId);
+            if (!playerExists) return NotFound(new { error = "Игрок не найден" });
+
+            var cityId = await MobAttackLock.FindCityIdByMobAsync(_context, mobId);
+            if (cityId == null) return NotFound(new { error = "Моб не найден" });
+
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+
+            // Блокировки берутся всегда в одном порядке: город → игрок (как в сборе S13).
+            await GatheringLock.LockCityAsync(_context, cityId.Value);
+            await GatheringLock.LockPlayerAsync(_context, playerId);
+
+            // Сущности читаются заново после блокировки: если другой процесс успел изменить
+            // город или игрока, здесь будет их актуальное состояние, а не копия до ожидания.
+            var city = await _context.Cities.FirstOrDefaultAsync(c => c.Id == cityId.Value);
+            if (city == null) return NotFound(new { error = "Моб не найден" });
+
+            var player = await _context.Players.FirstOrDefaultAsync(p => p.Id == playerId);
             if (player == null) return NotFound(new { error = "Игрок не найден" });
 
-            var cities = await _context.Cities.ToListAsync();
-            var city = cities.FirstOrDefault(c => c.MobCamps.Any(m => m.Id == mobId));
-            if (city == null) return NotFound(new { error = "Моб не найден" });
             if (player.CityId != city.Id) return BadRequest(new { error = "Вы находитесь не в том городе" });
 
-            var mob = city.MobCamps.First(m => m.Id == mobId);
+            var mob = city.MobCamps.FirstOrDefault(m => m.Id == mobId);
+            if (mob == null) return NotFound(new { error = "Моб не найден" });
             if (!mob.IsAlive) return BadRequest(new { error = "Моб уже повержен. Ожидайте респавна." });
 
             int damage = player.Level * 10;
@@ -604,20 +709,41 @@ namespace AncientServer.Controllers
             if (isKilled)
             {
                 int expReward = mob.RewardExp;
-                player.Experience += expReward;
 
-                int levelsGained = 0;
-                int expToNext = 100 + (player.Level - 1) * 50;
-                while (player.Experience >= expToNext)
+                // Награда считается до изменения состояния игрока: при некорректных данных
+                // (отрицательный опыт, несогласованный диапазон платины, остаток опыта вне int)
+                // исключение возникает раньше первой записи, поэтому частично начисленной
+                // награды не остаётся — SaveChanges в этой ветке не вызывается.
+                ExperienceGain gain;
+                int platinumReward;
+                int platinumAfter;
+                try
                 {
-                    player.Experience -= expToNext;
-                    player.Level++;
-                    levelsGained++;
-                    expToNext = 100 + (player.Level - 1) * 50;
+                    gain = ExperienceProgression.GrantExperience(player.Level, player.Experience, expReward);
+                    platinumReward = _rand.Next(mob.RewardMinPlatinum, mob.RewardMaxPlatinum + 1);
+                    platinumAfter = RewardBalance.Add(player.Platinum, platinumReward);
+                }
+                catch (ArgumentOutOfRangeException)
+                {
+                    return BadRequest(new
+                    {
+                        error = "Награда моба настроена некорректно",
+                        message = "Опыт и платина не начислены: данные моба содержат отрицательные или несогласованные значения."
+                    });
+                }
+                catch (OverflowException)
+                {
+                    return BadRequest(new
+                    {
+                        error = "Награда моба настроена некорректно",
+                        message = "Опыт и платина не начислены: остаток опыта не помещается в допустимый диапазон."
+                    });
                 }
 
-                int platinumReward = _rand.Next(mob.RewardMinPlatinum, mob.RewardMaxPlatinum + 1);
-                player.Platinum += platinumReward;
+                // Размер награды и поля ответа прежние; уровень и остаток считает служба.
+                player.Level = gain.Level;
+                player.Experience = gain.Experience;
+                player.Platinum = platinumAfter;
 
                 mob.IsAlive = false;
                 mob.Health = 0;
@@ -625,6 +751,7 @@ namespace AncientServer.Controllers
 
                 _context.Entry(city).Property(c => c.MobCamps).IsModified = true;
                 await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
 
                 return Ok(new
                 {
@@ -637,7 +764,7 @@ namespace AncientServer.Controllers
                         exp = expReward,
                         platinum = platinumReward,
                         newLevel = player.Level,
-                        levelsGained = levelsGained
+                        levelsGained = gain.LevelsGained
                     },
                     respawnAt = mob.RespawnTime
                 });
@@ -646,6 +773,7 @@ namespace AncientServer.Controllers
             {
                 _context.Entry(city).Property(c => c.MobCamps).IsModified = true;
                 await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
 
                 return Ok(new
                 {

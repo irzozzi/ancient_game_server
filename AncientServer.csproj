@@ -37,4 +37,22 @@
     </Content>
   </ItemGroup>
 
+  <!-- Тестовый проект лежит внутри папки сервера, поэтому его исходники и артефакты
+       нужно явно исключить из сборки Web-проекта (по умолчанию *.cs собираются рекурсивно) -->
+  <ItemGroup>
+    <Compile Remove="AncientServer.Tests\**" />
+    <Content Remove="AncientServer.Tests\**" />
+    <EmbeddedResource Remove="AncientServer.Tests\**" />
+    <None Remove="AncientServer.Tests\**" />
+  </ItemGroup>
+
+  <!-- S11: тесты проверяют внутренние методы контроллера (замена шахты и форма ответа
+       после респавна) без изменения публичного API и без подключения к БД -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="AncientServer.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Content/*.json" />
+  </ItemGroup>
 </Project>

@@ -46,6 +46,10 @@ namespace AncientServer.Migrations
                     b.Property<float>("CenterZ")
                         .HasColumnType("real");
 
+                    b.Property<string>("ContentId")
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)");
+
                     b.Property<int>("ContinentId")
                         .HasColumnType("integer");
 
@@ -82,6 +86,10 @@ namespace AncientServer.Migrations
                         .HasDefaultValueSql("'[]'::jsonb");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ContentId")
+                        .IsUnique()
+                        .HasFilter("\"ContentId\" IS NOT NULL");
 
                     b.HasIndex("ContinentId");
 
@@ -144,6 +152,27 @@ namespace AncientServer.Migrations
                     b.ToTable("Continents");
                 });
 
+            modelBuilder.Entity("AncientServer.Models.DungeonCompletion", b =>
+                {
+                    b.Property<string>("PlayerId")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("DungeonId")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<DateOnly>("CompletedOn")
+                        .HasColumnType("date");
+
+                    b.Property<DateTime>("CompletedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("PlayerId", "DungeonId", "CompletedOn");
+
+                    b.ToTable("DungeonCompletions");
+                });
+
             modelBuilder.Entity("AncientServer.Models.Player", b =>
                 {
                     b.Property<string>("Id")
@@ -170,10 +199,30 @@ namespace AncientServer.Migrations
                     b.Property<float>("CurrentZ")
                         .HasColumnType("real");
 
+                    b.Property<DateTime?>("DeletionRequestedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletionScheduledAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<DateTime?>("EmailConfirmationExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("EmailConfirmationToken")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("boolean");
 
                     b.Property<int>("Experience")
                         .HasColumnType("integer");
@@ -205,6 +254,9 @@ namespace AncientServer.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<bool>("PendingDeletion")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("Platinum")
                         .HasColumnType("integer");
 
@@ -230,10 +282,264 @@ namespace AncientServer.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Email")
+                        .IsUnique()
+                        .HasFilter("\"Email\" IS NOT NULL");
+
                     b.HasIndex("Username")
                         .IsUnique();
 
                     b.ToTable("Players");
+                });
+
+            modelBuilder.Entity("AncientServer.Models.PlayerHero", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("PlayerId")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<int>("Stars")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("TemplateId")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)");
+
+                    b.Property<int>("TemplateVersion")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlayerId");
+
+                    b.HasIndex("PlayerId", "TemplateId")
+                        .IsUnique();
+
+                    b.ToTable("PlayerHeroes", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_PlayerHeroes_Level", "\"Level\" >= 1 AND \"Level\" <= 250");
+
+                            t.HasCheckConstraint("CK_PlayerHeroes_Stars", "\"Stars\" >= 1 AND \"Stars\" <= 12");
+
+                            t.HasCheckConstraint("CK_PlayerHeroes_TemplateVersion", "\"TemplateVersion\" >= 1");
+                        });
+                });
+
+            modelBuilder.Entity("AncientServer.Models.PlayerHeroFragments", b =>
+                {
+                    b.Property<string>("HeroId")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<int>("Amount")
+                        .HasColumnType("integer");
+
+                    b.HasKey("HeroId");
+
+                    b.ToTable("PlayerHeroFragments", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_PlayerHeroFragments_Amount", "\"Amount\" >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("AncientServer.Models.PlayerHeroLevelResources", b =>
+                {
+                    b.Property<string>("PlayerId")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<int>("Badges")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ShardsTier1")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ShardsTier2")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ShardsTier3")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ShardsTier4")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ShardsTier5")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ShardsTier6")
+                        .HasColumnType("integer");
+
+                    b.HasKey("PlayerId");
+
+                    b.ToTable("PlayerHeroLevelResources", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_PlayerHeroLevelResources_NonNegative", "\"ShardsTier1\" >= 0 AND \"ShardsTier2\" >= 0 AND \"ShardsTier3\" >= 0 AND \"ShardsTier4\" >= 0 AND \"ShardsTier5\" >= 0 AND \"ShardsTier6\" >= 0 AND \"Badges\" >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("AncientServer.Models.PromoCode", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("CurrentUses")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<DateTime?>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("MaxUses")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("RewardExperience")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("RewardPlatinum")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("RewardSpiritEnergy")
+                        .HasColumnType("integer");
+
+                    b.Property<List<string>>("UsedByPlayerIds")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasDefaultValueSql("'[]'::jsonb");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("PromoCodes");
+                });
+
+            modelBuilder.Entity("AncientServer.Models.Squad", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("PlayerId")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlayerId");
+
+                    b.ToTable("Squads");
+                });
+
+            modelBuilder.Entity("AncientServer.Models.SquadMember", b =>
+                {
+                    b.Property<string>("SquadId")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("PlayerHeroId")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("PlayerId")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.HasKey("SquadId", "Position");
+
+                    b.HasIndex("PlayerHeroId")
+                        .IsUnique();
+
+                    b.HasIndex("PlayerHeroId", "PlayerId");
+
+                    b.HasIndex("SquadId", "PlayerId");
+
+                    b.ToTable("SquadMembers", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_SquadMembers_Position", "\"Position\" >= 1 AND \"Position\" <= 5");
+                        });
+                });
+
+            modelBuilder.Entity("AncientServer.Models.SupportTicket", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<List<TicketMessage>>("Messages")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("jsonb")
+                        .HasDefaultValueSql("'[]'::jsonb");
+
+                    b.Property<string>("PlayerId")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("Subject")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlayerId");
+
+                    b.HasIndex("Status");
+
+                    b.ToTable("SupportTickets");
                 });
 
             modelBuilder.Entity("AncientServer.Models.City", b =>
@@ -241,6 +547,68 @@ namespace AncientServer.Migrations
                     b.HasOne("AncientServer.Models.Continent", null)
                         .WithMany()
                         .HasForeignKey("ContinentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AncientServer.Models.DungeonCompletion", b =>
+                {
+                    b.HasOne("AncientServer.Models.Player", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AncientServer.Models.PlayerHero", b =>
+                {
+                    b.HasOne("AncientServer.Models.Player", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AncientServer.Models.PlayerHeroFragments", b =>
+                {
+                    b.HasOne("AncientServer.Models.PlayerHero", null)
+                        .WithOne()
+                        .HasForeignKey("AncientServer.Models.PlayerHeroFragments", "HeroId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AncientServer.Models.PlayerHeroLevelResources", b =>
+                {
+                    b.HasOne("AncientServer.Models.Player", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AncientServer.Models.Squad", b =>
+                {
+                    b.HasOne("AncientServer.Models.Player", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AncientServer.Models.SquadMember", b =>
+                {
+                    b.HasOne("AncientServer.Models.PlayerHero", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerHeroId", "PlayerId")
+                        .HasPrincipalKey("Id", "PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AncientServer.Models.Squad", null)
+                        .WithMany()
+                        .HasForeignKey("SquadId", "PlayerId")
+                        .HasPrincipalKey("Id", "PlayerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

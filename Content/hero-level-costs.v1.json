@@ -1,0 +1,3239 @@
+[
+  {
+    "TargetLevel": 2,
+    "ShardTier": 1,
+    "Shards": 1,
+    "Badges": 1,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 3,
+    "ShardTier": 1,
+    "Shards": 1,
+    "Badges": 1,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 4,
+    "ShardTier": 1,
+    "Shards": 2,
+    "Badges": 1,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 5,
+    "ShardTier": 1,
+    "Shards": 2,
+    "Badges": 1,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 6,
+    "ShardTier": 1,
+    "Shards": 3,
+    "Badges": 2,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 7,
+    "ShardTier": 1,
+    "Shards": 3,
+    "Badges": 2,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 8,
+    "ShardTier": 1,
+    "Shards": 3,
+    "Badges": 2,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 9,
+    "ShardTier": 1,
+    "Shards": 4,
+    "Badges": 2,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 10,
+    "ShardTier": 1,
+    "Shards": 4,
+    "Badges": 3,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 11,
+    "ShardTier": 1,
+    "Shards": 5,
+    "Badges": 3,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 12,
+    "ShardTier": 1,
+    "Shards": 5,
+    "Badges": 3,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 13,
+    "ShardTier": 1,
+    "Shards": 6,
+    "Badges": 4,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 14,
+    "ShardTier": 1,
+    "Shards": 6,
+    "Badges": 5,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 15,
+    "ShardTier": 1,
+    "Shards": 7,
+    "Badges": 5,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 16,
+    "ShardTier": 1,
+    "Shards": 7,
+    "Badges": 6,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 17,
+    "ShardTier": 1,
+    "Shards": 8,
+    "Badges": 7,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 18,
+    "ShardTier": 1,
+    "Shards": 8,
+    "Badges": 8,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 19,
+    "ShardTier": 1,
+    "Shards": 9,
+    "Badges": 9,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 20,
+    "ShardTier": 1,
+    "Shards": 10,
+    "Badges": 10,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 21,
+    "ShardTier": 2,
+    "Shards": 4,
+    "Badges": 11,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 22,
+    "ShardTier": 2,
+    "Shards": 4,
+    "Badges": 12,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 23,
+    "ShardTier": 2,
+    "Shards": 4,
+    "Badges": 13,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 24,
+    "ShardTier": 2,
+    "Shards": 5,
+    "Badges": 15,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 25,
+    "ShardTier": 2,
+    "Shards": 5,
+    "Badges": 16,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 26,
+    "ShardTier": 2,
+    "Shards": 6,
+    "Badges": 18,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 27,
+    "ShardTier": 2,
+    "Shards": 7,
+    "Badges": 19,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 28,
+    "ShardTier": 2,
+    "Shards": 8,
+    "Badges": 21,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 29,
+    "ShardTier": 2,
+    "Shards": 9,
+    "Badges": 23,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 30,
+    "ShardTier": 2,
+    "Shards": 10,
+    "Badges": 25,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 31,
+    "ShardTier": 2,
+    "Shards": 11,
+    "Badges": 27,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 32,
+    "ShardTier": 2,
+    "Shards": 12,
+    "Badges": 29,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 33,
+    "ShardTier": 2,
+    "Shards": 13,
+    "Badges": 32,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 34,
+    "ShardTier": 2,
+    "Shards": 14,
+    "Badges": 34,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 35,
+    "ShardTier": 2,
+    "Shards": 15,
+    "Badges": 36,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 36,
+    "ShardTier": 2,
+    "Shards": 16,
+    "Badges": 39,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 37,
+    "ShardTier": 2,
+    "Shards": 17,
+    "Badges": 42,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 38,
+    "ShardTier": 2,
+    "Shards": 18,
+    "Badges": 45,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 39,
+    "ShardTier": 2,
+    "Shards": 19,
+    "Badges": 47,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 40,
+    "ShardTier": 2,
+    "Shards": 20,
+    "Badges": 50,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 41,
+    "ShardTier": 3,
+    "Shards": 4,
+    "Badges": 54,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 42,
+    "ShardTier": 3,
+    "Shards": 4,
+    "Badges": 57,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 43,
+    "ShardTier": 3,
+    "Shards": 4,
+    "Badges": 60,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 44,
+    "ShardTier": 3,
+    "Shards": 5,
+    "Badges": 64,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 45,
+    "ShardTier": 3,
+    "Shards": 5,
+    "Badges": 68,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 46,
+    "ShardTier": 3,
+    "Shards": 6,
+    "Badges": 71,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 47,
+    "ShardTier": 3,
+    "Shards": 7,
+    "Badges": 75,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 48,
+    "ShardTier": 3,
+    "Shards": 8,
+    "Badges": 79,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 49,
+    "ShardTier": 3,
+    "Shards": 9,
+    "Badges": 84,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 50,
+    "ShardTier": 3,
+    "Shards": 10,
+    "Badges": 88,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 51,
+    "ShardTier": 3,
+    "Shards": 11,
+    "Badges": 92,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 52,
+    "ShardTier": 3,
+    "Shards": 12,
+    "Badges": 97,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 53,
+    "ShardTier": 3,
+    "Shards": 13,
+    "Badges": 102,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 54,
+    "ShardTier": 3,
+    "Shards": 14,
+    "Badges": 107,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 55,
+    "ShardTier": 3,
+    "Shards": 15,
+    "Badges": 112,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 56,
+    "ShardTier": 3,
+    "Shards": 16,
+    "Badges": 117,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 57,
+    "ShardTier": 3,
+    "Shards": 17,
+    "Badges": 122,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 58,
+    "ShardTier": 3,
+    "Shards": 18,
+    "Badges": 127,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 59,
+    "ShardTier": 3,
+    "Shards": 19,
+    "Badges": 133,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 60,
+    "ShardTier": 3,
+    "Shards": 20,
+    "Badges": 139,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 61,
+    "ShardTier": 4,
+    "Shards": 4,
+    "Badges": 145,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 62,
+    "ShardTier": 4,
+    "Shards": 4,
+    "Badges": 151,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 63,
+    "ShardTier": 4,
+    "Shards": 4,
+    "Badges": 157,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 64,
+    "ShardTier": 4,
+    "Shards": 5,
+    "Badges": 163,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 65,
+    "ShardTier": 4,
+    "Shards": 5,
+    "Badges": 169,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 66,
+    "ShardTier": 4,
+    "Shards": 6,
+    "Badges": 176,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 67,
+    "ShardTier": 4,
+    "Shards": 7,
+    "Badges": 183,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 68,
+    "ShardTier": 4,
+    "Shards": 8,
+    "Badges": 190,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 69,
+    "ShardTier": 4,
+    "Shards": 9,
+    "Badges": 197,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 70,
+    "ShardTier": 4,
+    "Shards": 10,
+    "Badges": 204,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 71,
+    "ShardTier": 4,
+    "Shards": 11,
+    "Badges": 211,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 72,
+    "ShardTier": 4,
+    "Shards": 12,
+    "Badges": 219,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 73,
+    "ShardTier": 4,
+    "Shards": 13,
+    "Badges": 227,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 74,
+    "ShardTier": 4,
+    "Shards": 14,
+    "Badges": 235,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 75,
+    "ShardTier": 4,
+    "Shards": 15,
+    "Badges": 243,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 76,
+    "ShardTier": 4,
+    "Shards": 16,
+    "Badges": 251,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 77,
+    "ShardTier": 4,
+    "Shards": 17,
+    "Badges": 259,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 78,
+    "ShardTier": 4,
+    "Shards": 18,
+    "Badges": 268,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 79,
+    "ShardTier": 4,
+    "Shards": 19,
+    "Badges": 276,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 80,
+    "ShardTier": 4,
+    "Shards": 20,
+    "Badges": 285,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 81,
+    "ShardTier": 5,
+    "Shards": 4,
+    "Badges": 294,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 82,
+    "ShardTier": 5,
+    "Shards": 4,
+    "Badges": 304,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 83,
+    "ShardTier": 5,
+    "Shards": 4,
+    "Badges": 313,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 84,
+    "ShardTier": 5,
+    "Shards": 5,
+    "Badges": 323,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 85,
+    "ShardTier": 5,
+    "Shards": 5,
+    "Badges": 332,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 86,
+    "ShardTier": 5,
+    "Shards": 6,
+    "Badges": 342,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 87,
+    "ShardTier": 5,
+    "Shards": 7,
+    "Badges": 352,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 88,
+    "ShardTier": 5,
+    "Shards": 8,
+    "Badges": 363,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 89,
+    "ShardTier": 5,
+    "Shards": 9,
+    "Badges": 373,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 90,
+    "ShardTier": 5,
+    "Shards": 10,
+    "Badges": 384,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 91,
+    "ShardTier": 5,
+    "Shards": 11,
+    "Badges": 394,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 92,
+    "ShardTier": 5,
+    "Shards": 12,
+    "Badges": 405,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 93,
+    "ShardTier": 5,
+    "Shards": 13,
+    "Badges": 417,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 94,
+    "ShardTier": 5,
+    "Shards": 14,
+    "Badges": 428,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 95,
+    "ShardTier": 5,
+    "Shards": 15,
+    "Badges": 439,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 96,
+    "ShardTier": 5,
+    "Shards": 16,
+    "Badges": 451,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 97,
+    "ShardTier": 5,
+    "Shards": 17,
+    "Badges": 463,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 98,
+    "ShardTier": 5,
+    "Shards": 18,
+    "Badges": 475,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 99,
+    "ShardTier": 5,
+    "Shards": 19,
+    "Badges": 488,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 100,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 101,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 102,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 103,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 104,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 105,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 106,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 107,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 108,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 109,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 110,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 111,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      16,
+      8,
+      4,
+      2
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 112,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      16,
+      8,
+      4,
+      2
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 113,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      16,
+      8,
+      4,
+      2
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 114,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      16,
+      8,
+      4,
+      2
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 115,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      16,
+      8,
+      4,
+      2
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 116,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      16,
+      8,
+      4,
+      2
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 117,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      16,
+      8,
+      4,
+      2
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 118,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      16,
+      8,
+      4,
+      2
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 119,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      16,
+      8,
+      4,
+      2
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 120,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      16,
+      8,
+      4,
+      2
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 121,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      24,
+      12,
+      6,
+      3
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 122,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      24,
+      12,
+      6,
+      3
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 123,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      24,
+      12,
+      6,
+      3
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 124,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      24,
+      12,
+      6,
+      3
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 125,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      24,
+      12,
+      8,
+      3
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 126,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      24,
+      12,
+      8,
+      3
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 127,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      24,
+      12,
+      8,
+      3
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 128,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      24,
+      12,
+      8,
+      3
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 129,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      24,
+      12,
+      8,
+      3
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 130,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      24,
+      12,
+      8,
+      3
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 131,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      32,
+      16,
+      8,
+      4
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 132,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      32,
+      16,
+      8,
+      4
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 133,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      32,
+      16,
+      8,
+      4
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 134,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      32,
+      16,
+      8,
+      4
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 135,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      32,
+      16,
+      8,
+      4
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 136,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      32,
+      16,
+      8,
+      4
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 137,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      32,
+      16,
+      8,
+      4
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 138,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      32,
+      16,
+      8,
+      4
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 139,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      32,
+      16,
+      8,
+      4
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 140,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      32,
+      16,
+      8,
+      4
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 141,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 142,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 143,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 144,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 145,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 146,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 147,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 148,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 149,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 150,
+    "ShardTier": 5,
+    "Shards": 20,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 151,
+    "ShardTier": 6,
+    "Shards": 8,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 152,
+    "ShardTier": 6,
+    "Shards": 8,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 153,
+    "ShardTier": 6,
+    "Shards": 8,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 154,
+    "ShardTier": 6,
+    "Shards": 8,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 155,
+    "ShardTier": 6,
+    "Shards": 8,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 156,
+    "ShardTier": 6,
+    "Shards": 8,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 157,
+    "ShardTier": 6,
+    "Shards": 8,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 158,
+    "ShardTier": 6,
+    "Shards": 8,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 159,
+    "ShardTier": 6,
+    "Shards": 8,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 160,
+    "ShardTier": 6,
+    "Shards": 8,
+    "Badges": 500,
+    "FragmentsByRarity": [
+      40,
+      20,
+      10,
+      5
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 161,
+    "ShardTier": 6,
+    "Shards": 14,
+    "Badges": 600,
+    "FragmentsByRarity": [
+      70,
+      35,
+      17,
+      8
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 162,
+    "ShardTier": 6,
+    "Shards": 14,
+    "Badges": 600,
+    "FragmentsByRarity": [
+      70,
+      35,
+      17,
+      8
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 163,
+    "ShardTier": 6,
+    "Shards": 14,
+    "Badges": 600,
+    "FragmentsByRarity": [
+      70,
+      35,
+      17,
+      8
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 164,
+    "ShardTier": 6,
+    "Shards": 14,
+    "Badges": 600,
+    "FragmentsByRarity": [
+      70,
+      35,
+      17,
+      8
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 165,
+    "ShardTier": 6,
+    "Shards": 14,
+    "Badges": 600,
+    "FragmentsByRarity": [
+      70,
+      35,
+      17,
+      8
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 166,
+    "ShardTier": 6,
+    "Shards": 14,
+    "Badges": 600,
+    "FragmentsByRarity": [
+      70,
+      35,
+      17,
+      8
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 167,
+    "ShardTier": 6,
+    "Shards": 14,
+    "Badges": 600,
+    "FragmentsByRarity": [
+      70,
+      35,
+      17,
+      8
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 168,
+    "ShardTier": 6,
+    "Shards": 14,
+    "Badges": 600,
+    "FragmentsByRarity": [
+      70,
+      35,
+      17,
+      8
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 169,
+    "ShardTier": 6,
+    "Shards": 14,
+    "Badges": 600,
+    "FragmentsByRarity": [
+      70,
+      35,
+      17,
+      8
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 170,
+    "ShardTier": 6,
+    "Shards": 14,
+    "Badges": 600,
+    "FragmentsByRarity": [
+      70,
+      35,
+      17,
+      8
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 171,
+    "ShardTier": 6,
+    "Shards": 20,
+    "Badges": 700,
+    "FragmentsByRarity": [
+      100,
+      50,
+      25,
+      12
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 172,
+    "ShardTier": 6,
+    "Shards": 20,
+    "Badges": 700,
+    "FragmentsByRarity": [
+      100,
+      50,
+      25,
+      12
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 173,
+    "ShardTier": 6,
+    "Shards": 20,
+    "Badges": 700,
+    "FragmentsByRarity": [
+      100,
+      50,
+      25,
+      12
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 174,
+    "ShardTier": 6,
+    "Shards": 20,
+    "Badges": 700,
+    "FragmentsByRarity": [
+      100,
+      50,
+      25,
+      12
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 175,
+    "ShardTier": 6,
+    "Shards": 20,
+    "Badges": 700,
+    "FragmentsByRarity": [
+      100,
+      50,
+      25,
+      12
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 176,
+    "ShardTier": 6,
+    "Shards": 20,
+    "Badges": 700,
+    "FragmentsByRarity": [
+      100,
+      50,
+      25,
+      12
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 177,
+    "ShardTier": 6,
+    "Shards": 20,
+    "Badges": 700,
+    "FragmentsByRarity": [
+      100,
+      50,
+      25,
+      12
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 178,
+    "ShardTier": 6,
+    "Shards": 20,
+    "Badges": 700,
+    "FragmentsByRarity": [
+      100,
+      50,
+      25,
+      12
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 179,
+    "ShardTier": 6,
+    "Shards": 20,
+    "Badges": 700,
+    "FragmentsByRarity": [
+      100,
+      50,
+      25,
+      12
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 180,
+    "ShardTier": 6,
+    "Shards": 32,
+    "Badges": 800,
+    "FragmentsByRarity": [
+      160,
+      80,
+      40,
+      20
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 181,
+    "ShardTier": 6,
+    "Shards": 32,
+    "Badges": 800,
+    "FragmentsByRarity": [
+      160,
+      80,
+      40,
+      20
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 182,
+    "ShardTier": 6,
+    "Shards": 32,
+    "Badges": 800,
+    "FragmentsByRarity": [
+      160,
+      80,
+      40,
+      20
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 183,
+    "ShardTier": 6,
+    "Shards": 32,
+    "Badges": 800,
+    "FragmentsByRarity": [
+      160,
+      80,
+      40,
+      20
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 184,
+    "ShardTier": 6,
+    "Shards": 32,
+    "Badges": 800,
+    "FragmentsByRarity": [
+      160,
+      80,
+      40,
+      20
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 185,
+    "ShardTier": 6,
+    "Shards": 32,
+    "Badges": 800,
+    "FragmentsByRarity": [
+      160,
+      80,
+      40,
+      20
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 186,
+    "ShardTier": 6,
+    "Shards": 32,
+    "Badges": 800,
+    "FragmentsByRarity": [
+      160,
+      80,
+      40,
+      20
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 187,
+    "ShardTier": 6,
+    "Shards": 32,
+    "Badges": 800,
+    "FragmentsByRarity": [
+      160,
+      80,
+      40,
+      20
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 188,
+    "ShardTier": 6,
+    "Shards": 32,
+    "Badges": 800,
+    "FragmentsByRarity": [
+      160,
+      80,
+      40,
+      20
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 189,
+    "ShardTier": 6,
+    "Shards": 32,
+    "Badges": 800,
+    "FragmentsByRarity": [
+      160,
+      80,
+      40,
+      20
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 190,
+    "ShardTier": 6,
+    "Shards": 32,
+    "Badges": 800,
+    "FragmentsByRarity": [
+      160,
+      80,
+      40,
+      20
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 191,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 192,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 193,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 194,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 195,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 196,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 197,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 198,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 199,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 200,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 201,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 202,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 203,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 204,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 205,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 206,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 207,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 208,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 209,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 210,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 211,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 212,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 213,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 214,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 215,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 216,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 217,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 218,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 219,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 220,
+    "ShardTier": 6,
+    "Shards": 48,
+    "Badges": 900,
+    "FragmentsByRarity": [
+      240,
+      120,
+      60,
+      30
+    ],
+    "IsProvisional": false
+  },
+  {
+    "TargetLevel": 221,
+    "ShardTier": 6,
+    "Shards": 50,
+    "Badges": 911,
+    "FragmentsByRarity": [
+      249,
+      125,
+      63,
+      32
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 222,
+    "ShardTier": 6,
+    "Shards": 52,
+    "Badges": 922,
+    "FragmentsByRarity": [
+      259,
+      130,
+      65,
+      33
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 223,
+    "ShardTier": 6,
+    "Shards": 54,
+    "Badges": 933,
+    "FragmentsByRarity": [
+      268,
+      134,
+      67,
+      34
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 224,
+    "ShardTier": 6,
+    "Shards": 56,
+    "Badges": 945,
+    "FragmentsByRarity": [
+      278,
+      139,
+      70,
+      35
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 225,
+    "ShardTier": 6,
+    "Shards": 58,
+    "Badges": 956,
+    "FragmentsByRarity": [
+      289,
+      145,
+      73,
+      37
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 226,
+    "ShardTier": 6,
+    "Shards": 60,
+    "Badges": 968,
+    "FragmentsByRarity": [
+      299,
+      150,
+      75,
+      38
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 227,
+    "ShardTier": 6,
+    "Shards": 63,
+    "Badges": 979,
+    "FragmentsByRarity": [
+      311,
+      156,
+      78,
+      39
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 228,
+    "ShardTier": 6,
+    "Shards": 65,
+    "Badges": 991,
+    "FragmentsByRarity": [
+      322,
+      161,
+      81,
+      41
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 229,
+    "ShardTier": 6,
+    "Shards": 67,
+    "Badges": 1003,
+    "FragmentsByRarity": [
+      334,
+      167,
+      84,
+      42
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 230,
+    "ShardTier": 6,
+    "Shards": 70,
+    "Badges": 1015,
+    "FragmentsByRarity": [
+      346,
+      173,
+      87,
+      44
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 231,
+    "ShardTier": 6,
+    "Shards": 72,
+    "Badges": 1027,
+    "FragmentsByRarity": [
+      359,
+      180,
+      90,
+      45
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 232,
+    "ShardTier": 6,
+    "Shards": 75,
+    "Badges": 1040,
+    "FragmentsByRarity": [
+      373,
+      187,
+      94,
+      47
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 233,
+    "ShardTier": 6,
+    "Shards": 78,
+    "Badges": 1052,
+    "FragmentsByRarity": [
+      387,
+      194,
+      97,
+      49
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 234,
+    "ShardTier": 6,
+    "Shards": 81,
+    "Badges": 1065,
+    "FragmentsByRarity": [
+      401,
+      201,
+      101,
+      51
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 235,
+    "ShardTier": 6,
+    "Shards": 84,
+    "Badges": 1078,
+    "FragmentsByRarity": [
+      416,
+      208,
+      104,
+      52
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 236,
+    "ShardTier": 6,
+    "Shards": 87,
+    "Badges": 1091,
+    "FragmentsByRarity": [
+      431,
+      216,
+      108,
+      54
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 237,
+    "ShardTier": 6,
+    "Shards": 90,
+    "Badges": 1104,
+    "FragmentsByRarity": [
+      447,
+      224,
+      112,
+      56
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 238,
+    "ShardTier": 6,
+    "Shards": 93,
+    "Badges": 1117,
+    "FragmentsByRarity": [
+      464,
+      232,
+      116,
+      58
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 239,
+    "ShardTier": 6,
+    "Shards": 97,
+    "Badges": 1131,
+    "FragmentsByRarity": [
+      481,
+      241,
+      121,
+      61
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 240,
+    "ShardTier": 6,
+    "Shards": 100,
+    "Badges": 1145,
+    "FragmentsByRarity": [
+      499,
+      250,
+      125,
+      63
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 241,
+    "ShardTier": 6,
+    "Shards": 104,
+    "Badges": 1158,
+    "FragmentsByRarity": [
+      518,
+      259,
+      130,
+      65
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 242,
+    "ShardTier": 6,
+    "Shards": 108,
+    "Badges": 1172,
+    "FragmentsByRarity": [
+      537,
+      269,
+      135,
+      68
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 243,
+    "ShardTier": 6,
+    "Shards": 112,
+    "Badges": 1186,
+    "FragmentsByRarity": [
+      557,
+      279,
+      140,
+      70
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 244,
+    "ShardTier": 6,
+    "Shards": 116,
+    "Badges": 1201,
+    "FragmentsByRarity": [
+      578,
+      289,
+      145,
+      73
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 245,
+    "ShardTier": 6,
+    "Shards": 120,
+    "Badges": 1215,
+    "FragmentsByRarity": [
+      599,
+      300,
+      150,
+      75
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 246,
+    "ShardTier": 6,
+    "Shards": 125,
+    "Badges": 1230,
+    "FragmentsByRarity": [
+      622,
+      311,
+      156,
+      78
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 247,
+    "ShardTier": 6,
+    "Shards": 129,
+    "Badges": 1245,
+    "FragmentsByRarity": [
+      645,
+      323,
+      162,
+      81
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 248,
+    "ShardTier": 6,
+    "Shards": 134,
+    "Badges": 1260,
+    "FragmentsByRarity": [
+      669,
+      335,
+      168,
+      84
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 249,
+    "ShardTier": 6,
+    "Shards": 139,
+    "Badges": 1275,
+    "FragmentsByRarity": [
+      694,
+      347,
+      174,
+      87
+    ],
+    "IsProvisional": true
+  },
+  {
+    "TargetLevel": 250,
+    "ShardTier": 6,
+    "Shards": 144,
+    "Badges": 1290,
+    "FragmentsByRarity": [
+      719,
+      360,
+      180,
+      90
+    ],
+    "IsProvisional": true
+  }
+]

@@ -1,0 +1,402 @@
+[
+  {
+    "Id": "heroes.hero.rusen",
+    "Version": 1,
+    "Name": "Русен",
+    "HeroClass": "Чародей",
+    "Rarity": 1,
+    "SourceRow": 2
+  },
+  {
+    "Id": "heroes.hero.volkhv",
+    "Version": 1,
+    "Name": "Волхв",
+    "HeroClass": "Чародей",
+    "Rarity": 1,
+    "SourceRow": 3
+  },
+  {
+    "Id": "heroes.hero.sviatorus",
+    "Version": 1,
+    "Name": "Святорус",
+    "HeroClass": "Целитель",
+    "Rarity": 1,
+    "SourceRow": 4
+  },
+  {
+    "Id": "heroes.hero.horynia",
+    "Version": 1,
+    "Name": "Горыня",
+    "HeroClass": "Чародей",
+    "Rarity": 1,
+    "SourceRow": 5
+  },
+  {
+    "Id": "heroes.hero.usynya",
+    "Version": 1,
+    "Name": "Усыня",
+    "HeroClass": "Охотник",
+    "Rarity": 1,
+    "SourceRow": 6
+  },
+  {
+    "Id": "heroes.hero.dubynya",
+    "Version": 1,
+    "Name": "Дубыня",
+    "HeroClass": "Воитель",
+    "Rarity": 1,
+    "SourceRow": 7
+  },
+  {
+    "Id": "heroes.hero.medvedko",
+    "Version": 1,
+    "Name": "Медведко",
+    "HeroClass": "Воитель",
+    "Rarity": 1,
+    "SourceRow": 8
+  },
+  {
+    "Id": "heroes.hero.auka",
+    "Version": 1,
+    "Name": "Аука",
+    "HeroClass": "Охотник",
+    "Rarity": 2,
+    "SourceRow": 9
+  },
+  {
+    "Id": "heroes.hero.volkolak",
+    "Version": 1,
+    "Name": "Волколак",
+    "HeroClass": "Воитель",
+    "Rarity": 2,
+    "SourceRow": 10
+  },
+  {
+    "Id": "heroes.hero.charodey",
+    "Version": 1,
+    "Name": "Чародей",
+    "HeroClass": "Чародей",
+    "Rarity": 2,
+    "SourceRow": 11
+  },
+  {
+    "Id": "heroes.hero.vasilisa",
+    "Version": 1,
+    "Name": "Василиса",
+    "HeroClass": "Чародей",
+    "Rarity": 2,
+    "SourceRow": 12
+  },
+  {
+    "Id": "heroes.hero.necromancer",
+    "Version": 1,
+    "Name": "Некромант",
+    "HeroClass": "Чародей",
+    "Rarity": 2,
+    "SourceRow": 13
+  },
+  {
+    "Id": "heroes.hero.leshy",
+    "Version": 1,
+    "Name": "Леший",
+    "HeroClass": "Чародей",
+    "Rarity": 2,
+    "SourceRow": 14
+  },
+  {
+    "Id": "heroes.hero.sirin",
+    "Version": 1,
+    "Name": "Сирин",
+    "HeroClass": "Целитель",
+    "Rarity": 2,
+    "SourceRow": 15
+  },
+  {
+    "Id": "heroes.hero.mermaid",
+    "Version": 1,
+    "Name": "Русалка",
+    "HeroClass": "Воитель",
+    "Rarity": 2,
+    "SourceRow": 16
+  },
+  {
+    "Id": "heroes.hero.lepnya",
+    "Version": 1,
+    "Name": "Лепня",
+    "HeroClass": "Чародей",
+    "Rarity": 2,
+    "SourceRow": 17
+  },
+  {
+    "Id": "heroes.hero.cat-bayun",
+    "Version": 1,
+    "Name": "Кот-Баюн",
+    "HeroClass": "Охотник",
+    "Rarity": 2,
+    "SourceRow": 18
+  },
+  {
+    "Id": "heroes.hero.copper-man",
+    "Version": 1,
+    "Name": "Медный человек",
+    "HeroClass": "Воитель",
+    "Rarity": 2,
+    "SourceRow": 19
+  },
+  {
+    "Id": "heroes.hero.kikimora",
+    "Version": 1,
+    "Name": "Кикимора",
+    "HeroClass": "Охотник",
+    "Rarity": 2,
+    "SourceRow": 20
+  },
+  {
+    "Id": "heroes.hero.sea-king",
+    "Version": 1,
+    "Name": "Морской царь",
+    "HeroClass": "Чародей",
+    "Rarity": 3,
+    "SourceRow": 21
+  },
+  {
+    "Id": "heroes.hero.vodynoy",
+    "Version": 1,
+    "Name": "Водяной",
+    "HeroClass": "Охотник",
+    "Rarity": 3,
+    "SourceRow": 22
+  },
+  {
+    "Id": "heroes.hero.alkonost",
+    "Version": 1,
+    "Name": "Алконост",
+    "HeroClass": "Целитель",
+    "Rarity": 3,
+    "SourceRow": 23
+  },
+  {
+    "Id": "heroes.hero.devana",
+    "Version": 1,
+    "Name": "Девана",
+    "HeroClass": "Охотник",
+    "Rarity": 3,
+    "SourceRow": 24
+  },
+  {
+    "Id": "heroes.hero.mora",
+    "Version": 1,
+    "Name": "Мора",
+    "HeroClass": "Чародей",
+    "Rarity": 3,
+    "SourceRow": 25
+  },
+  {
+    "Id": "heroes.hero.moraine",
+    "Version": 1,
+    "Name": "Морена",
+    "HeroClass": "Чародей",
+    "Rarity": 3,
+    "SourceRow": 26
+  },
+  {
+    "Id": "heroes.hero.yaginya",
+    "Version": 1,
+    "Name": "Ягиня",
+    "HeroClass": "Целитель",
+    "Rarity": 3,
+    "SourceRow": 27
+  },
+  {
+    "Id": "heroes.hero.zhelya",
+    "Version": 1,
+    "Name": "Желя",
+    "HeroClass": "Охотник",
+    "Rarity": 3,
+    "SourceRow": 28
+  },
+  {
+    "Id": "heroes.hero.lelya",
+    "Version": 1,
+    "Name": "Леля",
+    "HeroClass": "Чародей",
+    "Rarity": 3,
+    "SourceRow": 29
+  },
+  {
+    "Id": "heroes.hero.khors",
+    "Version": 1,
+    "Name": "Хорс",
+    "HeroClass": "Воитель",
+    "Rarity": 3,
+    "SourceRow": 30
+  },
+  {
+    "Id": "heroes.hero.chur",
+    "Version": 1,
+    "Name": "Чур",
+    "HeroClass": "Воитель",
+    "Rarity": 3,
+    "SourceRow": 31
+  },
+  {
+    "Id": "heroes.hero.berolag",
+    "Version": 1,
+    "Name": "Беролаг",
+    "HeroClass": "Охотник",
+    "Rarity": 3,
+    "SourceRow": 32
+  },
+  {
+    "Id": "heroes.hero.semargl",
+    "Version": 1,
+    "Name": "Семаргл",
+    "HeroClass": "Чародей",
+    "Rarity": 3,
+    "SourceRow": 33
+  },
+  {
+    "Id": "heroes.hero.stribog",
+    "Version": 1,
+    "Name": "Стрибог",
+    "HeroClass": "Охотник",
+    "Rarity": 3,
+    "SourceRow": 34
+  },
+  {
+    "Id": "heroes.hero.makosh",
+    "Version": 1,
+    "Name": "Макошь",
+    "HeroClass": "Воитель",
+    "Rarity": 3,
+    "SourceRow": 35
+  },
+  {
+    "Id": "heroes.hero.dana",
+    "Version": 1,
+    "Name": "Дана",
+    "HeroClass": "Целитель",
+    "Rarity": 3,
+    "SourceRow": 36
+  },
+  {
+    "Id": "heroes.hero.karna",
+    "Version": 1,
+    "Name": "Карна",
+    "HeroClass": "Охотник",
+    "Rarity": 3,
+    "SourceRow": 37
+  },
+  {
+    "Id": "heroes.hero.aspid",
+    "Version": 1,
+    "Name": "Аспид",
+    "HeroClass": "Охотник",
+    "Rarity": 4,
+    "SourceRow": 38
+  },
+  {
+    "Id": "heroes.hero.fire-bird",
+    "Version": 1,
+    "Name": "Жар-птица",
+    "HeroClass": "Охотник",
+    "Rarity": 4,
+    "SourceRow": 39
+  },
+  {
+    "Id": "heroes.hero.zhiva",
+    "Version": 1,
+    "Name": "Жива",
+    "HeroClass": "Целитель",
+    "Rarity": 4,
+    "SourceRow": 40
+  },
+  {
+    "Id": "heroes.hero.viy",
+    "Version": 1,
+    "Name": "ВИЙ",
+    "HeroClass": "Чародей",
+    "Rarity": 4,
+    "SourceRow": 41
+  },
+  {
+    "Id": "heroes.hero.koschei",
+    "Version": 1,
+    "Name": "Кощей",
+    "HeroClass": "Чародей",
+    "Rarity": 4,
+    "SourceRow": 42
+  },
+  {
+    "Id": "heroes.hero.mara",
+    "Version": 1,
+    "Name": "Мара",
+    "HeroClass": "Чародей",
+    "Rarity": 4,
+    "SourceRow": 43
+  },
+  {
+    "Id": "heroes.hero.chernobog",
+    "Version": 1,
+    "Name": "Чернобог",
+    "HeroClass": "Воитель",
+    "Rarity": 4,
+    "SourceRow": 44
+  },
+  {
+    "Id": "heroes.hero.gorynych",
+    "Version": 1,
+    "Name": "Горыныч",
+    "HeroClass": "Охотник",
+    "Rarity": 4,
+    "SourceRow": 45
+  },
+  {
+    "Id": "heroes.hero.veles",
+    "Version": 1,
+    "Name": "Велес",
+    "HeroClass": "Чародей",
+    "Rarity": 4,
+    "SourceRow": 46
+  },
+  {
+    "Id": "heroes.hero.perun",
+    "Version": 1,
+    "Name": "Перун",
+    "HeroClass": "Воитель",
+    "Rarity": 4,
+    "SourceRow": 47
+  },
+  {
+    "Id": "heroes.hero.dazhbog",
+    "Version": 1,
+    "Name": "Даждьбог",
+    "HeroClass": "Охотник",
+    "Rarity": 4,
+    "SourceRow": 48
+  },
+  {
+    "Id": "heroes.hero.lada",
+    "Version": 1,
+    "Name": "Лада",
+    "HeroClass": "Охотник",
+    "Rarity": 4,
+    "SourceRow": 49
+  },
+  {
+    "Id": "heroes.hero.belobog",
+    "Version": 1,
+    "Name": "Белобог",
+    "HeroClass": "Воитель",
+    "Rarity": 4,
+    "SourceRow": 50
+  },
+  {
+    "Id": "heroes.hero.svarog",
+    "Version": 1,
+    "Name": "Сварог",
+    "HeroClass": "Чародей",
+    "Rarity": 4,
+    "SourceRow": 51
+  }
+]
