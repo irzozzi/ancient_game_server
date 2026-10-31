@@ -20,3 +20,6 @@ Start ONLY the isolated test PostgreSQL with scripts/test-db.sh up, then use scr
 Content/source-hashes.v1.json contains only source filenames and SHA-256 fingerprints, not private home paths or secret settings. Integration tests migrate/reset only the marked test DB. Missing workbook inputs or missing test connection produce explicit skipped tests; a partial run must not be reported as a full pass.
 
 Current full-run TRX artifacts are kept in the local conversation outputs/review-tests folder, not in Git. Real HTTP JWT middleware, Unity, deployment and production load were not exercised. See DEVELOPMENT-STAGES-1-3.md for scope and open data questions.
+
+## D08 caster completion 2026-10-31
+Latest complete suite after Sorcerer/Healer:454passed,0failed,0skipped. Build0warnings/0errors. Source verification explicitly sets ANCIENT_HERO_STATS_XLSX to the authorized original stats workbook; original SHA256 unchanged. Tests cover all250levels,4rarities and12stars for both added classes, using cached base cells and source star formulas/coefficient table. Test database remains loopback55432. See D08-CASTERS.md.

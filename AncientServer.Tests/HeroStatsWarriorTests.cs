@@ -256,10 +256,9 @@ public class HeroStatsWarriorTests
     }
 
     [Fact]
-    public void Calculate_WithClassWithoutBookData_ThrowsInsteadOfReturningZeros()
+    public void Calculate_WithUnknownClass_ThrowsInsteadOfReturningZeros()
     {
-        // Чародей и Целитель ещё не перенесены (D07 — воитель, D08 — охотник):
-        // значений из книги нет, нули были бы выдумкой.
+        // Неизвестный код класса не должен подменяться нулевыми значениями.
         Assert.Throws<ArgumentOutOfRangeException>(
             () => HeroStatsCalculator.Calculate((HeroClass)99, HeroRarity.Green, level: 1, stars: 1));
     }

@@ -5,8 +5,8 @@ namespace AncientServer.Services
     /// <summary>
     /// Класс героя (задачи D07, D08). Русские названия — как в реестре героев: `Воитель`,
     /// `Охотник`, `Чародей`, `Целитель`. Значения переносятся по одному классу за проход
-    /// (D07 — воитель, D08 — охотник); остальные классы добавляются вместе со своими
-    /// строками таблицы характеристик, а не копированием чужих чисел.
+    /// (D07 — воитель; D08 — охотник, чародей, целитель). Все четыре класса перенесены из своих
+    /// листов; значения других классов не копируются.
     /// </summary>
     public enum HeroClass
     {
@@ -15,6 +15,8 @@ namespace AncientServer.Services
 
         /// <summary>Охотник — лист `Охотник (new)` книги характеристик.</summary>
         Hunter = 2,
+        Sorcerer = 3,
+        Healer = 4,
     }
 
     /// <summary>
@@ -72,7 +74,7 @@ namespace AncientServer.Services
     ///
     /// Источник чисел — `характеристики new  — 01.07.26.xlsx`
     /// (sha256 286a5b5130e336446451da20de28e2b57a5ffa5e2e67edc876e7e1113f8c3dcc, листы
-    /// `Воитель (new)` и `Охотник (new)`), формулы и единицы — ai-memory/HERO-STATS-SPEC.md
+    /// `Воитель (new)`, `Охотник (new)`, `Чародей (new)` и `Целитель (new)`), формулы и единицы — ai-memory/HERO-STATS-SPEC.md
     /// §5–§9, §11–§12:
     /// <list type="bullet">
     /// <item>`ATK(L,s) = ATK(1) × коэф. редкости × 1.032^(L−1) × (1 + 0.1(s−1))`, то же для HP
@@ -166,7 +168,7 @@ namespace AncientServer.Services
         /// Ничего не сохраняет и не кэширует: результат зависит только от аргументов.
         /// </summary>
         /// <param name="heroClass">
-        /// Класс героя: <see cref="HeroClass.Warrior"/> (D07) или <see cref="HeroClass.Hunter"/> (D08).
+        /// Класс героя: воитель (D07), охотник, чародей или целитель (D08).
         /// </param>
         /// <param name="rarity">Редкость: от неё зависят ATK/HP и константы пары «класс × редкость».</param>
         /// <param name="level">Уровень 1…250 включительно.</param>
@@ -265,9 +267,11 @@ namespace AncientServer.Services
             HeroClass.Warrior => new ClassBaseStats(28m, 207m, 69, 0.068m, 0.63m),
             // `Охотник (new)`, строка 6: ATK 30, HP 152, ASPD 55, CRIT_CH 0.05, CRIT_DMG 0.5.
             HeroClass.Hunter => new ClassBaseStats(30m, 152m, 55, 0.05m, 0.5m),
+            HeroClass.Sorcerer => new ClassBaseStats(26m, 140m, 53, 0.068m, 0.5m),
+            HeroClass.Healer => new ClassBaseStats(24m, 157m, 50, 0.068m, 0.5m),
             _ => throw new ArgumentOutOfRangeException(
                 nameof(heroClass), heroClass,
-                "Характеристики этого класса ещё не перенесены из книги (D07: воитель, D08: охотник)."),
+                "Неизвестный класс героя."),
         };
 
         private static RarityProfile RarityProfileOf(HeroClass heroClass, HeroRarity rarity) => (heroClass, rarity) switch
@@ -289,6 +293,16 @@ namespace AncientServer.Services
             (HeroClass.Hunter, HeroRarity.Purple) => new RarityProfile(1.7m, 8, 3, 0.02m, 10, 3m, 5m, 0.7m),
             // `divine` (золотой): B1026 = 2, ARM 10, MRES 3, DODGE 0.02, HPREG 15, энергия N1026/O1026/P1026 = 3/5/0.7.
             (HeroClass.Hunter, HeroRarity.Gold) => new RarityProfile(2m, 10, 3, 0.02m, 15, 3m, 5m, 0.7m),
+            // Чародей: E6:P6; rare banner514, mythical770, divine1026.
+            (HeroClass.Sorcerer, HeroRarity.Green) => new RarityProfile(1m, 3, 10, 0.02m, 3, 5m, 2m, 0.3m),
+            (HeroClass.Sorcerer, HeroRarity.Blue) => new RarityProfile(1.35m, 5, 15, 0.02m, 5, 5m, 2m, 0.3m),
+            (HeroClass.Sorcerer, HeroRarity.Purple) => new RarityProfile(1.7m, 8, 20, 0.02m, 10, 3m, 5m, 0.7m),
+            (HeroClass.Sorcerer, HeroRarity.Gold) => new RarityProfile(2m, 10, 20, 0.02m, 15, 3m, 5m, 0.7m),
+            // Целитель: E6:P6 and rarity banners. Owner confirmed Green HPREG=1 on2026-10-31 (M2=1 vs M258=3).
+            (HeroClass.Healer, HeroRarity.Green) => new RarityProfile(1m, 13, 13, 0.02m, 1, 7m, 2m, 0.5m),
+            (HeroClass.Healer, HeroRarity.Blue) => new RarityProfile(1.35m, 13, 15, 0.02m, 5, 7m, 2m, 0.5m),
+            (HeroClass.Healer, HeroRarity.Purple) => new RarityProfile(1.7m, 13, 17, 0.02m, 5, 7m, 2m, 0.5m),
+            (HeroClass.Healer, HeroRarity.Gold) => new RarityProfile(2m, 13, 20, 0.02m, 7, 7m, 2m, 0.5m),
             _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Неизвестная редкость героя."),
         };
 

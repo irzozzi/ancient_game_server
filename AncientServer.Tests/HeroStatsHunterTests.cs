@@ -304,11 +304,11 @@ public class HeroStatsHunterTests
     }
 
     [Fact]
-    public void Calculate_WithSorcererOrHealer_ThrowsInsteadOfReturningZeros()
+    public void Calculate_WithUnknownClass_ThrowsInsteadOfReturningZeros()
     {
-        // Чародей и Целитель — отдельные проходы D08; значений из книги для них ещё нет.
+        // Неизвестный код класса не должен давать нулевые или чужие характеристики.
         Assert.Throws<ArgumentOutOfRangeException>(
-            () => HeroStatsCalculator.Calculate((HeroClass)3, HeroRarity.Green, level: 1, stars: 1));
+            () => HeroStatsCalculator.Calculate((HeroClass)99, HeroRarity.Green, level: 1, stars: 1));
     }
 
     private static decimal Parse(string value) => decimal.Parse(value, CultureInfo.InvariantCulture);

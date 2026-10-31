@@ -40,8 +40,8 @@ namespace AncientServer.Services
                 BuildMobs(mobsPath),
                 SpecSet(
                     ContentSetNames.Heroes,
-                    "D07/D08: в коде только воитель и охотник (2 из 4 классов); " +
-                    "пакета, ID, версии и digest нет. Чародей и целитель не перенесены.",
+                    "D07/D08: расчёты всех 4 классов реализованы. Минимальный каталог H04 встроен в сервер; " +
+                    "полный пакет heroes в общий манифест ещё не интегрирован.",
                     Array.Empty<ContentManifestRequirement>()),
                 SpecSet(
                     ContentSetNames.Skills,
