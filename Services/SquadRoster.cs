@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AncientServer.Services;
 
-internal enum RosterStatus { Success, InvalidPosition, NotFound, HeroNotFound, HeroAlreadyAssigned }
+internal enum RosterStatus { Success, InvalidPosition, NotFound, HeroNotFound, HeroAlreadyAssigned, BattleActive }
 
 internal static class SquadRoster
 {
@@ -19,6 +19,7 @@ internal static class SquadRoster
         await GatheringLock.LockPlayerAsync(db, playerId);
         if (!await db.Squads.AnyAsync(s => s.Id == squadId && s.PlayerId == playerId, ct))
             return RosterStatus.NotFound;
+        if (await db.Set<Battle>().AnyAsync(b => b.PlayerId == playerId && b.Active, ct)) return RosterStatus.BattleActive;
         var member = await db.SquadMembers.SingleOrDefaultAsync(
             m => m.SquadId == squadId && m.Position == position, ct);
         if (heroId is not null)

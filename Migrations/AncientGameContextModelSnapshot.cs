@@ -24,6 +24,90 @@ namespace AncientServer.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("AncientServer.Models.Battle", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<bool>("Active")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("Cancelled")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("CityId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("CommandId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<string>("FinalResultJson")
+                        .HasColumnType("jsonb");
+
+                    b.Property<DateTime?>("FinishedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<string>("PlannedResultJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
+                    b.Property<string>("PlayerId")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("ProfileId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<DateTime>("ReadyAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("SnapshotJson")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
+                    b.Property<string>("SquadId")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTime>("StartedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("TargetId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlayerId")
+                        .IsUnique()
+                        .HasFilter("\"Active\"");
+
+                    b.HasIndex("TargetId")
+                        .IsUnique()
+                        .HasFilter("\"Active\" AND \"Kind\" = 'camp'");
+
+                    b.HasIndex("PlayerId", "CommandId")
+                        .IsUnique();
+
+                    b.ToTable("Battles", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Battles_State", "\"Kind\" IN ('camp','dungeon') AND \"ReadyAtUtc\" >= \"StartedAtUtc\" AND ((\"Active\" AND \"FinishedAtUtc\" IS NULL AND \"FinalResultJson\" IS NULL AND NOT \"Cancelled\") OR (NOT \"Active\" AND \"FinishedAtUtc\" IS NOT NULL AND \"FinalResultJson\" IS NOT NULL))");
+                        });
+                });
+
             modelBuilder.Entity("AncientServer.Models.City", b =>
                 {
                     b.Property<int>("Id")
@@ -94,6 +178,22 @@ namespace AncientServer.Migrations
                     b.HasIndex("ContinentId");
 
                     b.ToTable("Cities");
+                });
+
+            modelBuilder.Entity("AncientServer.Models.CombatTestWallet", b =>
+                {
+                    b.Property<string>("PlayerId")
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<long>("Tokens")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("PlayerId");
+
+                    b.ToTable("CombatTestWallets", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CombatTestWallets_NonNegative", "\"Tokens\" >= 0");
+                        });
                 });
 
             modelBuilder.Entity("AncientServer.Models.Continent", b =>
@@ -171,6 +271,25 @@ namespace AncientServer.Migrations
                     b.HasKey("PlayerId", "DungeonId", "CompletedOn");
 
                     b.ToTable("DungeonCompletions");
+                });
+
+            modelBuilder.Entity("AncientServer.Models.HeroCombatHealth", b =>
+                {
+                    b.Property<string>("HeroId")
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<decimal>("Health")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("MaxHealthAtSave")
+                        .HasColumnType("numeric");
+
+                    b.HasKey("HeroId");
+
+                    b.ToTable("HeroCombatHealth", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_HeroCombatHealth_Range", "\"MaxHealthAtSave\" > 0 AND \"Health\" >= 0 AND \"Health\" <= \"MaxHealthAtSave\"");
+                        });
                 });
 
             modelBuilder.Entity("AncientServer.Models.Player", b =>
@@ -542,6 +661,15 @@ namespace AncientServer.Migrations
                     b.ToTable("SupportTickets");
                 });
 
+            modelBuilder.Entity("AncientServer.Models.Battle", b =>
+                {
+                    b.HasOne("AncientServer.Models.Player", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("AncientServer.Models.City", b =>
                 {
                     b.HasOne("AncientServer.Models.Continent", null)
@@ -551,11 +679,29 @@ namespace AncientServer.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("AncientServer.Models.CombatTestWallet", b =>
+                {
+                    b.HasOne("AncientServer.Models.Player", null)
+                        .WithOne()
+                        .HasForeignKey("AncientServer.Models.CombatTestWallet", "PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("AncientServer.Models.DungeonCompletion", b =>
                 {
                     b.HasOne("AncientServer.Models.Player", null)
                         .WithMany()
                         .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AncientServer.Models.HeroCombatHealth", b =>
+                {
+                    b.HasOne("AncientServer.Models.PlayerHero", null)
+                        .WithOne()
+                        .HasForeignKey("AncientServer.Models.HeroCombatHealth", "HeroId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

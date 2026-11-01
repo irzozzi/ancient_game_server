@@ -30,6 +30,7 @@ namespace AncientServer.Services
         ExpectedLevelInvalid,
         LevelMismatch,
         CostUnresolved,
+        BattleActive,
         MaxLevelReached,
         InsufficientResources
     }
@@ -88,6 +89,8 @@ namespace AncientServer.Services
             new(HeroLevelUpStatus.LevelMismatch, currentLevel: currentLevel);
 
         public static HeroLevelUpResult MaxLevelReached() => new(HeroLevelUpStatus.MaxLevelReached);
+
+        public static HeroLevelUpResult BattleActive() => new(HeroLevelUpStatus.BattleActive);
 
         public static HeroLevelUpResult CostUnresolved() => new(HeroLevelUpStatus.CostUnresolved);
 

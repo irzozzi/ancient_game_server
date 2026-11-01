@@ -643,13 +643,13 @@ namespace AncientServer.Controllers
         // ========== АТАКА МОБА (ЗАЩИЩЁН JWT) ==========
         [Authorize]
         [HttpPost("mobs/{mobId}/attack")]
-        public async Task<IActionResult> AttackMob(string mobId, [FromBody] AttackMobRequest request)
+        public Task<IActionResult> AttackMob(string mobId, [FromBody] AttackMobRequest request)
         {
             var playerId = GetPlayerIdFromToken();
             if (string.IsNullOrEmpty(playerId))
-                return Unauthorized(new { error = "Токен не содержит playerId" });
+                return Task.FromResult<IActionResult>(Unauthorized(new { error = "Токен не содержит playerId" }));
 
-            return await AttackMobAtomicAsync(playerId, mobId);
+            return Task.FromResult<IActionResult>(StatusCode(410, new { code = "LEGACY_COMBAT_DISABLED", use = "/api/combat" }));
         }
 
         /// <summary>

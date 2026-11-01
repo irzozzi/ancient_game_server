@@ -196,7 +196,7 @@ public class DungeonCooldownConcurrencyTests : IAsyncLifetime
 
         await using var enterContext = _db.CreateContext();
         var controller = CreateController(enterContext, TestSeed.PlayerId);
-        var enter = controller.EnterDungeon(TestSeed.DungeonId);
+        var enter = controller.EnterDungeonAtomicAsync(TestSeed.PlayerId, TestSeed.DungeonId);
 
         var early = await Task.WhenAny(enter, Task.Delay(TimeSpan.FromMilliseconds(750)));
 
@@ -227,7 +227,7 @@ public class DungeonCooldownConcurrencyTests : IAsyncLifetime
 
             // Ошибка возникает при сохранении награды игроку, то есть уже после того,
             // как в том же SaveChanges подготовлена отметка о прохождении.
-            var exception = await Record.ExceptionAsync(() => controller.EnterDungeon(TestSeed.DungeonId));
+            var exception = await Record.ExceptionAsync(() => controller.EnterDungeonAtomicAsync(TestSeed.PlayerId, TestSeed.DungeonId));
 
             Assert.NotNull(exception);
         }
@@ -256,7 +256,7 @@ public class DungeonCooldownConcurrencyTests : IAsyncLifetime
             await using var context = _db.CreateContext();
             var controller = CreateController(context, playerId);
             await start.Task;
-            return await controller.EnterDungeon(dungeonId);
+            return await controller.EnterDungeonAtomicAsync(playerId, dungeonId);
         }).ToArray();
 
         start.SetResult();
@@ -267,7 +267,7 @@ public class DungeonCooldownConcurrencyTests : IAsyncLifetime
     {
         await using var context = _db.CreateContext();
         var controller = CreateController(context, playerId);
-        return await controller.EnterDungeon(TestSeed.DungeonId);
+        return await controller.EnterDungeonAtomicAsync(playerId, TestSeed.DungeonId);
     }
 
     private async Task<DungeonView> ReadDungeonViewAsync(string playerId)

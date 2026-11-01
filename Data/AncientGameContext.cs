@@ -31,6 +31,44 @@ namespace AncientServer.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<Battle>(e =>
+            {
+                e.HasKey(b => b.Id);
+                e.Property(b => b.Id).HasMaxLength(32);
+                e.Property(b => b.PlayerId).HasMaxLength(32);
+                e.Property(b => b.SquadId).HasMaxLength(32);
+                e.Property(b => b.CommandId).HasMaxLength(64);
+                e.Property(b => b.Kind).HasMaxLength(16);
+                e.Property(b => b.TargetId).HasMaxLength(64);
+                e.Property(b => b.ProfileId).HasMaxLength(64);
+                e.Property(b => b.SnapshotJson).HasColumnType("jsonb");
+                e.Property(b => b.PlannedResultJson).HasColumnType("jsonb");
+                e.Property(b => b.FinalResultJson).HasColumnType("jsonb");
+                e.HasIndex(b => new { b.PlayerId, b.CommandId }).IsUnique();
+                e.HasIndex(b => b.PlayerId).IsUnique().HasFilter("\"Active\"");
+                e.HasIndex(b => b.TargetId).IsUnique().HasFilter("\"Active\" AND \"Kind\" = 'camp'");
+                e.HasOne<Player>().WithMany().HasForeignKey(b => b.PlayerId).OnDelete(DeleteBehavior.Cascade);
+                e.ToTable("Battles", t => t.HasCheckConstraint("CK_Battles_State",
+                    "\"Kind\" IN ('camp','dungeon') AND \"ReadyAtUtc\" >= \"StartedAtUtc\" AND " +
+                    "((\"Active\" AND \"FinishedAtUtc\" IS NULL AND \"FinalResultJson\" IS NULL AND NOT \"Cancelled\") OR " +
+                    "(NOT \"Active\" AND \"FinishedAtUtc\" IS NOT NULL AND \"FinalResultJson\" IS NOT NULL))"));
+            });
+            modelBuilder.Entity<HeroCombatHealth>(e =>
+            {
+                e.HasKey(h => h.HeroId);
+                e.HasOne<PlayerHero>().WithOne().HasForeignKey<HeroCombatHealth>(h => h.HeroId).OnDelete(DeleteBehavior.Cascade);
+                e.Property(h => h.Health).HasColumnType("numeric");
+                e.Property(h => h.MaxHealthAtSave).HasColumnType("numeric");
+                e.ToTable("HeroCombatHealth", t => t.HasCheckConstraint("CK_HeroCombatHealth_Range",
+                    "\"MaxHealthAtSave\" > 0 AND \"Health\" >= 0 AND \"Health\" <= \"MaxHealthAtSave\""));
+            });
+            modelBuilder.Entity<CombatTestWallet>(e =>
+            {
+                e.HasKey(w => w.PlayerId);
+                e.HasOne<Player>().WithOne().HasForeignKey<CombatTestWallet>(w => w.PlayerId).OnDelete(DeleteBehavior.Cascade);
+                e.ToTable("CombatTestWallets", t => t.HasCheckConstraint("CK_CombatTestWallets_NonNegative", "\"Tokens\" >= 0"));
+            });
+
             // Континент
             modelBuilder.Entity<Continent>(entity =>
             {

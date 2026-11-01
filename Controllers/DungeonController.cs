@@ -31,13 +31,13 @@ namespace AncientServer.Controllers
         /// </summary>
         [Authorize]
         [HttpPost("{dungeonId}/enter")]
-        public async Task<IActionResult> EnterDungeon(string dungeonId)
+        public Task<IActionResult> EnterDungeon(string dungeonId)
         {
             var playerId = GetPlayerIdFromToken();
             if (string.IsNullOrEmpty(playerId))
-                return Unauthorized(new { error = "Токен не содержит playerId" });
+                return Task.FromResult<IActionResult>(Unauthorized(new { error = "Токен не содержит playerId" }));
 
-            return await EnterDungeonAtomicAsync(playerId, dungeonId);
+            return Task.FromResult<IActionResult>(StatusCode(410, new { code = "LEGACY_COMBAT_DISABLED", use = "/api/combat" }));
         }
 
         /// <summary>

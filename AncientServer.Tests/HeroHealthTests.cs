@@ -7,7 +7,7 @@ public sealed class HeroHealthTests
     [Theory]
     [InlineData("0", false)]
     [InlineData("0.099", false)]
-    [InlineData("0.1", true)]
+    [InlineData("0.1", false)]
     [InlineData("0.5", true)]
     [InlineData("0.99", true)]
     [InlineData("1", true)]

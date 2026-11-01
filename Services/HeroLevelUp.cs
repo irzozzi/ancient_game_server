@@ -74,6 +74,9 @@ namespace AncientServer.Services
             if (hero is null)
                 return HeroLevelUpResult.HeroNotFound();
 
+            if (await context.Set<Battle>().AnyAsync(b => b.PlayerId == playerId && b.Active, cancellationToken))
+                return HeroLevelUpResult.BattleActive(); // C05: no progression during the frozen combat snapshot.
+
             if (hero.Level != expectedLevel.Value)
                 return HeroLevelUpResult.Mismatch(hero.Level);
 

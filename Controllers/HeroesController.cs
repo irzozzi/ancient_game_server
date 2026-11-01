@@ -133,6 +133,9 @@ namespace AncientServer.Controllers
                 case HeroLevelUpStatus.MaxLevelReached:
                     return Conflict(new { error = "Достигнут максимальный уровень героя", code = "MAX_LEVEL_REACHED" });
 
+                case HeroLevelUpStatus.BattleActive:
+                    return Conflict(new { code = "BATTLE_ACTIVE" });
+
                 case HeroLevelUpStatus.CostUnresolved:
                     return Conflict(new
                     {

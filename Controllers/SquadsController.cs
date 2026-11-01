@@ -51,6 +51,7 @@ public sealed class SquadsController : ControllerBase
         {
             RosterStatus.Success => NoContent(),
             RosterStatus.InvalidPosition => BadRequest(new { code = "POSITION_INVALID", capacity = SquadRoster.Capacity }),
+            RosterStatus.BattleActive => Conflict(new { code = "BATTLE_ACTIVE" }),
             RosterStatus.HeroAlreadyAssigned => Conflict(new { code = "HERO_ALREADY_ASSIGNED" }),
             _ => NotFound(new { code = "NOT_FOUND" })
         };

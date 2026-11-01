@@ -150,7 +150,7 @@ public class MobAttackConcurrencyTests : IAsyncLifetime
 
         await using var attackContext = _db.CreateContext();
         var controller = CreateController(attackContext, TestSeed.PlayerId);
-        var attack = controller.AttackMob(TestSeed.MobId, new AttackMobRequest());
+        var attack = controller.AttackMobAtomicAsync(TestSeed.PlayerId, TestSeed.MobId);
 
         var early = await Task.WhenAny(attack, Task.Delay(TimeSpan.FromMilliseconds(750)));
 
@@ -183,7 +183,7 @@ public class MobAttackConcurrencyTests : IAsyncLifetime
             // Ошибка возникает при сохранении второго участника транзакции (игрока),
             // уже после того, как смерть моба была изменена в том же SaveChanges.
             var exception = await Record.ExceptionAsync(() =>
-                controller.AttackMob(TestSeed.MobId, new AttackMobRequest()));
+                controller.AttackMobAtomicAsync(TestSeed.PlayerId, TestSeed.MobId));
 
             Assert.NotNull(exception);
         }
@@ -214,7 +214,7 @@ public class MobAttackConcurrencyTests : IAsyncLifetime
             await using var context = _db.CreateContext();
             var controller = CreateController(context, playerId);
             await start.Task;
-            return await controller.AttackMob(mobId, new AttackMobRequest { PlayerId = playerId });
+            return await controller.AttackMobAtomicAsync(playerId, mobId);
         }).ToArray();
 
         start.SetResult();
