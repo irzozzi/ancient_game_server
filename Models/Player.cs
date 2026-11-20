@@ -21,6 +21,14 @@ namespace AncientServer.Models
         public int Platinum { get; set; } = 0;
         public int SpiritEnergy { get; set; } = 0;
 
+        /// <summary>
+        /// E02-03: златники (донатные монеты) — один настоящий целочисленный кошелёк игрока.
+        /// Это не <see cref="CombatTestWallet"/>: тот хранит тестовые жетоны боя и не является
+        /// игровой валютой. Колонка не заполняется задним числом: миграция оставляет у
+        /// существующих игроков 0, а стартовые 100 выдаёт только явная команда провижининга.
+        /// </summary>
+        public int DonationCoins { get; set; } = 0;
+
         public int CityId { get; set; } = -1;
         public float SettlementLocalX { get; set; }
         public float SettlementLocalZ { get; set; }

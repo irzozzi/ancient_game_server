@@ -46,7 +46,8 @@ public sealed class CombatController : ControllerBase
             where hero.PlayerId == Owner
             orderby h.HeroId
             select new { h.HeroId, h.Health, h.MaxHealthAtSave,
-                canFight = h.Health > h.MaxHealthAtSave * 0.10m, needsHealing = h.Health < h.MaxHealthAtSave, incapacitated = h.Health == 0m }).ToListAsync(ct);
+                canFight = h.Health > h.MaxHealthAtSave * 0.10m && !_db.Set<EstateOperation>().Any(x => x.OwnerId == Owner && x.Kind == "heal" && x.TargetId == h.HeroId && x.Status != "claimed"),
+                needsHealing = h.Health < h.MaxHealthAtSave, incapacitated = h.Health == 0m }).ToListAsync(ct);
         var testTokens = await _db.Set<CombatTestWallet>().AsNoTracking()
             .Where(w => w.PlayerId == Owner).Select(w => (long?)w.Tokens).SingleOrDefaultAsync(ct) ?? 0L;
         return Ok(new { isTest = true, activeBattleId, savedHealth = health, testTokens });

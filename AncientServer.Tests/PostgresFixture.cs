@@ -58,8 +58,8 @@ public sealed class PostgresFixture : IAsyncLifetime
     {
         await using var context = CreateContext();
         await context.Database.ExecuteSqlRawAsync(
-            "TRUNCATE TABLE \"Players\", \"Cities\", \"Continents\", \"SupportTickets\", \"PromoCodes\", \"DungeonCompletions\", \"PlayerHeroes\", \"PlayerHeroLevelResources\", \"Squads\", \"SquadMembers\", \"PlayerHeroFragments\" " +
-            "RESTART IDENTITY CASCADE");
+            "TRUNCATE TABLE \"Players\", \"Cities\", \"Continents\", \"SupportTickets\", \"PromoCodes\", \"DungeonCompletions\", \"PlayerHeroes\", \"PlayerHeroLevelResources\", \"Squads\", \"SquadMembers\", \"PlayerHeroFragments\", \"Estates\", \"Rooms\", \"EstateBuildSlots\", \"CommandReceipts\" " +
+            ", \"Guilds\" RESTART IDENTITY CASCADE");
         await TestSeed.SeedAsync(context);
     }
 

@@ -48,18 +48,8 @@ public class PlayerHeroMigrationTests : IAsyncLifetime
     [PostgresFact]
     public async Task Migration_AddsHeroTable_WithoutRemovingOldPlayerData()
     {
-        // 1. Схема до H02: таблицы PlayerHeroes ещё нет.
-        await using (var context = _db.CreateContext())
-        {
-            await context.GetService<IMigrator>().MigrateAsync(PreviousMigration);
-        }
-
-        Assert.Equal(0, await _db.CountAsync("""
-            SELECT count(*) FROM information_schema.tables
-            WHERE table_schema = 'public' AND table_name = 'PlayerHeroes'
-            """));
-
-        // 2. «Старые» данные игрока, которые существуют до миграции H02.
+        // 1. «Старые» данные игрока. Вставляются до отката схемы: текущая модель знает
+        // колонки, которых в старой схеме ещё не было (например, DonationCoins E02-03).
         await using (var context = _db.CreateContext())
         {
             context.Players.Add(new Player
@@ -93,6 +83,17 @@ public class PlayerHeroMigrationTests : IAsyncLifetime
         var playersBefore = await _db.CountAsync("SELECT count(*) FROM \"Players\"");
         var completionsBefore = await _db.CountAsync("SELECT count(*) FROM \"DungeonCompletions\"");
         var promoCodesBefore = await _db.CountAsync("SELECT count(*) FROM \"PromoCodes\"");
+
+        // 2. Схема до H02: таблицы PlayerHeroes ещё нет; строки игроков откат сохраняет.
+        await using (var context = _db.CreateContext())
+        {
+            await context.GetService<IMigrator>().MigrateAsync(PreviousMigration);
+        }
+
+        Assert.Equal(0, await _db.CountAsync("""
+            SELECT count(*) FROM information_schema.tables
+            WHERE table_schema = 'public' AND table_name = 'PlayerHeroes'
+            """));
 
         // 3. Применяем все миграции, включая AddPlayerHeroes.
         await using (var context = _db.CreateContext())

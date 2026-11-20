@@ -46,3 +46,7 @@ packages/
 # Excel-файлы с чувствительными данными (если нужно)
 # Раскомментируй, если хочешь игнорировать
 # Data/*.xlsx
+
+# Python tooling cache
+__pycache__/
+*.py[cod]

@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "1.0",
+  "contentSet": "buildings",
+  "version": 1,
+  "versionLabel": "2026-11-17.1",
+  "status": "draft",
+  "generatedAt": "2026-11-17T00:00:00Z",
+  "sources": [
+    {
+      "sourceId": "sb1",
+      "file": "бафы комнат.xlsx",
+      "sha256": "66ccff3a0c47e4efa34281cec97737d04b19880a32cf34323236078129f63c6f",
+      "sheet": "Стройка стоимость",
+      "range": "A1:O38",
+      "role": "primary",
+      "note": "Стоимость, донат мгновенный и время шага. B2 = «Стоимость платина», C42/M42 = «монет». L4 — объединённый текст примечания хранилища (L4:L38): используется как текст, не как поле требований."
+    },
+    {
+      "sourceId": "sb2",
+      "file": "бафы комнат.xlsx",
+      "sha256": "66ccff3a0c47e4efa34281cec97737d04b19880a32cf34323236078129f63c6f",
+      "sheet": "Капище",
+      "range": "A1:E38",
+      "role": "primary",
+      "note": "Требования уровней Капища (B2 = «Необходимо для строительства»). C/E/D этого листа (открытия, отряды, кап героя) в каталог шага не входят."
+    }
+  ],
+  "requires": [],
+  "fieldUnits": {
+    "level": "count",
+    "cost.amount": "resource.platinum",
+    "instantCost.amount": "resource.donation-coins",
+    "buildTime": "seconds",
+    "requirements.level": "count"
+  },
+  "rounding": {},
+  "unconfirmedPaths": [
+    "cost.amount"
+  ],
+  "items": [
+    {
+      "id": "buildings.building.kapishche-1",
+      "type": "building",
+      "state": "active",
+      "slug": "kapishche",
+      "name": "Капище",
+      "level": 1,
+      "source": {
+        "sourceId": "sb1",
+        "sheet": "Стройка стоимость",
+        "cells": ["A4", "B4", "C4", "D4", "E4", "F4"]
+      },
+      "cost": [
+        { "resource": "resource.platinum", "amount": 0 }
+      ],
+      "instantCost": null,
+      "buildTime": null,
+      "requirements": [],
+      "requirementsText": null,
+      "unlocksText": null,
+      "notes": [
+        {
+          "path": "instantCost.amount",
+          "code": "SOURCE_EMPTY",
+          "text": "SB1!C4 пуста: донат мгновенный для Капища 1 не задан. Значение null, а не 0."
+        },
+        {
+          "path": "buildTime",
+          "code": "SOURCE_EMPTY",
+          "text": "SB1!D4 и SB1!E4 пусты: время постройки Капища 1 в источнике не задано. Значение null, а не 0 секунд."
+        },
+        {
+          "path": "requirements",
+          "code": "SOURCE_EMPTY",
+          "text": "SB2!B4 пуста: для Капища 1 требований нет. Пустой список, а не null."
+        },
+        {
+          "path": "requirementsText",
+          "code": "SOURCE_EMPTY",
+          "text": "SB1!F4 пуста: примечания к требованию нет."
+        },
+        {
+          "path": "unlocksText",
+          "code": "SOURCE_EMPTY",
+          "text": "SB2!C4 пуста: открытий на Капище 1 не указано."
+        }
+      ],
+      "provenance": {
+        "level": "sb1!A4",
+        "cost.amount": "sb1!B4",
+        "instantCost.amount": "sb1!C4",
+        "buildTime": "sb1!D4",
+        "buildTime.text": "sb1!E4",
+        "requirements": "sb2!B4",
+        "requirementsText": "sb1!F4",
+        "unlocksText": "sb2!C4"
+      }
+    },
+    {
+      "id": "buildings.building.kapishche-2",
+      "type": "building",
+      "state": "active",
+      "slug": "kapishche",
+      "name": "Капище",
+      "level": 2,
+      "source": {
+        "sourceId": "sb1",
+        "sheet": "Стройка стоимость",
+        "cells": ["A5", "B5", "C5", "D5", "E5", "F5"]
+      },
+      "cost": [
+        { "resource": "resource.platinum", "amount": 100 }
+      ],
+      "instantCost": { "resource": "resource.donation-coins", "amount": 15 },
+      "buildTime": 60,
+      "requirements": [
+        { "building": "buildings.building.khranilishche-1", "level": 1 }
+      ],
+      "requirementsText": "Нужно Хранилище 1 ур",
+      "unlocksText": null,
+      "notes": [
+        {
+          "path": "unlocksText",
+          "code": "SOURCE_EMPTY",
+          "text": "SB2!C5 пуста: открытий на Капище 2 не указано."
+        }
+      ],
+      "provenance": {
+        "level": "sb1!A5",
+        "cost.amount": "sb1!B5",
+        "instantCost.amount": "sb1!C5",
+        "buildTime": "sb1!D5",
+        "buildTime.text": "sb1!E5",
+        "requirements": "sb2!B5",
+        "requirementsText": "sb1!F5",
+        "unlocksText": "sb2!C5"
+      }
+    },
+    {
+      "id": "buildings.building.masterskaya-dukha-1",
+      "type": "building",
+      "state": "active",
+      "slug": "masterskaya-dukha",
+      "name": "Мастерская духа",
+      "level": 1,
+      "source": {
+        "sourceId": "sb1",
+        "sheet": "Стройка стоимость",
+        "cells": ["H4", "I4", "M4", "N4", "O4"]
+      },
+      "cost": [
+        { "resource": null, "amount": 50 }
+      ],
+      "instantCost": { "resource": "resource.donation-coins", "amount": 1 },
+      "buildTime": 3,
+      "requirements": [],
+      "notes": [
+        {
+          "path": "cost.amount",
+          "code": "UNIT_UNCONFIRMED",
+          "text": "SB1!I2 = «Стоимость» без названия ресурса (Q9 BUILDING-DATA-SPEC). 50 — значение SB1!I4; валюта не подставлена, поле в unconfirmedPaths."
+        },
+        {
+          "path": "requirements",
+          "code": "SOURCE_EMPTY",
+          "text": "SB2!B описывает требования только для уровней Капища; для мастерской требование комнаты в источнике не задано (пустой список). Доступность по уровню Капища — правило поместья E-OWNER-DECISIONS-20261106."
+        }
+      ],
+      "provenance": {
+        "level": "sb1!H4",
+        "cost.amount": "sb1!I4",
+        "instantCost.amount": "sb1!M4",
+        "buildTime": "sb1!N4",
+        "buildTime.text": "sb1!O4"
+      }
+    },
+    {
+      "id": "buildings.building.platinovaya-masterskaya-1",
+      "type": "building",
+      "state": "active",
+      "slug": "platinovaya-masterskaya",
+      "name": "Платиновый мастерская",
+      "level": 1,
+      "source": {
+        "sourceId": "sb1",
+        "sheet": "Стройка стоимость",
+        "cells": ["H4", "J4", "M4", "N4", "O4"]
+      },
+      "cost": [
+        { "resource": null, "amount": 50 }
+      ],
+      "instantCost": { "resource": "resource.donation-coins", "amount": 1 },
+      "buildTime": 3,
+      "requirements": [],
+      "notes": [
+        {
+          "path": "cost.amount",
+          "code": "UNIT_UNCONFIRMED",
+          "text": "SB1!J2 входит в объединённую шапку «Стоимость» без названия ресурса (Q9). 50 — значение SB1!J4; валюта не подставлена, поле в unconfirmedPaths."
+        },
+        {
+          "path": "requirements",
+          "code": "SOURCE_EMPTY",
+          "text": "SB2!B описывает требования только для уровней Капища; для мастерской требование комнаты в источнике не задано (пустой список). Доступность по уровню Капища — правило поместья E-OWNER-DECISIONS-20261106."
+        }
+      ],
+      "provenance": {
+        "level": "sb1!H4",
+        "cost.amount": "sb1!J4",
+        "instantCost.amount": "sb1!M4",
+        "buildTime": "sb1!N4",
+        "buildTime.text": "sb1!O4"
+      }
+    },
+    {
+      "id": "buildings.building.khranilishche-1",
+      "type": "building",
+      "state": "active",
+      "slug": "khranilishche",
+      "name": "Хранилище",
+      "level": 1,
+      "source": {
+        "sourceId": "sb1",
+        "sheet": "Стройка стоимость",
+        "cells": ["H4", "K4", "M4", "N4", "O4"]
+      },
+      "cost": [
+        { "resource": null, "amount": 50 }
+      ],
+      "instantCost": { "resource": "resource.donation-coins", "amount": 1 },
+      "buildTime": 3,
+      "requirements": [
+        { "building": "buildings.building.masterskaya-dukha-1", "level": 1 },
+        { "building": "buildings.building.platinovaya-masterskaya-1", "level": 1 }
+      ],
+      "requirementsText": "!!!!Для стройки хранилища необходимы построенные Мастерская духа и Платины соответствующего уровня (например для постройки хранилища 2 уровня нужна Платина и Энергия 2 уровня)",
+      "notes": [
+        {
+          "path": "cost.amount",
+          "code": "UNIT_UNCONFIRMED",
+          "text": "SB1!K2 входит в объединённую шапку «Стоимость» без названия ресурса (Q9). 50 — значение SB1!K4; валюта не подставлена, поле в unconfirmedPaths."
+        }
+      ],
+      "provenance": {
+        "level": "sb1!H4",
+        "cost.amount": "sb1!K4",
+        "instantCost.amount": "sb1!M4",
+        "buildTime": "sb1!N4",
+        "buildTime.text": "sb1!O4",
+        "requirements": "decisions:E-OWNER-DECISIONS-20261106#rooms",
+        "requirementsText": "sb1!L4"
+      }
+    }
+  ],
+  "digest": "188dd6de05572c17ea0b43fbf54ce3d798eebed0f7903f468c007646b20b4d57"
+}

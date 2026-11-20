@@ -72,6 +72,8 @@ internal static class BattleSession
         var attackers = new List<CombatFighter>();
         foreach (var member in members)
         {
+            if (await db.Set<EstateOperation>().AnyAsync(x => x.OwnerId == owner && x.Kind == "heal" && x.TargetId == member.PlayerHeroId && x.Status != "claimed", ct))
+                return BattleReply.Error("HERO_HEALING");
             var hero = await db.PlayerHeroes.AsNoTracking().SingleOrDefaultAsync(h => h.Id == member.PlayerHeroId && h.PlayerId == owner, ct);
             if (hero is null) return BattleReply.Error("INVALID_HERO");
             var template = HeroContent.Find(hero.TemplateId, hero.TemplateVersion);

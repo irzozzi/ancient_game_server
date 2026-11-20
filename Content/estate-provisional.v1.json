@@ -1,0 +1,12 @@
+{
+  "version": "estate-provisional.v1",
+  "authorization": "Owner 2026-11-20: missing values may be placeholders or chosen logically",
+  "unlabelledBuildingCurrency": "platinum",
+  "healSpiritPerMissingPercent": 1,
+  "healSecondsPerMissingPercent": 6,
+  "guildCreationPlatinum": 0,
+  "guildMemberLimit": 50,
+  "guildOpenJoin": true,
+  "guildLeaveCooldownSeconds": 0,
+  "initialStorageCapacity": 2000
+}

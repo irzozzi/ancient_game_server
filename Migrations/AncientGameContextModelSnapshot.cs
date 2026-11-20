@@ -196,6 +196,57 @@ namespace AncientServer.Migrations
                         });
                 });
 
+            modelBuilder.Entity("AncientServer.Models.CommandReceipt", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("CommandId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Fingerprint")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<string>("OperationId")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("OwnerId")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("ResponseJson")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("ResponseStatus")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Scope")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OperationId");
+
+                    b.HasIndex("OwnerId", "Scope", "CommandId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_CommandReceipts_Owner_Scope_Command");
+
+                    b.ToTable("CommandReceipts", (string)null);
+                });
+
             modelBuilder.Entity("AncientServer.Models.Continent", b =>
                 {
                     b.Property<int>("Id")
@@ -273,6 +324,179 @@ namespace AncientServer.Migrations
                     b.ToTable("DungeonCompletions");
                 });
 
+            modelBuilder.Entity("AncientServer.Models.Estate", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("OwnerId")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OwnerId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Estates_OwnerId");
+
+                    b.ToTable("Estates", (string)null);
+                });
+
+            modelBuilder.Entity("AncientServer.Models.EstateBuildSlot", b =>
+                {
+                    b.Property<string>("EstateId")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("EstateId");
+
+                    b.ToTable("EstateBuildSlots", (string)null);
+                });
+
+            modelBuilder.Entity("AncientServer.Models.EstateInventory", b =>
+                {
+                    b.Property<string>("OwnerId")
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("Item")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<int>("Amount")
+                        .HasColumnType("integer");
+
+                    b.HasKey("OwnerId", "Item");
+
+                    b.ToTable("EstateInventories", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_EstateInventories_Amount", "\"Amount\" >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("AncientServer.Models.EstateOperation", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("EstateId")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<string>("OwnerId")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTime>("ReadyAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("RoomKind")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("SnapshotJson")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("StartedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<string>("TargetId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<int>("TargetLevel")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EstateId")
+                        .IsUnique()
+                        .HasFilter("\"Kind\" = 'build' AND \"Status\" <> 'claimed'");
+
+                    b.HasIndex("OwnerId", "Kind", "TargetId")
+                        .IsUnique()
+                        .HasFilter("\"Status\" <> 'claimed'");
+
+                    b.ToTable("EstateOperations", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_EstateOperations_State", "\"Kind\" IN ('build','shards','heal') AND \"Status\" IN ('running','ready','claimed')");
+
+                            t.HasCheckConstraint("CK_EstateOperations_Time", "\"ReadyAtUtc\" >= \"StartedAtUtc\"");
+                        });
+                });
+
+            modelBuilder.Entity("AncientServer.Models.Guild", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
+                    b.Property<string>("ResearchJson")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Guilds", (string)null);
+                });
+
+            modelBuilder.Entity("AncientServer.Models.GuildMembership", b =>
+                {
+                    b.Property<string>("PlayerId")
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("GuildId")
+                        .IsRequired()
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("PlayerId");
+
+                    b.HasIndex("GuildId")
+                        .IsUnique()
+                        .HasFilter("\"Role\" = 'leader'");
+
+                    b.HasIndex("GuildId", "Role");
+
+                    b.ToTable("GuildMemberships", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_GuildMemberships_Role", "\"Role\" IN ('leader','officer','member')");
+                        });
+                });
+
             modelBuilder.Entity("AncientServer.Models.HeroCombatHealth", b =>
                 {
                     b.Property<string>("HeroId")
@@ -328,6 +552,9 @@ namespace AncientServer.Migrations
                         .IsRequired()
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)");
+
+                    b.Property<int>("DonationCoins")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Email")
                         .HasMaxLength(255)
@@ -408,7 +635,10 @@ namespace AncientServer.Migrations
                     b.HasIndex("Username")
                         .IsUnique();
 
-                    b.ToTable("Players");
+                    b.ToTable("Players", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Players_DonationCoins_NonNegative", "\"DonationCoins\" >= 0");
+                        });
                 });
 
             modelBuilder.Entity("AncientServer.Models.PlayerHero", b =>
@@ -562,6 +792,89 @@ namespace AncientServer.Migrations
                     b.ToTable("PromoCodes");
                 });
 
+            modelBuilder.Entity("AncientServer.Models.Room", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("EstateId")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("SlotId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EstateId", "Kind");
+
+                    b.HasIndex("EstateId", "SlotId")
+                        .IsUnique();
+
+                    b.ToTable("Rooms", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Rooms_Level", "\"Level\" >= 1 AND \"Level\" <= 35");
+
+                            t.HasCheckConstraint("CK_Rooms_SlotAndKind", "\"SlotId\" <> '' AND \"Kind\" <> ''");
+                        });
+                });
+
+            modelBuilder.Entity("AncientServer.Models.RoomProduction", b =>
+                {
+                    b.Property<string>("RoomId")
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTime>("AccruedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("Buffer")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)");
+
+                    b.Property<int>("BufferCapacity")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ContentVersion")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("OwnerId")
+                        .IsRequired()
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<decimal>("PerHour")
+                        .HasPrecision(28, 12)
+                        .HasColumnType("numeric(28,12)");
+
+                    b.Property<string>("Resource")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("RoomId");
+
+                    b.HasIndex("OwnerId");
+
+                    b.ToTable("RoomProductions", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_RoomProductions_Amounts", "\"Buffer\" >= 0 AND \"PerHour\" >= 0 AND \"BufferCapacity\" > 0 AND \"Buffer\" <= \"BufferCapacity\"");
+                        });
+                });
+
             modelBuilder.Entity("AncientServer.Models.Squad", b =>
                 {
                     b.Property<string>("Id")
@@ -688,12 +1001,80 @@ namespace AncientServer.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("AncientServer.Models.CommandReceipt", b =>
+                {
+                    b.HasOne("AncientServer.Models.Player", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("AncientServer.Models.DungeonCompletion", b =>
                 {
                     b.HasOne("AncientServer.Models.Player", null)
                         .WithMany()
                         .HasForeignKey("PlayerId")
                         .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AncientServer.Models.Estate", b =>
+                {
+                    b.HasOne("AncientServer.Models.Player", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AncientServer.Models.EstateBuildSlot", b =>
+                {
+                    b.HasOne("AncientServer.Models.Estate", "Estate")
+                        .WithOne("BuildSlot")
+                        .HasForeignKey("AncientServer.Models.EstateBuildSlot", "EstateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Estate");
+                });
+
+            modelBuilder.Entity("AncientServer.Models.EstateInventory", b =>
+                {
+                    b.HasOne("AncientServer.Models.Player", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AncientServer.Models.EstateOperation", b =>
+                {
+                    b.HasOne("AncientServer.Models.Estate", null)
+                        .WithMany()
+                        .HasForeignKey("EstateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AncientServer.Models.Player", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AncientServer.Models.GuildMembership", b =>
+                {
+                    b.HasOne("AncientServer.Models.Guild", null)
+                        .WithMany()
+                        .HasForeignKey("GuildId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AncientServer.Models.Player", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
@@ -733,6 +1114,32 @@ namespace AncientServer.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("AncientServer.Models.Room", b =>
+                {
+                    b.HasOne("AncientServer.Models.Estate", "Estate")
+                        .WithMany("Rooms")
+                        .HasForeignKey("EstateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Estate");
+                });
+
+            modelBuilder.Entity("AncientServer.Models.RoomProduction", b =>
+                {
+                    b.HasOne("AncientServer.Models.Player", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AncientServer.Models.Room", null)
+                        .WithMany()
+                        .HasForeignKey("RoomId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("AncientServer.Models.Squad", b =>
                 {
                     b.HasOne("AncientServer.Models.Player", null)
@@ -757,6 +1164,13 @@ namespace AncientServer.Migrations
                         .HasPrincipalKey("Id", "PlayerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("AncientServer.Models.Estate", b =>
+                {
+                    b.Navigation("BuildSlot");
+
+                    b.Navigation("Rooms");
                 });
 #pragma warning restore 612, 618
         }

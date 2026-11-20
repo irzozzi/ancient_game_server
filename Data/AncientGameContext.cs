@@ -29,8 +29,67 @@ namespace AncientServer.Data
         public DbSet<Squad> Squads { get; set; }
         public DbSet<SquadMember> SquadMembers { get; set; }
 
+        /// <summary>E02-02: поместья игроков (основное здание и владелец комнат).</summary>
+        public DbSet<Estate> Estates { get; set; }
+
+        /// <summary>E02-02: экземпляры комнат; стабильный SlotId отдельно от Kind.</summary>
+        public DbSet<Room> Rooms { get; set; }
+
+        /// <summary>E02-02: единственный общий строительный слот поместья.</summary>
+        public DbSet<EstateBuildSlot> EstateBuildSlots { get; set; }
+
+        /// <summary>E02-03: квитанции успешно применённых команд (`owner+scope+commandId`).</summary>
+        public DbSet<CommandReceipt> CommandReceipts { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            // CODEX E: player row locks serialize every estate command across processes.
+            modelBuilder.Entity<EstateOperation>(e =>
+            {
+                e.HasKey(x => x.Id);
+                e.Property(x => x.Id).HasMaxLength(32);
+                e.Property(x => x.OwnerId).HasMaxLength(32);
+                e.Property(x => x.EstateId).HasMaxLength(32);
+                e.Property(x => x.TargetId).HasMaxLength(64);
+                e.Property(x => x.Kind).HasMaxLength(16);
+                e.Property(x => x.Status).HasMaxLength(16);
+                e.HasOne<Player>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
+                e.HasOne<Estate>().WithMany().HasForeignKey(x => x.EstateId).OnDelete(DeleteBehavior.Cascade);
+                e.HasIndex(x => x.EstateId).IsUnique().HasFilter("\"Kind\" = 'build' AND \"Status\" <> 'claimed'");
+                e.HasIndex(x => new { x.OwnerId, x.Kind, x.TargetId }).IsUnique().HasFilter("\"Status\" <> 'claimed'");
+                e.ToTable("EstateOperations", t =>
+                {
+                    t.HasCheckConstraint("CK_EstateOperations_State", "\"Kind\" IN ('build','shards','heal') AND \"Status\" IN ('running','ready','claimed')");
+                    t.HasCheckConstraint("CK_EstateOperations_Time", "\"ReadyAtUtc\" >= \"StartedAtUtc\"");
+                });
+            });
+            modelBuilder.Entity<RoomProduction>(e =>
+            {
+                e.HasKey(x => x.RoomId);
+                e.Property(x => x.Buffer).HasPrecision(28, 12);
+                e.Property(x => x.PerHour).HasPrecision(28, 12);
+                e.HasOne<Room>().WithMany().HasForeignKey(x => x.RoomId).OnDelete(DeleteBehavior.Cascade);
+                e.HasOne<Player>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
+                e.ToTable("RoomProductions", t => t.HasCheckConstraint("CK_RoomProductions_Amounts",
+                    "\"Buffer\" >= 0 AND \"PerHour\" >= 0 AND \"BufferCapacity\" > 0 AND \"Buffer\" <= \"BufferCapacity\""));
+            });
+            modelBuilder.Entity<EstateInventory>(e =>
+            {
+                e.HasKey(x => new { x.OwnerId, x.Item });
+                e.Property(x => x.Item).HasMaxLength(64);
+                e.HasOne<Player>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
+                e.ToTable("EstateInventories", t => t.HasCheckConstraint("CK_EstateInventories_Amount", "\"Amount\" >= 0"));
+            });
+            modelBuilder.Entity<Guild>(e => { e.HasKey(x => x.Id); e.Property(x => x.Id).HasMaxLength(32); e.Property(x => x.Name).HasMaxLength(40); e.ToTable("Guilds"); });
+            modelBuilder.Entity<GuildMembership>(e =>
+            {
+                e.HasKey(x => x.PlayerId);
+                e.HasOne<Player>().WithMany().HasForeignKey(x => x.PlayerId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne<Guild>().WithMany().HasForeignKey(x => x.GuildId).OnDelete(DeleteBehavior.Cascade);
+                e.HasIndex(x => x.GuildId).IsUnique().HasFilter("\"Role\" = 'leader'");
+                e.HasIndex(x => new { x.GuildId, x.Role });
+                e.ToTable("GuildMemberships", t => t.HasCheckConstraint("CK_GuildMemberships_Role", "\"Role\" IN ('leader','officer','member')"));
+            });
             modelBuilder.Entity<Battle>(e =>
             {
                 e.HasKey(b => b.Id);
@@ -118,6 +177,13 @@ namespace AncientServer.Data
             // Игрок
             modelBuilder.Entity<Player>(entity =>
             {
+                // E02-03: златники — целочисленный кошелёк игрока. Ограничение ≥ 0 не даёт
+                // увести баланс в минус в обход кода; стартовое значение выдаёт только
+                // `estate.provision`, миграция существующим игрокам ничего не начисляет.
+                entity.ToTable("Players", table => table.HasCheckConstraint(
+                    "CK_Players_DonationCoins_NonNegative",
+                    "\"DonationCoins\" >= 0"));
+
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.Id).HasMaxLength(32);
                 entity.Property(e => e.Username).HasMaxLength(20).IsRequired();
@@ -285,6 +351,114 @@ namespace AncientServer.Data
                 entity.HasOne<Player>()
                     .WithMany()
                     .HasForeignKey(e => e.PlayerId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            // E02-02: поместье, комнаты и единственный общий строительный слот
+            // (SERVER-TIME-AND-COMMANDS.md §8.4, §12.2; E-OWNER-DECISIONS-20261106 B1–B5).
+            //
+            // Уровень поместья не хранится отдельно: он равен уровню комнаты `kapishche`,
+            // иначе появился бы второй источник истины. Уровень комнаты — факт, а не статус
+            // операции: `running/ready/claimed` живут в `Operations` (E03/E04, политика U1).
+            modelBuilder.Entity<Estate>(entity =>
+            {
+                entity.ToTable("Estates");
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Id).HasMaxLength(32);
+                entity.Property(e => e.OwnerId).HasMaxLength(32).IsRequired();
+                entity.Property(e => e.CreatedAtUtc).HasColumnType("timestamp with time zone");
+
+                // Индекс нужен чтению «только свои объекты». E02-03 делает его уникальным:
+                // у игрока ровно одно стартовое поместье, и повторная выдача невозможна
+                // на уровне БД, а не только проверкой обработчика (§12.2).
+                entity.HasIndex(e => e.OwnerId)
+                    .IsUnique()
+                    .HasDatabaseName("UX_Estates_OwnerId");
+
+                // Удаление игрока удаляет поместье, его комнаты и слот — без «сирот»
+                // (та же конвенция, что у PlayerHero и DungeonCompletion).
+                entity.HasOne<Player>()
+                    .WithMany()
+                    .HasForeignKey(e => e.OwnerId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<Room>(entity =>
+            {
+                entity.ToTable("Rooms", table =>
+                {
+                    // Уровни всех комнат — 1…35, как в книге `бафы комнат.xlsx` (SB1 `A4:A38`);
+                    // BUILDING-DATA-SPEC.md §2: «уровень 1–35 — это уровень Капище (поместья)».
+                    table.HasCheckConstraint(
+                        "CK_Rooms_Level",
+                        $"\"Level\" >= {Room.MinLevel} AND \"Level\" <= {Room.MaxLevel}");
+
+                    // Пустой слот или тип не является комнатой: значение не «исправляется»
+                    // базой по умолчанию, а отклоняется.
+                    table.HasCheckConstraint(
+                        "CK_Rooms_SlotAndKind",
+                        "\"SlotId\" <> '' AND \"Kind\" <> ''");
+                });
+
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Id).HasMaxLength(32);
+                entity.Property(e => e.EstateId).HasMaxLength(32).IsRequired();
+                entity.Property(e => e.SlotId).HasMaxLength(Room.SlotIdMaxLength).IsRequired();
+                entity.Property(e => e.Kind).HasMaxLength(Room.KindMaxLength).IsRequired();
+                entity.Property(e => e.CreatedAtUtc).HasColumnType("timestamp with time zone");
+
+                // Стабильный слот уникален в пределах поместья: две комнаты не могут занять
+                // один слот. Тип намеренно НЕ уникален (B1–B5, U2): будущие отдельные
+                // открываемые комнаты могут иметь одинаковый Kind в разных SlotId.
+                entity.HasIndex(e => new { e.EstateId, e.SlotId }).IsUnique();
+                entity.HasIndex(e => new { e.EstateId, e.Kind });
+
+                entity.HasOne(e => e.Estate)
+                    .WithMany(estate => estate.Rooms)
+                    .HasForeignKey(e => e.EstateId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<EstateBuildSlot>(entity =>
+            {
+                // Ключ — поместье: «один общий строительный слот на поместье» (§8.4)
+                // обеспечивается схемой, а не только кодом. Статус стройки не дублируется:
+                // его добавит E03 в `Operations` вместе с частичным уникальным индексом (§10.2).
+                entity.ToTable("EstateBuildSlots");
+                entity.HasKey(e => e.EstateId);
+                entity.Property(e => e.EstateId).HasMaxLength(32);
+                entity.Property(e => e.CreatedAtUtc).HasColumnType("timestamp with time zone");
+
+                entity.HasOne(e => e.Estate)
+                    .WithOne(estate => estate.BuildSlot)
+                    .HasForeignKey<EstateBuildSlot>(e => e.EstateId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            // E02-03: квитанции команд (SERVER-TIME-AND-COMMANDS.md §3–§4, §7).
+            // Уникальный ключ — межпроцессная защита идемпотентности; он не заменяется
+            // блокировкой в памяти. Удаление игрока удаляет его квитанции, как поместья.
+            modelBuilder.Entity<CommandReceipt>(entity =>
+            {
+                entity.ToTable("CommandReceipts");
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Id).HasMaxLength(32);
+                entity.Property(e => e.OwnerId).HasMaxLength(32).IsRequired();
+                entity.Property(e => e.Scope).HasMaxLength(32).IsRequired();
+                entity.Property(e => e.CommandId).HasMaxLength(64).IsRequired();
+                entity.Property(e => e.Fingerprint).HasMaxLength(64).IsRequired();
+                entity.Property(e => e.OperationId).HasMaxLength(32);
+                entity.Property(e => e.ResponseJson).IsRequired();
+                entity.Property(e => e.CreatedAtUtc).HasColumnType("timestamp with time zone");
+
+                entity.HasIndex(e => new { e.OwnerId, e.Scope, e.CommandId })
+                    .IsUnique()
+                    .HasDatabaseName("UX_CommandReceipts_Owner_Scope_Command");
+                entity.HasIndex(e => e.OperationId);
+
+                entity.HasOne<Player>()
+                    .WithMany()
+                    .HasForeignKey(e => e.OwnerId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
         }

@@ -243,6 +243,11 @@ namespace AncientServer.Controllers
             if (string.IsNullOrEmpty(playerId))
                 return Unauthorized(new { error = "Токен не содержит playerId" });
 
+            // CODEX E: serialize settlement before the one-time estate grant.
+            await using var spawnTx = await _context.Database.BeginTransactionAsync();
+            await GatheringLock.LockCityAsync(_context, request.CityId);
+            await GatheringLock.LockPlayerAsync(_context, playerId);
+
             var player = await _context.Players.FindAsync(playerId);
             if (player == null) return NotFound(new { error = "Игрок не найден" });
             if (player.CityId != -1) return BadRequest(new { error = "Игрок уже имеет поселение" });
@@ -312,11 +317,17 @@ namespace AncientServer.Controllers
             _context.Entry(city).Property(c => c.Settlements).IsModified = true;
 
             await _context.SaveChangesAsync();
+            await spawnTx.CommitAsync();
+            await spawnTx.DisposeAsync();
+            // Recoverable separately via POST /api/Estate/provision after a process crash.
+            var provision = await EstateProvisioning.ProvisionAsync(_context, playerId,
+                "settlement-start-v1", TimeProvider.System);
 
             return Ok(new
             {
                 success = true,
                 message = $"Добро пожаловать в город {city.Id} на {continent.Name}!",
+                estateProvisioning = provision.Code,
                 player = new
                 {
                     player.Id,

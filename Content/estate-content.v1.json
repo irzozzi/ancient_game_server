@@ -1,0 +1,4402 @@
+{
+  "version": "estate.v1",
+  "sources": [
+    {
+      "file": "бафы комнат.xlsx",
+      "sha256": "66ccff3a0c47e4efa34281cec97737d04b19880a32cf34323236078129f63c6f"
+    },
+    {
+      "file": "стройка_ресурсы_производство_05_июля_26.xlsx",
+      "sha256": "afa58bdde79a6e2dd3ef589bb2aa145313a1cf1a9c2f9d3d60a66d2991c2b37e"
+    }
+  ],
+  "buildings": [
+    {
+      "kind": "kapishche",
+      "level": 2,
+      "platinum": 100,
+      "seconds": 60,
+      "unlock": 1,
+      "source": "Стройка стоимость!B5,D5",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 3,
+      "platinum": 500,
+      "seconds": 180,
+      "unlock": 1,
+      "source": "Стройка стоимость!B6,D6",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 4,
+      "platinum": 1500,
+      "seconds": 240,
+      "unlock": 1,
+      "source": "Стройка стоимость!B7,D7",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 5,
+      "platinum": 2500,
+      "seconds": 300,
+      "unlock": 1,
+      "source": "Стройка стоимость!B8,D8",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 6,
+      "platinum": 8000,
+      "seconds": 420,
+      "unlock": 1,
+      "source": "Стройка стоимость!B9,D9",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 5
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 7,
+      "platinum": 20000,
+      "seconds": 600,
+      "unlock": 1,
+      "source": "Стройка стоимость!B10,D10",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 6
+        },
+        {
+          "kind": "hospital",
+          "level": 6
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 8,
+      "platinum": 43000,
+      "seconds": 900,
+      "unlock": 1,
+      "source": "Стройка стоимость!B11,D11",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 7
+        },
+        {
+          "kind": "guild-hall",
+          "level": 7
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 9,
+      "platinum": 84000,
+      "seconds": 1500,
+      "unlock": 1,
+      "source": "Стройка стоимость!B12,D12",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 8
+        },
+        {
+          "kind": "garrison",
+          "level": 8
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 10,
+      "platinum": 151000,
+      "seconds": 3900,
+      "unlock": 1,
+      "source": "Стройка стоимость!B13,D13",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 9
+        },
+        {
+          "kind": "hospital",
+          "level": 9
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 11,
+      "platinum": 256000,
+      "seconds": 6600,
+      "unlock": 1,
+      "source": "Стройка стоимость!B14,D14",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 10
+        },
+        {
+          "kind": "guild-hall",
+          "level": 10
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 12,
+      "platinum": 412500,
+      "seconds": 9900,
+      "unlock": 1,
+      "source": "Стройка стоимость!B15,D15",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 11
+        },
+        {
+          "kind": "garrison",
+          "level": 11
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 13,
+      "platinum": 637000,
+      "seconds": 15000,
+      "unlock": 1,
+      "source": "Стройка стоимость!B16,D16",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 12
+        },
+        {
+          "kind": "hospital",
+          "level": 12
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 14,
+      "platinum": 950500,
+      "seconds": 21600,
+      "unlock": 1,
+      "source": "Стройка стоимость!B17,D17",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 13
+        },
+        {
+          "kind": "guild-hall",
+          "level": 13
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 15,
+      "platinum": 1377000,
+      "seconds": 30300,
+      "unlock": 1,
+      "source": "Стройка стоимость!B18,D18",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 14
+        },
+        {
+          "kind": "garrison",
+          "level": 14
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 16,
+      "platinum": 1944000,
+      "seconds": 42000,
+      "unlock": 1,
+      "source": "Стройка стоимость!B19,D19",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 15
+        },
+        {
+          "kind": "hospital",
+          "level": 15
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 17,
+      "platinum": 2684000,
+      "seconds": 56700,
+      "unlock": 1,
+      "source": "Стройка стоимость!B20,D20",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 16
+        },
+        {
+          "kind": "guild-hall",
+          "level": 16
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 18,
+      "platinum": 3635000,
+      "seconds": 75600,
+      "unlock": 1,
+      "source": "Стройка стоимость!B21,D21",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 17
+        },
+        {
+          "kind": "garrison",
+          "level": 17
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 19,
+      "platinum": 4837000,
+      "seconds": 97200,
+      "unlock": 1,
+      "source": "Стройка стоимость!B22,D22",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 18
+        },
+        {
+          "kind": "hospital",
+          "level": 18
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 20,
+      "platinum": 6339000,
+      "seconds": 126000,
+      "unlock": 1,
+      "source": "Стройка стоимость!B23,D23",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 19
+        },
+        {
+          "kind": "guild-hall",
+          "level": 19
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 21,
+      "platinum": 8192000,
+      "seconds": 162000,
+      "unlock": 1,
+      "source": "Стройка стоимость!B24,D24",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 20
+        },
+        {
+          "kind": "garrison",
+          "level": 20
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 22,
+      "platinum": 10460000,
+      "seconds": 205200,
+      "unlock": 1,
+      "source": "Стройка стоимость!B25,D25",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 21
+        },
+        {
+          "kind": "hospital",
+          "level": 21
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 23,
+      "platinum": 13193000,
+      "seconds": 244800,
+      "unlock": 1,
+      "source": "Стройка стоимость!B26,D26",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 22
+        },
+        {
+          "kind": "guild-hall",
+          "level": 22
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 24,
+      "platinum": 16477000,
+      "seconds": 288000,
+      "unlock": 1,
+      "source": "Стройка стоимость!B27,D27",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 23
+        },
+        {
+          "kind": "garrison",
+          "level": 23
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 25,
+      "platinum": 20384000,
+      "seconds": 331200,
+      "unlock": 1,
+      "source": "Стройка стоимость!B28,D28",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 24
+        },
+        {
+          "kind": "hospital",
+          "level": 24
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 26,
+      "platinum": 30000000,
+      "seconds": 432000,
+      "unlock": 1,
+      "source": "Стройка стоимость!B29,D29",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 25
+        },
+        {
+          "kind": "guild-hall",
+          "level": 25
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 27,
+      "platinum": 45600000,
+      "seconds": 604800,
+      "unlock": 1,
+      "source": "Стройка стоимость!B30,D30",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 26
+        },
+        {
+          "kind": "garrison",
+          "level": 26
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 28,
+      "platinum": 70900000,
+      "seconds": 864000,
+      "unlock": 1,
+      "source": "Стройка стоимость!B31,D31",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 27
+        },
+        {
+          "kind": "hospital",
+          "level": 27
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 29,
+      "platinum": 122000000,
+      "seconds": 1123200,
+      "unlock": 1,
+      "source": "Стройка стоимость!B32,D32",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 28
+        },
+        {
+          "kind": "guild-hall",
+          "level": 28
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 30,
+      "platinum": 180000000,
+      "seconds": 1296000,
+      "unlock": 1,
+      "source": "Стройка стоимость!B33,D33",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 29
+        },
+        {
+          "kind": "garrison",
+          "level": 29
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 31,
+      "platinum": 260000000,
+      "seconds": 1555200,
+      "unlock": 1,
+      "source": "Стройка стоимость!B34,D34",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 30
+        },
+        {
+          "kind": "hospital",
+          "level": 30
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 32,
+      "platinum": 340000000,
+      "seconds": 1900800,
+      "unlock": 1,
+      "source": "Стройка стоимость!B35,D35",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 31
+        },
+        {
+          "kind": "guild-hall",
+          "level": 31
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 33,
+      "platinum": 400000000,
+      "seconds": 2419200,
+      "unlock": 1,
+      "source": "Стройка стоимость!B36,D36",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 32
+        },
+        {
+          "kind": "garrison",
+          "level": 32
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 34,
+      "platinum": 500000000,
+      "seconds": 3283200,
+      "unlock": 1,
+      "source": "Стройка стоимость!B37,D37",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 33
+        },
+        {
+          "kind": "hospital",
+          "level": 33
+        }
+      ]
+    },
+    {
+      "kind": "kapishche",
+      "level": 35,
+      "platinum": 600000000,
+      "seconds": 4320000,
+      "unlock": 1,
+      "source": "Стройка стоимость!B38,D38",
+      "provisionalCurrency": false,
+      "requirements": [
+        {
+          "kind": "storage",
+          "level": 34
+        },
+        {
+          "kind": "guild-hall",
+          "level": 34
+        }
+      ]
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 1,
+      "platinum": 50,
+      "seconds": 3,
+      "unlock": 1,
+      "source": "Стройка стоимость!I4,N4",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 2,
+      "platinum": 100,
+      "seconds": 20,
+      "unlock": 1,
+      "source": "Стройка стоимость!I5,N5",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 3,
+      "platinum": 200,
+      "seconds": 45,
+      "unlock": 1,
+      "source": "Стройка стоимость!I6,N6",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 4,
+      "platinum": 300,
+      "seconds": 60,
+      "unlock": 1,
+      "source": "Стройка стоимость!I7,N7",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 5,
+      "platinum": 600,
+      "seconds": 120,
+      "unlock": 1,
+      "source": "Стройка стоимость!I8,N8",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 6,
+      "platinum": 1000,
+      "seconds": 180,
+      "unlock": 1,
+      "source": "Стройка стоимость!I9,N9",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 7,
+      "platinum": 2000,
+      "seconds": 240,
+      "unlock": 1,
+      "source": "Стройка стоимость!I10,N10",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 8,
+      "platinum": 4500,
+      "seconds": 300,
+      "unlock": 1,
+      "source": "Стройка стоимость!I11,N11",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 9,
+      "platinum": 8500,
+      "seconds": 600,
+      "unlock": 1,
+      "source": "Стройка стоимость!I12,N12",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 10,
+      "platinum": 15000,
+      "seconds": 1200,
+      "unlock": 1,
+      "source": "Стройка стоимость!I13,N13",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 11,
+      "platinum": 25500,
+      "seconds": 2400,
+      "unlock": 1,
+      "source": "Стройка стоимость!I14,N14",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 12,
+      "platinum": 41000,
+      "seconds": 3900,
+      "unlock": 1,
+      "source": "Стройка стоимость!I15,N15",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 13,
+      "platinum": 63500,
+      "seconds": 6000,
+      "unlock": 1,
+      "source": "Стройка стоимость!I16,N16",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 14,
+      "platinum": 95000,
+      "seconds": 8700,
+      "unlock": 1,
+      "source": "Стройка стоимость!I17,N17",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 15,
+      "platinum": 137000,
+      "seconds": 12300,
+      "unlock": 1,
+      "source": "Стройка стоимость!I18,N18",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 16,
+      "platinum": 194500,
+      "seconds": 16800,
+      "unlock": 1,
+      "source": "Стройка стоимость!I19,N19",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 17,
+      "platinum": 268000,
+      "seconds": 21300,
+      "unlock": 1,
+      "source": "Стройка стоимость!I20,N20",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 18,
+      "platinum": 363000,
+      "seconds": 30300,
+      "unlock": 1,
+      "source": "Стройка стоимость!I21,N21",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 19,
+      "platinum": 484000,
+      "seconds": 39600,
+      "unlock": 1,
+      "source": "Стройка стоимость!I22,N22",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 20,
+      "platinum": 634000,
+      "seconds": 51300,
+      "unlock": 1,
+      "source": "Стройка стоимость!I23,N23",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 21,
+      "platinum": 819000,
+      "seconds": 65400,
+      "unlock": 1,
+      "source": "Стройка стоимость!I24,N24",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 22,
+      "platinum": 1046000,
+      "seconds": 82500,
+      "unlock": 1,
+      "source": "Стройка стоимость!I25,N25",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 23,
+      "platinum": 1319000,
+      "seconds": 100800,
+      "unlock": 1,
+      "source": "Стройка стоимость!I26,N26",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 24,
+      "platinum": 1647700,
+      "seconds": 126000,
+      "unlock": 1,
+      "source": "Стройка стоимость!I27,N27",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 25,
+      "platinum": 2038400,
+      "seconds": 154800,
+      "unlock": 1,
+      "source": "Стройка стоимость!I28,N28",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 26,
+      "platinum": 3042000,
+      "seconds": 187200,
+      "unlock": 1,
+      "source": "Стройка стоимость!I29,N29",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 27,
+      "platinum": 4600000,
+      "seconds": 226800,
+      "unlock": 1,
+      "source": "Стройка стоимость!I30,N30",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 28,
+      "platinum": 7096000,
+      "seconds": 273600,
+      "unlock": 1,
+      "source": "Стройка стоимость!I31,N31",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 29,
+      "platinum": 12100000,
+      "seconds": 327600,
+      "unlock": 1,
+      "source": "Стройка стоимость!I32,N32",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 30,
+      "platinum": 20000000,
+      "seconds": 388800,
+      "unlock": 1,
+      "source": "Стройка стоимость!I33,N33",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 31,
+      "platinum": 28000000,
+      "seconds": 468000,
+      "unlock": 1,
+      "source": "Стройка стоимость!I34,N34",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 32,
+      "platinum": 39000000,
+      "seconds": 561600,
+      "unlock": 1,
+      "source": "Стройка стоимость!I35,N35",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 33,
+      "platinum": 54000000,
+      "seconds": 691200,
+      "unlock": 1,
+      "source": "Стройка стоимость!I36,N36",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 34,
+      "platinum": 75000000,
+      "seconds": 864000,
+      "unlock": 1,
+      "source": "Стройка стоимость!I37,N37",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "spirit-workshop",
+      "level": 35,
+      "platinum": 105000000,
+      "seconds": 1123200,
+      "unlock": 1,
+      "source": "Стройка стоимость!I38,N38",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 1,
+      "platinum": 50,
+      "seconds": 3,
+      "unlock": 1,
+      "source": "Стройка стоимость!J4,N4",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 2,
+      "platinum": 100,
+      "seconds": 20,
+      "unlock": 1,
+      "source": "Стройка стоимость!J5,N5",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 3,
+      "platinum": 200,
+      "seconds": 45,
+      "unlock": 1,
+      "source": "Стройка стоимость!J6,N6",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 4,
+      "platinum": 300,
+      "seconds": 60,
+      "unlock": 1,
+      "source": "Стройка стоимость!J7,N7",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 5,
+      "platinum": 600,
+      "seconds": 120,
+      "unlock": 1,
+      "source": "Стройка стоимость!J8,N8",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 6,
+      "platinum": 1000,
+      "seconds": 180,
+      "unlock": 1,
+      "source": "Стройка стоимость!J9,N9",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 7,
+      "platinum": 2000,
+      "seconds": 240,
+      "unlock": 1,
+      "source": "Стройка стоимость!J10,N10",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 8,
+      "platinum": 4500,
+      "seconds": 300,
+      "unlock": 1,
+      "source": "Стройка стоимость!J11,N11",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 9,
+      "platinum": 8500,
+      "seconds": 600,
+      "unlock": 1,
+      "source": "Стройка стоимость!J12,N12",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 10,
+      "platinum": 15000,
+      "seconds": 1200,
+      "unlock": 1,
+      "source": "Стройка стоимость!J13,N13",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 11,
+      "platinum": 25500,
+      "seconds": 2400,
+      "unlock": 1,
+      "source": "Стройка стоимость!J14,N14",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 12,
+      "platinum": 41000,
+      "seconds": 3900,
+      "unlock": 1,
+      "source": "Стройка стоимость!J15,N15",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 13,
+      "platinum": 63500,
+      "seconds": 6000,
+      "unlock": 1,
+      "source": "Стройка стоимость!J16,N16",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 14,
+      "platinum": 95000,
+      "seconds": 8700,
+      "unlock": 1,
+      "source": "Стройка стоимость!J17,N17",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 15,
+      "platinum": 137000,
+      "seconds": 12300,
+      "unlock": 1,
+      "source": "Стройка стоимость!J18,N18",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 16,
+      "platinum": 194500,
+      "seconds": 16800,
+      "unlock": 1,
+      "source": "Стройка стоимость!J19,N19",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 17,
+      "platinum": 268000,
+      "seconds": 21300,
+      "unlock": 1,
+      "source": "Стройка стоимость!J20,N20",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 18,
+      "platinum": 363000,
+      "seconds": 30300,
+      "unlock": 1,
+      "source": "Стройка стоимость!J21,N21",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 19,
+      "platinum": 484000,
+      "seconds": 39600,
+      "unlock": 1,
+      "source": "Стройка стоимость!J22,N22",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 20,
+      "platinum": 634000,
+      "seconds": 51300,
+      "unlock": 1,
+      "source": "Стройка стоимость!J23,N23",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 21,
+      "platinum": 819000,
+      "seconds": 65400,
+      "unlock": 1,
+      "source": "Стройка стоимость!J24,N24",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 22,
+      "platinum": 1046000,
+      "seconds": 82500,
+      "unlock": 1,
+      "source": "Стройка стоимость!J25,N25",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 23,
+      "platinum": 1319000,
+      "seconds": 100800,
+      "unlock": 1,
+      "source": "Стройка стоимость!J26,N26",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 24,
+      "platinum": 1647700,
+      "seconds": 126000,
+      "unlock": 1,
+      "source": "Стройка стоимость!J27,N27",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 25,
+      "platinum": 2038400,
+      "seconds": 154800,
+      "unlock": 1,
+      "source": "Стройка стоимость!J28,N28",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 26,
+      "platinum": 3042000,
+      "seconds": 187200,
+      "unlock": 1,
+      "source": "Стройка стоимость!J29,N29",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 27,
+      "platinum": 4600000,
+      "seconds": 226800,
+      "unlock": 1,
+      "source": "Стройка стоимость!J30,N30",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 28,
+      "platinum": 7096000,
+      "seconds": 273600,
+      "unlock": 1,
+      "source": "Стройка стоимость!J31,N31",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 29,
+      "platinum": 12100000,
+      "seconds": 327600,
+      "unlock": 1,
+      "source": "Стройка стоимость!J32,N32",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 30,
+      "platinum": 20000000,
+      "seconds": 388800,
+      "unlock": 1,
+      "source": "Стройка стоимость!J33,N33",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 31,
+      "platinum": 28000000,
+      "seconds": 468000,
+      "unlock": 1,
+      "source": "Стройка стоимость!J34,N34",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 32,
+      "platinum": 39000000,
+      "seconds": 561600,
+      "unlock": 1,
+      "source": "Стройка стоимость!J35,N35",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 33,
+      "platinum": 54000000,
+      "seconds": 691200,
+      "unlock": 1,
+      "source": "Стройка стоимость!J36,N36",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 34,
+      "platinum": 75000000,
+      "seconds": 864000,
+      "unlock": 1,
+      "source": "Стройка стоимость!J37,N37",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "platinum-workshop",
+      "level": 35,
+      "platinum": 105000000,
+      "seconds": 1123200,
+      "unlock": 1,
+      "source": "Стройка стоимость!J38,N38",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "storage",
+      "level": 1,
+      "platinum": 50,
+      "seconds": 3,
+      "unlock": 1,
+      "source": "Стройка стоимость!K4,N4",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 1
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 2,
+      "platinum": 100,
+      "seconds": 20,
+      "unlock": 1,
+      "source": "Стройка стоимость!K5,N5",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 2
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 3,
+      "platinum": 200,
+      "seconds": 45,
+      "unlock": 1,
+      "source": "Стройка стоимость!K6,N6",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 3
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 4,
+      "platinum": 300,
+      "seconds": 60,
+      "unlock": 1,
+      "source": "Стройка стоимость!K7,N7",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 4
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 5,
+      "platinum": 600,
+      "seconds": 120,
+      "unlock": 1,
+      "source": "Стройка стоимость!K8,N8",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 5
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 5
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 6,
+      "platinum": 1000,
+      "seconds": 180,
+      "unlock": 1,
+      "source": "Стройка стоимость!K9,N9",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 6
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 6
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 7,
+      "platinum": 2000,
+      "seconds": 240,
+      "unlock": 1,
+      "source": "Стройка стоимость!K10,N10",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 7
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 7
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 8,
+      "platinum": 4500,
+      "seconds": 300,
+      "unlock": 1,
+      "source": "Стройка стоимость!K11,N11",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 8
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 8
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 9,
+      "platinum": 8500,
+      "seconds": 600,
+      "unlock": 1,
+      "source": "Стройка стоимость!K12,N12",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 9
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 9
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 10,
+      "platinum": 15000,
+      "seconds": 1200,
+      "unlock": 1,
+      "source": "Стройка стоимость!K13,N13",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 10
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 10
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 11,
+      "platinum": 25500,
+      "seconds": 2400,
+      "unlock": 1,
+      "source": "Стройка стоимость!K14,N14",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 11
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 11
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 12,
+      "platinum": 41000,
+      "seconds": 3900,
+      "unlock": 1,
+      "source": "Стройка стоимость!K15,N15",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 12
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 12
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 13,
+      "platinum": 63500,
+      "seconds": 6000,
+      "unlock": 1,
+      "source": "Стройка стоимость!K16,N16",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 13
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 13
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 14,
+      "platinum": 95000,
+      "seconds": 8700,
+      "unlock": 1,
+      "source": "Стройка стоимость!K17,N17",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 14
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 14
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 15,
+      "platinum": 137000,
+      "seconds": 12300,
+      "unlock": 1,
+      "source": "Стройка стоимость!K18,N18",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 15
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 15
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 16,
+      "platinum": 194500,
+      "seconds": 16800,
+      "unlock": 1,
+      "source": "Стройка стоимость!K19,N19",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 16
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 16
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 17,
+      "platinum": 268000,
+      "seconds": 21300,
+      "unlock": 1,
+      "source": "Стройка стоимость!K20,N20",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 17
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 17
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 18,
+      "platinum": 363000,
+      "seconds": 30300,
+      "unlock": 1,
+      "source": "Стройка стоимость!K21,N21",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 18
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 18
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 19,
+      "platinum": 484000,
+      "seconds": 39600,
+      "unlock": 1,
+      "source": "Стройка стоимость!K22,N22",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 19
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 19
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 20,
+      "platinum": 634000,
+      "seconds": 51300,
+      "unlock": 1,
+      "source": "Стройка стоимость!K23,N23",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 20
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 20
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 21,
+      "platinum": 819000,
+      "seconds": 65400,
+      "unlock": 1,
+      "source": "Стройка стоимость!K24,N24",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 21
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 21
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 22,
+      "platinum": 1046000,
+      "seconds": 82500,
+      "unlock": 1,
+      "source": "Стройка стоимость!K25,N25",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 22
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 22
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 23,
+      "platinum": 1319000,
+      "seconds": 100800,
+      "unlock": 1,
+      "source": "Стройка стоимость!K26,N26",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 23
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 23
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 24,
+      "platinum": 1647700,
+      "seconds": 126000,
+      "unlock": 1,
+      "source": "Стройка стоимость!K27,N27",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 24
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 24
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 25,
+      "platinum": 2038400,
+      "seconds": 154800,
+      "unlock": 1,
+      "source": "Стройка стоимость!K28,N28",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 25
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 25
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 26,
+      "platinum": 3042000,
+      "seconds": 187200,
+      "unlock": 1,
+      "source": "Стройка стоимость!K29,N29",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 26
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 26
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 27,
+      "platinum": 4600000,
+      "seconds": 226800,
+      "unlock": 1,
+      "source": "Стройка стоимость!K30,N30",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 27
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 27
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 28,
+      "platinum": 7096000,
+      "seconds": 273600,
+      "unlock": 1,
+      "source": "Стройка стоимость!K31,N31",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 28
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 28
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 29,
+      "platinum": 12100000,
+      "seconds": 327600,
+      "unlock": 1,
+      "source": "Стройка стоимость!K32,N32",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 29
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 29
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 30,
+      "platinum": 20000000,
+      "seconds": 388800,
+      "unlock": 1,
+      "source": "Стройка стоимость!K33,N33",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 30
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 30
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 31,
+      "platinum": 28000000,
+      "seconds": 468000,
+      "unlock": 1,
+      "source": "Стройка стоимость!K34,N34",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 31
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 31
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 32,
+      "platinum": 39000000,
+      "seconds": 561600,
+      "unlock": 1,
+      "source": "Стройка стоимость!K35,N35",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 32
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 32
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 33,
+      "platinum": 54000000,
+      "seconds": 691200,
+      "unlock": 1,
+      "source": "Стройка стоимость!K36,N36",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 33
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 33
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 34,
+      "platinum": 75000000,
+      "seconds": 864000,
+      "unlock": 1,
+      "source": "Стройка стоимость!K37,N37",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 34
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 34
+        }
+      ]
+    },
+    {
+      "kind": "storage",
+      "level": 35,
+      "platinum": 105000000,
+      "seconds": 1123200,
+      "unlock": 1,
+      "source": "Стройка стоимость!K38,N38",
+      "provisionalCurrency": true,
+      "requirements": [
+        {
+          "kind": "platinum-workshop",
+          "level": 35
+        },
+        {
+          "kind": "spirit-workshop",
+          "level": 35
+        }
+      ]
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 1,
+      "platinum": 50,
+      "seconds": 3,
+      "unlock": 1,
+      "source": "Стройка стоимость!R4,V4",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 2,
+      "platinum": 100,
+      "seconds": 20,
+      "unlock": 1,
+      "source": "Стройка стоимость!R5,V5",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 3,
+      "platinum": 200,
+      "seconds": 45,
+      "unlock": 1,
+      "source": "Стройка стоимость!R6,V6",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 4,
+      "platinum": 300,
+      "seconds": 60,
+      "unlock": 1,
+      "source": "Стройка стоимость!R7,V7",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 5,
+      "platinum": 1000,
+      "seconds": 120,
+      "unlock": 1,
+      "source": "Стройка стоимость!R8,V8",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 6,
+      "platinum": 2000,
+      "seconds": 180,
+      "unlock": 1,
+      "source": "Стройка стоимость!R9,V9",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 7,
+      "platinum": 5000,
+      "seconds": 240,
+      "unlock": 1,
+      "source": "Стройка стоимость!R10,V10",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 8,
+      "platinum": 11000,
+      "seconds": 300,
+      "unlock": 1,
+      "source": "Стройка стоимость!R11,V11",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 9,
+      "platinum": 21000,
+      "seconds": 600,
+      "unlock": 1,
+      "source": "Стройка стоимость!R12,V12",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 10,
+      "platinum": 38000,
+      "seconds": 1200,
+      "unlock": 1,
+      "source": "Стройка стоимость!R13,V13",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 11,
+      "platinum": 64000,
+      "seconds": 3000,
+      "unlock": 1,
+      "source": "Стройка стоимость!R14,V14",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 12,
+      "platinum": 103000,
+      "seconds": 5100,
+      "unlock": 1,
+      "source": "Стройка стоимость!R15,V15",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 13,
+      "platinum": 159500,
+      "seconds": 7500,
+      "unlock": 1,
+      "source": "Стройка стоимость!R16,V16",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 14,
+      "platinum": 237500,
+      "seconds": 10800,
+      "unlock": 1,
+      "source": "Стройка стоимость!R17,V17",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 15,
+      "platinum": 344000,
+      "seconds": 15300,
+      "unlock": 1,
+      "source": "Стройка стоимость!R18,V18",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 16,
+      "platinum": 486000,
+      "seconds": 21000,
+      "unlock": 1,
+      "source": "Стройка стоимость!R19,V19",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 17,
+      "platinum": 671000,
+      "seconds": 28500,
+      "unlock": 1,
+      "source": "Стройка стоимость!R20,V20",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 18,
+      "platinum": 909000,
+      "seconds": 37800,
+      "unlock": 1,
+      "source": "Стройка стоимость!R21,V21",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 19,
+      "platinum": 1209000,
+      "seconds": 49500,
+      "unlock": 1,
+      "source": "Стройка стоимость!R22,V22",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 20,
+      "platinum": 1585000,
+      "seconds": 63900,
+      "unlock": 1,
+      "source": "Стройка стоимость!R23,V23",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 21,
+      "platinum": 2048000,
+      "seconds": 82500,
+      "unlock": 1,
+      "source": "Стройка стоимость!R24,V24",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 22,
+      "platinum": 2614000,
+      "seconds": 100800,
+      "unlock": 1,
+      "source": "Стройка стоимость!R25,V25",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 23,
+      "platinum": 3298000,
+      "seconds": 126000,
+      "unlock": 1,
+      "source": "Стройка стоимость!R26,V26",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 24,
+      "platinum": 4119000,
+      "seconds": 158400,
+      "unlock": 1,
+      "source": "Стройка стоимость!R27,V27",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 25,
+      "platinum": 5096000,
+      "seconds": 194400,
+      "unlock": 1,
+      "source": "Стройка стоимость!R28,V28",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 26,
+      "platinum": 7604000,
+      "seconds": 237600,
+      "unlock": 1,
+      "source": "Стройка стоимость!R29,V29",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 27,
+      "platinum": 11414000,
+      "seconds": 284400,
+      "unlock": 1,
+      "source": "Стройка стоимость!R30,V30",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 28,
+      "platinum": 17739000,
+      "seconds": 342000,
+      "unlock": 1,
+      "source": "Стройка стоимость!R31,V31",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 29,
+      "platinum": 30500000,
+      "seconds": 410400,
+      "unlock": 1,
+      "source": "Стройка стоимость!R32,V32",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 30,
+      "platinum": 38000000,
+      "seconds": 486000,
+      "unlock": 1,
+      "source": "Стройка стоимость!R33,V33",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 31,
+      "platinum": 50000000,
+      "seconds": 572400,
+      "unlock": 1,
+      "source": "Стройка стоимость!R34,V34",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 32,
+      "platinum": 62000000,
+      "seconds": 712800,
+      "unlock": 1,
+      "source": "Стройка стоимость!R35,V35",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 33,
+      "platinum": 75000000,
+      "seconds": 864000,
+      "unlock": 1,
+      "source": "Стройка стоимость!R36,V36",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 34,
+      "platinum": 90000000,
+      "seconds": 1029600,
+      "unlock": 1,
+      "source": "Стройка стоимость!R37,V37",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "shard-workshop",
+      "level": 35,
+      "platinum": 125000000,
+      "seconds": 1429200,
+      "unlock": 1,
+      "source": "Стройка стоимость!R38,V38",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 1,
+      "platinum": 50,
+      "seconds": 3,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI4,AK4",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 2,
+      "platinum": 100,
+      "seconds": 20,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI5,AK5",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 3,
+      "platinum": 200,
+      "seconds": 45,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI6,AK6",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 4,
+      "platinum": 300,
+      "seconds": 60,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI7,AK7",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 5,
+      "platinum": 1000,
+      "seconds": 120,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI8,AK8",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 6,
+      "platinum": 2000,
+      "seconds": 180,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI9,AK9",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 7,
+      "platinum": 5000,
+      "seconds": 240,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI10,AK10",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 8,
+      "platinum": 11000,
+      "seconds": 300,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI11,AK11",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 9,
+      "platinum": 21000,
+      "seconds": 600,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI12,AK12",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 10,
+      "platinum": 38000,
+      "seconds": 1200,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI13,AK13",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 11,
+      "platinum": 64000,
+      "seconds": 3000,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI14,AK14",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 12,
+      "platinum": 103000,
+      "seconds": 5100,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI15,AK15",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 13,
+      "platinum": 159500,
+      "seconds": 7500,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI16,AK16",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 14,
+      "platinum": 237500,
+      "seconds": 10800,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI17,AK17",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 15,
+      "platinum": 344000,
+      "seconds": 15300,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI18,AK18",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 16,
+      "platinum": 486000,
+      "seconds": 21000,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI19,AK19",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 17,
+      "platinum": 671000,
+      "seconds": 28500,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI20,AK20",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 18,
+      "platinum": 909000,
+      "seconds": 37800,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI21,AK21",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 19,
+      "platinum": 1209000,
+      "seconds": 49500,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI22,AK22",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 20,
+      "platinum": 1585000,
+      "seconds": 63900,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI23,AK23",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 21,
+      "platinum": 2048000,
+      "seconds": 82500,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI24,AK24",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 22,
+      "platinum": 2614000,
+      "seconds": 100800,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI25,AK25",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 23,
+      "platinum": 3298000,
+      "seconds": 126000,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI26,AK26",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 24,
+      "platinum": 4119000,
+      "seconds": 158400,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI27,AK27",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 25,
+      "platinum": 5096000,
+      "seconds": 194400,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI28,AK28",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 26,
+      "platinum": 7500000,
+      "seconds": 237600,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI29,AK29",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 27,
+      "platinum": 11414000,
+      "seconds": 284400,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI30,AK30",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 28,
+      "platinum": 17739000,
+      "seconds": 342000,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI31,AK31",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 29,
+      "platinum": 30500000,
+      "seconds": 410400,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI32,AK32",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 30,
+      "platinum": 38000000,
+      "seconds": 486000,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI33,AK33",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 31,
+      "platinum": 50000000,
+      "seconds": 572400,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI34,AK34",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 32,
+      "platinum": 62000000,
+      "seconds": 712800,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI35,AK35",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 33,
+      "platinum": 75000000,
+      "seconds": 864000,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI36,AK36",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 34,
+      "platinum": 90000000,
+      "seconds": 1029600,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI37,AK37",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "hospital",
+      "level": 35,
+      "platinum": 125000000,
+      "seconds": 1429200,
+      "unlock": 1,
+      "source": "Стройка стоимость!AI38,AK38",
+      "provisionalCurrency": true,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 1,
+      "platinum": 200,
+      "seconds": 3,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA4,AE4",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 2,
+      "platinum": 300,
+      "seconds": 20,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA5,AE5",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 3,
+      "platinum": 400,
+      "seconds": 45,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA6,AE6",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 4,
+      "platinum": 1000,
+      "seconds": 60,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA7,AE7",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 5,
+      "platinum": 1500,
+      "seconds": 120,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA8,AE8",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 6,
+      "platinum": 4000,
+      "seconds": 180,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA9,AE9",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 7,
+      "platinum": 6000,
+      "seconds": 240,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA10,AE10",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 8,
+      "platinum": 21500,
+      "seconds": 300,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA11,AE11",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 9,
+      "platinum": 42000,
+      "seconds": 600,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA12,AE12",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 10,
+      "platinum": 75500,
+      "seconds": 1200,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA13,AE13",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 11,
+      "platinum": 128000,
+      "seconds": 3000,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA14,AE14",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 12,
+      "platinum": 206000,
+      "seconds": 5100,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA15,AE15",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 13,
+      "platinum": 318500,
+      "seconds": 7500,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA16,AE16",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 14,
+      "platinum": 475500,
+      "seconds": 10800,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA17,AE17",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 15,
+      "platinum": 688500,
+      "seconds": 15300,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA18,AE18",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 16,
+      "platinum": 972000,
+      "seconds": 21000,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA19,AE19",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 17,
+      "platinum": 1342000,
+      "seconds": 28500,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA20,AE20",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 18,
+      "platinum": 1817000,
+      "seconds": 37800,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA21,AE21",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 19,
+      "platinum": 2419000,
+      "seconds": 49500,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA22,AE22",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 20,
+      "platinum": 3169000,
+      "seconds": 63900,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA23,AE23",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 21,
+      "platinum": 4096000,
+      "seconds": 82500,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA24,AE24",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 22,
+      "platinum": 5228000,
+      "seconds": 100800,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA25,AE25",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 23,
+      "platinum": 6597000,
+      "seconds": 126000,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA26,AE26",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 24,
+      "platinum": 8239000,
+      "seconds": 158400,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA27,AE27",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 25,
+      "platinum": 10192000,
+      "seconds": 194400,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA28,AE28",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 26,
+      "platinum": 15000000,
+      "seconds": 237600,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA29,AE29",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 27,
+      "platinum": 22800000,
+      "seconds": 284400,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA30,AE30",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 28,
+      "platinum": 35500000,
+      "seconds": 342000,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA31,AE31",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 29,
+      "platinum": 61000000,
+      "seconds": 410400,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA32,AE32",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 30,
+      "platinum": 100000000,
+      "seconds": 486000,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA33,AE33",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 31,
+      "platinum": 135000000,
+      "seconds": 572400,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA34,AE34",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 32,
+      "platinum": 170000000,
+      "seconds": 712800,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA35,AE35",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 33,
+      "platinum": 205000000,
+      "seconds": 864000,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA36,AE36",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 34,
+      "platinum": 225000000,
+      "seconds": 1029600,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA37,AE37",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "guild-hall",
+      "level": 35,
+      "platinum": 245000000,
+      "seconds": 1429200,
+      "unlock": 3,
+      "source": "Стройка стоимость!AA38,AE38",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 1,
+      "platinum": 200,
+      "seconds": 3,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB4,AE4",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 2,
+      "platinum": 300,
+      "seconds": 20,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB5,AE5",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 3,
+      "platinum": 400,
+      "seconds": 45,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB6,AE6",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 4,
+      "platinum": 1000,
+      "seconds": 60,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB7,AE7",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 5,
+      "platinum": 1500,
+      "seconds": 120,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB8,AE8",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 6,
+      "platinum": 4000,
+      "seconds": 180,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB9,AE9",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 7,
+      "platinum": 6000,
+      "seconds": 240,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB10,AE10",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 8,
+      "platinum": 21500,
+      "seconds": 300,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB11,AE11",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 9,
+      "platinum": 42000,
+      "seconds": 600,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB12,AE12",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 10,
+      "platinum": 75500,
+      "seconds": 1200,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB13,AE13",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 11,
+      "platinum": 128000,
+      "seconds": 3000,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB14,AE14",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 12,
+      "platinum": 206000,
+      "seconds": 5100,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB15,AE15",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 13,
+      "platinum": 318500,
+      "seconds": 7500,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB16,AE16",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 14,
+      "platinum": 475500,
+      "seconds": 10800,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB17,AE17",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 15,
+      "platinum": 688500,
+      "seconds": 15300,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB18,AE18",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 16,
+      "platinum": 972000,
+      "seconds": 21000,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB19,AE19",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 17,
+      "platinum": 1342000,
+      "seconds": 28500,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB20,AE20",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 18,
+      "platinum": 1817000,
+      "seconds": 37800,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB21,AE21",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 19,
+      "platinum": 2419000,
+      "seconds": 49500,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB22,AE22",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 20,
+      "platinum": 3169000,
+      "seconds": 63900,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB23,AE23",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 21,
+      "platinum": 4096000,
+      "seconds": 82500,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB24,AE24",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 22,
+      "platinum": 5228000,
+      "seconds": 100800,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB25,AE25",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 23,
+      "platinum": 6597000,
+      "seconds": 126000,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB26,AE26",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 24,
+      "platinum": 8239000,
+      "seconds": 158400,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB27,AE27",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 25,
+      "platinum": 10192000,
+      "seconds": 194400,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB28,AE28",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 26,
+      "platinum": 15000000,
+      "seconds": 237600,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB29,AE29",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 27,
+      "platinum": 22800000,
+      "seconds": 284400,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB30,AE30",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 28,
+      "platinum": 35500000,
+      "seconds": 342000,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB31,AE31",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 29,
+      "platinum": 61000000,
+      "seconds": 410400,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB32,AE32",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 30,
+      "platinum": 100000000,
+      "seconds": 486000,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB33,AE33",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 31,
+      "platinum": 135000000,
+      "seconds": 572400,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB34,AE34",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 32,
+      "platinum": 170000000,
+      "seconds": 712800,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB35,AE35",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 33,
+      "platinum": 205000000,
+      "seconds": 864000,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB36,AE36",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 34,
+      "platinum": 225000000,
+      "seconds": 1029600,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB37,AE37",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "garrison",
+      "level": 35,
+      "platinum": 245000000,
+      "seconds": 1429200,
+      "unlock": 8,
+      "source": "Стройка стоимость!AB38,AE38",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 1,
+      "platinum": 200,
+      "seconds": 3,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC4,AE4",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 2,
+      "platinum": 300,
+      "seconds": 20,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC5,AE5",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 3,
+      "platinum": 400,
+      "seconds": 45,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC6,AE6",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 4,
+      "platinum": 1000,
+      "seconds": 60,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC7,AE7",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 5,
+      "platinum": 1500,
+      "seconds": 120,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC8,AE8",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 6,
+      "platinum": 4000,
+      "seconds": 180,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC9,AE9",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 7,
+      "platinum": 6000,
+      "seconds": 240,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC10,AE10",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 8,
+      "platinum": 21500,
+      "seconds": 300,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC11,AE11",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 9,
+      "platinum": 42000,
+      "seconds": 600,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC12,AE12",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 10,
+      "platinum": 75500,
+      "seconds": 1200,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC13,AE13",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 11,
+      "platinum": 128000,
+      "seconds": 3000,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC14,AE14",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 12,
+      "platinum": 206000,
+      "seconds": 5100,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC15,AE15",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 13,
+      "platinum": 318500,
+      "seconds": 7500,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC16,AE16",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 14,
+      "platinum": 475500,
+      "seconds": 10800,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC17,AE17",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 15,
+      "platinum": 688500,
+      "seconds": 15300,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC18,AE18",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 16,
+      "platinum": 972000,
+      "seconds": 21000,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC19,AE19",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 17,
+      "platinum": 1342000,
+      "seconds": 28500,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC20,AE20",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 18,
+      "platinum": 1817000,
+      "seconds": 37800,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC21,AE21",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 19,
+      "platinum": 2419000,
+      "seconds": 49500,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC22,AE22",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 20,
+      "platinum": 3169000,
+      "seconds": 63900,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC23,AE23",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 21,
+      "platinum": 4096000,
+      "seconds": 82500,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC24,AE24",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 22,
+      "platinum": 5228000,
+      "seconds": 100800,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC25,AE25",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 23,
+      "platinum": 6597000,
+      "seconds": 126000,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC26,AE26",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 24,
+      "platinum": 8239000,
+      "seconds": 158400,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC27,AE27",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 25,
+      "platinum": 10192000,
+      "seconds": 194400,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC28,AE28",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 26,
+      "platinum": 15000000,
+      "seconds": 237600,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC29,AE29",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 27,
+      "platinum": 22800000,
+      "seconds": 284400,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC30,AE30",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 28,
+      "platinum": 35500000,
+      "seconds": 342000,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC31,AE31",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 29,
+      "platinum": 61000000,
+      "seconds": 410400,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC32,AE32",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 30,
+      "platinum": 100000000,
+      "seconds": 486000,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC33,AE33",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 31,
+      "platinum": 135000000,
+      "seconds": 572400,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC34,AE34",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 32,
+      "platinum": 170000000,
+      "seconds": 712800,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC35,AE35",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 33,
+      "platinum": 205000000,
+      "seconds": 864000,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC36,AE36",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 34,
+      "platinum": 225000000,
+      "seconds": 1029600,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC37,AE37",
+      "provisionalCurrency": false,
+      "requirements": []
+    },
+    {
+      "kind": "forge",
+      "level": 35,
+      "platinum": 245000000,
+      "seconds": 1429200,
+      "unlock": 10,
+      "source": "Стройка стоимость!AC38,AE38",
+      "provisionalCurrency": false,
+      "requirements": []
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "productionPerHour": 500.0,
+      "storage": 2000,
+      "hospitalSlots": 3,
+      "healSpeed": 0.0,
+      "source": "Про-во в мастерских  и хранение!B4,I4;Госпиталь!B2,C2"
+    },
+    {
+      "level": 2,
+      "productionPerHour": 750.0,
+      "storage": 3000,
+      "hospitalSlots": 3,
+      "healSpeed": 0.01,
+      "source": "Про-во в мастерских  и хранение!B5,I5;Госпиталь!B3,C3"
+    },
+    {
+      "level": 3,
+      "productionPerHour": 900.0,
+      "storage": 6000,
+      "hospitalSlots": 3,
+      "healSpeed": 0.02,
+      "source": "Про-во в мастерских  и хранение!B6,I6;Госпиталь!B4,C4"
+    },
+    {
+      "level": 4,
+      "productionPerHour": 1050.0,
+      "storage": 12000,
+      "hospitalSlots": 3,
+      "healSpeed": 0.03,
+      "source": "Про-во в мастерских  и хранение!B7,I7;Госпиталь!B5,C5"
+    },
+    {
+      "level": 5,
+      "productionPerHour": 1200.0,
+      "storage": 27000,
+      "hospitalSlots": 3,
+      "healSpeed": 0.04,
+      "source": "Про-во в мастерских  и хранение!B8,I8;Госпиталь!B6,C6"
+    },
+    {
+      "level": 6,
+      "productionPerHour": 1400.0,
+      "storage": 56000,
+      "hospitalSlots": 4,
+      "healSpeed": 0.04,
+      "source": "Про-во в мастерских  и хранение!B9,I9;Госпиталь!B7,C7"
+    },
+    {
+      "level": 7,
+      "productionPerHour": 1650.0,
+      "storage": 107000,
+      "hospitalSlots": 4,
+      "healSpeed": 0.05,
+      "source": "Про-во в мастерских  и хранение!B10,I10;Госпиталь!B8,C8"
+    },
+    {
+      "level": 8,
+      "productionPerHour": 1900.0,
+      "storage": 191000,
+      "hospitalSlots": 4,
+      "healSpeed": 0.06,
+      "source": "Про-во в мастерских  и хранение!B11,I11;Госпиталь!B9,C9"
+    },
+    {
+      "level": 9,
+      "productionPerHour": 2200.0,
+      "storage": 322000,
+      "hospitalSlots": 4,
+      "healSpeed": 0.07,
+      "source": "Про-во в мастерских  и хранение!B12,I12;Госпиталь!B10,C10"
+    },
+    {
+      "level": 10,
+      "productionPerHour": 2550.0,
+      "storage": 518000,
+      "hospitalSlots": 4,
+      "healSpeed": 0.08,
+      "source": "Про-во в мастерских  и хранение!B13,I13;Госпиталь!B11,C11"
+    },
+    {
+      "level": 11,
+      "productionPerHour": 2900.0,
+      "storage": 799000,
+      "hospitalSlots": 4,
+      "healSpeed": 0.09,
+      "source": "Про-во в мастерских  и хранение!B14,I14;Госпиталь!B12,C12"
+    },
+    {
+      "level": 12,
+      "productionPerHour": 3350.0,
+      "storage": 1190000,
+      "hospitalSlots": 4,
+      "healSpeed": 0.1,
+      "source": "Про-во в мастерских  и хранение!B15,I15;Госпиталь!B13,C13"
+    },
+    {
+      "level": 13,
+      "productionPerHour": 3800.0,
+      "storage": 1723000,
+      "hospitalSlots": 4,
+      "healSpeed": 0.11,
+      "source": "Про-во в мастерских  и хранение!B16,I16;Госпиталь!B14,C14"
+    },
+    {
+      "level": 14,
+      "productionPerHour": 4300.0,
+      "storage": 2432000,
+      "hospitalSlots": 4,
+      "healSpeed": 0.12,
+      "source": "Про-во в мастерских  и хранение!B17,I17;Госпиталь!B15,C15"
+    },
+    {
+      "level": 15,
+      "productionPerHour": 4900.0,
+      "storage": 3358000,
+      "hospitalSlots": 5,
+      "healSpeed": 0.12,
+      "source": "Про-во в мастерских  и хранение!B18,I18;Госпиталь!B16,C16"
+    },
+    {
+      "level": 16,
+      "productionPerHour": 5550.0,
+      "storage": 4546000,
+      "hospitalSlots": 5,
+      "healSpeed": 0.13,
+      "source": "Про-во в мастерских  и хранение!B19,I19;Госпиталь!B17,C17"
+    },
+    {
+      "level": 17,
+      "productionPerHour": 6200.0,
+      "storage": 6049000,
+      "hospitalSlots": 5,
+      "healSpeed": 0.14,
+      "source": "Про-во в мастерских  и хранение!B20,I20;Госпиталь!B18,C18"
+    },
+    {
+      "level": 18,
+      "productionPerHour": 7000.0,
+      "storage": 7926000,
+      "hospitalSlots": 5,
+      "healSpeed": 0.15,
+      "source": "Про-во в мастерских  и хранение!B21,I21;Госпиталь!B19,C19"
+    },
+    {
+      "level": 19,
+      "productionPerHour": 7800.0,
+      "storage": 10242000,
+      "hospitalSlots": 5,
+      "healSpeed": 0.16,
+      "source": "Про-во в мастерских  и хранение!B22,I22;Госпиталь!B20,C20"
+    },
+    {
+      "level": 20,
+      "productionPerHour": 8700.0,
+      "storage": 13071000,
+      "hospitalSlots": 5,
+      "healSpeed": 0.17,
+      "source": "Про-во в мастерских  и хранение!B23,I23;Госпиталь!B21,C21"
+    },
+    {
+      "level": 21,
+      "productionPerHour": 9650.0,
+      "storage": 16494000,
+      "hospitalSlots": 5,
+      "healSpeed": 0.18,
+      "source": "Про-во в мастерских  и хранение!B24,I24;Госпиталь!B22,C22"
+    },
+    {
+      "level": 22,
+      "productionPerHour": 10700.0,
+      "storage": 20599000,
+      "hospitalSlots": 5,
+      "healSpeed": 0.19,
+      "source": "Про-во в мастерских  и хранение!B25,I25;Госпиталь!B23,C23"
+    },
+    {
+      "level": 23,
+      "productionPerHour": 11750.0,
+      "storage": 24704000,
+      "hospitalSlots": 5,
+      "healSpeed": 0.2,
+      "source": "Про-во в мастерских  и хранение!B26,I26;Госпиталь!B24,C24"
+    },
+    {
+      "level": 24,
+      "productionPerHour": 12800.0,
+      "storage": 28809000,
+      "hospitalSlots": 6,
+      "healSpeed": 0.21,
+      "source": "Про-во в мастерских  и хранение!B27,I27;Госпиталь!B25,C25"
+    },
+    {
+      "level": 25,
+      "productionPerHour": 14350.0,
+      "storage": 32914000,
+      "hospitalSlots": 6,
+      "healSpeed": 0.22,
+      "source": "Про-во в мастерских  и хранение!B28,I28;Госпиталь!B26,C26"
+    },
+    {
+      "level": 26,
+      "productionPerHour": 15700.0,
+      "storage": 37019000,
+      "hospitalSlots": 6,
+      "healSpeed": 0.23,
+      "source": "Про-во в мастерских  и хранение!B29,I29;Госпиталь!B27,C27"
+    },
+    {
+      "level": 27,
+      "productionPerHour": 17200.0,
+      "storage": 70900000,
+      "hospitalSlots": 6,
+      "healSpeed": 0.24,
+      "source": "Про-во в мастерских  и хранение!B30,I30;Госпиталь!B28,C28"
+    },
+    {
+      "level": 28,
+      "productionPerHour": 18750.0,
+      "storage": 122000000,
+      "hospitalSlots": 6,
+      "healSpeed": 0.25,
+      "source": "Про-во в мастерских  и хранение!B31,I31;Госпиталь!B29,C29"
+    },
+    {
+      "level": 29,
+      "productionPerHour": 20400.0,
+      "storage": 180000000,
+      "hospitalSlots": 6,
+      "healSpeed": 0.26,
+      "source": "Про-во в мастерских  и хранение!B32,I32;Госпиталь!B30,C30"
+    },
+    {
+      "level": 30,
+      "productionPerHour": 22150.0,
+      "storage": 260000000,
+      "hospitalSlots": 6,
+      "healSpeed": 0.27,
+      "source": "Про-во в мастерских  и хранение!B33,I33;Госпиталь!B31,C31"
+    },
+    {
+      "level": 31,
+      "productionPerHour": 23900.0,
+      "storage": 340000000,
+      "hospitalSlots": 6,
+      "healSpeed": 0.28,
+      "source": "Про-во в мастерских  и хранение!B34,I34;Госпиталь!B32,C32"
+    },
+    {
+      "level": 32,
+      "productionPerHour": 25650.0,
+      "storage": 400000000,
+      "hospitalSlots": 6,
+      "healSpeed": 0.29,
+      "source": "Про-во в мастерских  и хранение!B35,I35;Госпиталь!B33,C33"
+    },
+    {
+      "level": 33,
+      "productionPerHour": 27400.0,
+      "storage": 500000000,
+      "hospitalSlots": 6,
+      "healSpeed": 0.3,
+      "source": "Про-во в мастерских  и хранение!B36,I36;Госпиталь!B34,C34"
+    },
+    {
+      "level": 34,
+      "productionPerHour": 29150.0,
+      "storage": 585000000,
+      "hospitalSlots": 6,
+      "healSpeed": 0.31,
+      "source": "Про-во в мастерских  и хранение!B37,I37;Госпиталь!B35,C35"
+    },
+    {
+      "level": 35,
+      "productionPerHour": 32500.0,
+      "storage": 600000000,
+      "hospitalSlots": 6,
+      "healSpeed": 0.32,
+      "source": "Про-во в мастерских  и хранение!B38,I38;Госпиталь!B36,C36"
+    }
+  ],
+  "research": [
+    {
+      "id": "gathering-1",
+      "predecessorId": null,
+      "effect": "gathering-speed",
+      "bonuses": [
+        0.01,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ],
+      "pointsPerLevel": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "source": "исследования (2)!P3:Q7"
+    },
+    {
+      "id": "construction-1",
+      "predecessorId": "gathering-1",
+      "effect": "build-speed",
+      "bonuses": [
+        0.01,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ],
+      "pointsPerLevel": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "source": "исследования (2)!L10:M14"
+    },
+    {
+      "id": "platinum-1",
+      "predecessorId": "gathering-1",
+      "effect": "platinum-rate",
+      "bonuses": [
+        0.01,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ],
+      "pointsPerLevel": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "source": "исследования (2)!P10:Q14"
+    },
+    {
+      "id": "spirit-1",
+      "predecessorId": "gathering-1",
+      "effect": "spirit-rate",
+      "bonuses": [
+        0.01,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ],
+      "pointsPerLevel": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "source": "исследования (2)!T10:U14"
+    }
+  ],
+  "shards": [
+    {
+      "level": 1,
+      "amount": 2,
+      "spirit": 800,
+      "seconds": 120,
+      "speed": 0.05,
+      "source": "Про-во осколков в цехах!B5,D5,E5,Z5"
+    },
+    {
+      "level": 2,
+      "amount": 4,
+      "spirit": 1600,
+      "seconds": 240,
+      "speed": 0.05,
+      "source": "Про-во осколков в цехах!B6,D6,E6,Z6"
+    },
+    {
+      "level": 3,
+      "amount": 6,
+      "spirit": 2400,
+      "seconds": 360,
+      "speed": 0.05,
+      "source": "Про-во осколков в цехах!B7,D7,E7,Z7"
+    },
+    {
+      "level": 4,
+      "amount": 8,
+      "spirit": 3200,
+      "seconds": 480,
+      "speed": 0.05,
+      "source": "Про-во осколков в цехах!B8,D8,E8,Z8"
+    },
+    {
+      "level": 5,
+      "amount": 10,
+      "spirit": 4000,
+      "seconds": 600,
+      "speed": 0.05,
+      "source": "Про-во осколков в цехах!B9,D9,E9,Z9"
+    },
+    {
+      "level": 6,
+      "amount": 12,
+      "spirit": 4800,
+      "seconds": 720,
+      "speed": 0.05,
+      "source": "Про-во осколков в цехах!B10,D10,E10,Z10"
+    },
+    {
+      "level": 7,
+      "amount": 14,
+      "spirit": 5600,
+      "seconds": 840,
+      "speed": 0.05,
+      "source": "Про-во осколков в цехах!B11,D11,E11,Z11"
+    },
+    {
+      "level": 8,
+      "amount": 16,
+      "spirit": 6400,
+      "seconds": 960,
+      "speed": 0.05,
+      "source": "Про-во осколков в цехах!B12,D12,E12,Z12"
+    },
+    {
+      "level": 9,
+      "amount": 18,
+      "spirit": 7200,
+      "seconds": 1080,
+      "speed": 0.05,
+      "source": "Про-во осколков в цехах!B13,D13,E13,Z13"
+    },
+    {
+      "level": 10,
+      "amount": 20,
+      "spirit": 8000,
+      "seconds": 1200,
+      "speed": 0.1,
+      "source": "Про-во осколков в цехах!B14,D14,E14,Z14"
+    },
+    {
+      "level": 11,
+      "amount": 22,
+      "spirit": 8800,
+      "seconds": 1320,
+      "speed": 0.1,
+      "source": "Про-во осколков в цехах!B15,D15,E15,Z15"
+    },
+    {
+      "level": 12,
+      "amount": 24,
+      "spirit": 9600,
+      "seconds": 1440,
+      "speed": 0.1,
+      "source": "Про-во осколков в цехах!B16,D16,E16,Z16"
+    },
+    {
+      "level": 13,
+      "amount": 26,
+      "spirit": 10400,
+      "seconds": 1560,
+      "speed": 0.1,
+      "source": "Про-во осколков в цехах!B17,D17,E17,Z17"
+    },
+    {
+      "level": 14,
+      "amount": 28,
+      "spirit": 11200,
+      "seconds": 1680,
+      "speed": 0.1,
+      "source": "Про-во осколков в цехах!B18,D18,E18,Z18"
+    },
+    {
+      "level": 15,
+      "amount": 30,
+      "spirit": 12000,
+      "seconds": 1800,
+      "speed": 0.15,
+      "source": "Про-во осколков в цехах!B19,D19,E19,Z19"
+    },
+    {
+      "level": 16,
+      "amount": 32,
+      "spirit": 12800,
+      "seconds": 1920,
+      "speed": 0.15,
+      "source": "Про-во осколков в цехах!B20,D20,E20,Z20"
+    },
+    {
+      "level": 17,
+      "amount": 34,
+      "spirit": 13600,
+      "seconds": 2040,
+      "speed": 0.15,
+      "source": "Про-во осколков в цехах!B21,D21,E21,Z21"
+    },
+    {
+      "level": 18,
+      "amount": 36,
+      "spirit": 14400,
+      "seconds": 2160,
+      "speed": 0.15,
+      "source": "Про-во осколков в цехах!B22,D22,E22,Z22"
+    },
+    {
+      "level": 19,
+      "amount": 38,
+      "spirit": 15200,
+      "seconds": 2280,
+      "speed": 0.15,
+      "source": "Про-во осколков в цехах!B23,D23,E23,Z23"
+    },
+    {
+      "level": 20,
+      "amount": 40,
+      "spirit": 16000,
+      "seconds": 2400,
+      "speed": 0.2,
+      "source": "Про-во осколков в цехах!B24,D24,E24,Z24"
+    },
+    {
+      "level": 21,
+      "amount": 42,
+      "spirit": 16800,
+      "seconds": 2520,
+      "speed": 0.2,
+      "source": "Про-во осколков в цехах!B25,D25,E25,Z25"
+    },
+    {
+      "level": 22,
+      "amount": 44,
+      "spirit": 17600,
+      "seconds": 2640,
+      "speed": 0.2,
+      "source": "Про-во осколков в цехах!B26,D26,E26,Z26"
+    },
+    {
+      "level": 23,
+      "amount": 46,
+      "spirit": 18400,
+      "seconds": 2760,
+      "speed": 0.2,
+      "source": "Про-во осколков в цехах!B27,D27,E27,Z27"
+    },
+    {
+      "level": 24,
+      "amount": 48,
+      "spirit": 19200,
+      "seconds": 2880,
+      "speed": 0.25,
+      "source": "Про-во осколков в цехах!B28,D28,E28,Z28"
+    },
+    {
+      "level": 25,
+      "amount": 50,
+      "spirit": 20000,
+      "seconds": 3000,
+      "speed": 0.25,
+      "source": "Про-во осколков в цехах!B29,D29,E29,Z29"
+    },
+    {
+      "level": 26,
+      "amount": 52,
+      "spirit": 20800,
+      "seconds": 3120,
+      "speed": 0.25,
+      "source": "Про-во осколков в цехах!B30,D30,E30,Z30"
+    },
+    {
+      "level": 27,
+      "amount": 54,
+      "spirit": 21600,
+      "seconds": 3240,
+      "speed": 0.25,
+      "source": "Про-во осколков в цехах!B31,D31,E31,Z31"
+    },
+    {
+      "level": 28,
+      "amount": 56,
+      "spirit": 22400,
+      "seconds": 3360,
+      "speed": 0.3,
+      "source": "Про-во осколков в цехах!B32,D32,E32,Z32"
+    },
+    {
+      "level": 29,
+      "amount": 58,
+      "spirit": 23200,
+      "seconds": 3480,
+      "speed": 0.3,
+      "source": "Про-во осколков в цехах!B33,D33,E33,Z33"
+    },
+    {
+      "level": 30,
+      "amount": 60,
+      "spirit": 24000,
+      "seconds": 3600,
+      "speed": 0.3,
+      "source": "Про-во осколков в цехах!B34,D34,E34,Z34"
+    },
+    {
+      "level": 31,
+      "amount": 62,
+      "spirit": 24800,
+      "seconds": 3720,
+      "speed": 0.3,
+      "source": "Про-во осколков в цехах!B35,D35,E35,Z35"
+    },
+    {
+      "level": 32,
+      "amount": 64,
+      "spirit": 25600,
+      "seconds": 3840,
+      "speed": 0.3,
+      "source": "Про-во осколков в цехах!B36,D36,E36,Z36"
+    },
+    {
+      "level": 33,
+      "amount": 66,
+      "spirit": 26400,
+      "seconds": 3960,
+      "speed": 0.3,
+      "source": "Про-во осколков в цехах!B37,D37,E37,Z37"
+    },
+    {
+      "level": 34,
+      "amount": 68,
+      "spirit": 27200,
+      "seconds": 4080,
+      "speed": 0.3,
+      "source": "Про-во осколков в цехах!B38,D38,E38,Z38"
+    },
+    {
+      "level": 35,
+      "amount": 70,
+      "spirit": 28000,
+      "seconds": 4200,
+      "speed": 0.3,
+      "source": "Про-во осколков в цехах!B39,D39,E39,Z39"
+    }
+  ]
+}
