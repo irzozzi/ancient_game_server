@@ -9,7 +9,7 @@ internal sealed record EstateLevelDefinition(int Level, decimal ProductionPerHou
     int HospitalSlots, decimal HealSpeed, string Source);
 internal sealed record EstateShardDefinition(int Level, int Amount, int Spirit, int Seconds, decimal Speed, string Source);
 internal sealed record EstateResearchDefinition(string Id, string? PredecessorId, string Effect,
-    decimal[] Bonuses, int[] PointsPerLevel, string Source);
+    decimal[] Bonuses, int[] PointsPerLevel, string Source, string Name = "", bool ProvisionalDependency = false, bool Enabled = true);
 internal sealed record EstateContentSource(string File, string Sha256);
 internal sealed record EstateContentDocument(string Version, EstateContentSource[] Sources, EstateBuildDefinition[] Buildings,
     EstateLevelDefinition[] Levels, EstateResearchDefinition[] Research, EstateShardDefinition[] Shards);
@@ -37,7 +37,7 @@ internal static class EstateContent
             Array.Empty<GuildResearchReceipt>()), ResearchDefinitions, Data.Research[0].Id);
     }
     public static EstateLevelDefinition Level(int level) => Data.Levels.Single(x => x.Level == level);
-    public static GuildResearchDefinition[] ResearchDefinitions => Data.Research.Select(x =>
+    public static GuildResearchDefinition[] ResearchDefinitions => EstateExtraContent.Data.Research.Select(x =>
         new GuildResearchDefinition(x.Id, x.PredecessorId, x.PointsPerLevel)).ToArray();
     private static T Read<T>(string name)
     {

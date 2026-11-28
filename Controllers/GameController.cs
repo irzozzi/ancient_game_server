@@ -143,13 +143,14 @@ namespace AncientServer.Controllers
                 c.Description,
                 Players = $"{c.CurrentPlayers}/{c.MaxPlayers}",
                 c.LevelRequirement,
-                CanSpawn = c.IsStarter || (player != null && player.Level >= c.LevelRequirement),
-                IsLocked = !(c.IsStarter || (player != null && player.Level >= c.LevelRequirement))
+                CanSpawn = WorldAccess.CanEnter(c, player?.Level ?? 1),
+                IsLocked = !(WorldAccess.CanEnter(c, player?.Level ?? 1))
             });
             return Ok(result);
         }
 
         // ========== ИГРОКИ ==========
+        [Authorize(Policy = "GameAdmin")]
         [HttpGet("players")]
         public async Task<IActionResult> GetPlayers()
         {
@@ -174,9 +175,11 @@ namespace AncientServer.Controllers
             return Ok(list);
         }
 
+        [Authorize]
         [HttpGet("player/{id}")]
         public async Task<IActionResult> GetPlayer(string id)
         {
+            if (GetPlayerIdFromToken() != id) return NotFound(new { error = "Игрок не найден" });
             var player = await _context.Players.FindAsync(id);
             if (player == null) return NotFound(new { error = "Игрок не найден" });
 
@@ -203,6 +206,7 @@ namespace AncientServer.Controllers
         }
 
         // Старая регистрация — оставляем для совместимости с Unity-клиентом
+        [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("auth")]
         [HttpPost("register")]
         public async Task<IActionResult> RegisterPlayer([FromBody] RegisterRequest? request)
         {
@@ -252,9 +256,10 @@ namespace AncientServer.Controllers
             if (player == null) return NotFound(new { error = "Игрок не найден" });
             if (player.CityId != -1) return BadRequest(new { error = "Игрок уже имеет поселение" });
 
+            await GatheringLock.LockContinentAsync(_context, request.ContinentId);
             var continent = await _context.Continents.FindAsync(request.ContinentId);
             if (continent == null) return NotFound(new { error = "Континент не найден" });
-            if (!continent.IsStarter && player.Level < continent.LevelRequirement)
+            if (!WorldAccess.CanEnter(continent, player.Level))
                 return BadRequest(new { error = $"Требуется уровень {continent.LevelRequirement}" });
             if (continent.CurrentPlayers >= continent.MaxPlayers)
                 return BadRequest(new { error = "Континент переполнен" });
@@ -265,7 +270,7 @@ namespace AncientServer.Controllers
             if (city == null) return BadRequest(new { error = "Город не найден" });
             if (city.ContinentId != continent.Id) return BadRequest(new { error = "Город не принадлежит выбранному континенту" });
             if (city.Level != 1) return BadRequest(new { error = "Вы можете заселяться только в город первого уровня (внешний круг)" });
-            if (city.Settlements.Count >= 40) return BadRequest(new { error = "В этом городе нет свободных мест" });
+            if (city.Settlements.Count >= 30) return BadRequest(new { error = "В этом городе нет свободных мест" });
 
             float localX, localZ;
             int attempts = 0;
@@ -277,7 +282,7 @@ namespace AncientServer.Controllers
                 attempts++;
                 if (attempts > 1000) break;
                 if (IsTooCloseToCenter(localX, localZ, CENTER_RADIUS)) continue;
-                if (IsOverlappingWithAll(localX, localZ, city, MIN_DISTANCE)) continue;
+                if (IsOverlappingWithAll(localX, localZ, city, 0.04f)) continue;
                 found = true;
                 break;
             } while (true);
@@ -359,7 +364,11 @@ namespace AncientServer.Controllers
             if (request == null || !request.Amount.HasValue || request.Amount.Value <= 0)
                 return BadRequest(new { error = "Количество добычи должно быть положительным" });
 
-            return await GatherMineAtomicAsync(playerId, mineId, request.Amount.Value);
+            return await Task.FromResult<IActionResult>(StatusCode(410, new
+            {
+                code = "MARCH_REQUIRED",
+                message = "Отправьте отряд к шахте через /api/marches; количество и награду считает сервер."
+            }));
         }
 
         /// <summary>
@@ -634,11 +643,11 @@ namespace AncientServer.Controllers
             var continents = await _context.Continents.ToListAsync();
 
             var available = continents
-                .Where(c => c.IsStarter || player.Level >= c.LevelRequirement)
+                .Where(c => WorldAccess.CanEnter(c, player.Level))
                 .Select(c => new { c.Id, c.Name, c.Element, Players = $"{c.CurrentPlayers}/{c.MaxPlayers}", CanSpawn = true });
 
             var locked = continents
-                .Where(c => !c.IsStarter && player.Level < c.LevelRequirement)
+                .Where(c => !WorldAccess.CanEnter(c, player.Level))
                 .Select(c => new { c.Id, c.Name, RequiredLevel = c.LevelRequirement, CurrentLevel = player.Level });
 
             return Ok(new
@@ -800,21 +809,11 @@ namespace AncientServer.Controllers
         // ========== ВСПОМОГАТЕЛЬНЫЙ МЕТОД ==========
         private async Task UpdateContinentCounters()
         {
-            var continents = await _context.Continents.ToListAsync();
-            foreach (var c in continents)
-                c.CurrentPlayers = 0;
-
-            var players = await _context.Players.ToListAsync();
-            foreach (var p in players)
-            {
-                if (p.ContinentId.HasValue)
-                {
-                    var cont = continents.FirstOrDefault(c => c.Id == p.ContinentId.Value);
-                    if (cont != null) cont.CurrentPlayers++;
-                }
-            }
-
-            await _context.SaveChangesAsync();
+            // A correlated database update avoids lost increments from a stale tracked list.
+            await _context.Database.ExecuteSqlRawAsync("""
+                UPDATE "Continents" AS c SET "CurrentPlayers" =
+                (SELECT COUNT(*)::integer FROM "Players" AS p WHERE p."ContinentId" = c."Id")
+                """);
         }
     }
 }

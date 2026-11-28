@@ -1,0 +1,154 @@
+{
+  "fileKey": "kb9BzC4IPSnL4Dh7Mps5OY",
+  "mapBackground": "assets/b10c0.png",
+  "estateBackground": "assets/cc4fa.png",
+  "battleBackground": "assets/48210.png",
+  "heroes": [
+    {
+      "name": "Медведко",
+      "path": "assets/231f0.png",
+      "sourceLayer": "8846:41059",
+      "designWidth": 232,
+      "designHeight": 232
+    },
+    {
+      "name": "Дубыня",
+      "path": "assets/13124.png",
+      "sourceLayer": "8846:41061",
+      "designWidth": 232,
+      "designHeight": 232
+    },
+    {
+      "name": "Усыня",
+      "path": "assets/250ac.png",
+      "sourceLayer": "8846:41056",
+      "designWidth": 232,
+      "designHeight": 232
+    },
+    {
+      "name": "Русень",
+      "path": "assets/f5057.png",
+      "sourceLayer": "8846:41058",
+      "designWidth": 232,
+      "designHeight": 232
+    },
+    {
+      "name": "Алконост",
+      "path": "assets/4efb0.png",
+      "sourceLayer": "8846:41052",
+      "designWidth": 232,
+      "designHeight": 232
+    }
+  ],
+  "icons": {
+    "spirit": "assets/74275.png",
+    "platinum": "assets/97f1c.png",
+    "gold": "assets/93112.png"
+  },
+  "fonts": [
+    "Playfair Display",
+    "Inter",
+    "PT Serif"
+  ],
+  "assets": [
+    {
+      "key": "img3",
+      "sourceContext": "3510:2821",
+      "file": "b10c0.png",
+      "sourceLayer": "3510:2827",
+      "layerName": "карта мира 1",
+      "path": "assets/b10c0.png",
+      "geometry": "<div className=\"-translate-y-1/2 absolute h-[1773px] left-[-541px] top-[calc(50%-171.5px)] w-[1851px]\" data-node-id=\"3510:2827\" data-name=\"карта мира 1\">\n        <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+    },
+    {
+      "key": "img23",
+      "sourceContext": "6923:23059",
+      "file": "cc4fa.png",
+      "sourceLayer": "6923:23060",
+      "layerName": "дом с перегруженым осломР2 3",
+      "path": "assets/cc4fa.png",
+      "geometry": "<div className=\"absolute h-[2468px] left-[-1405px] top-[227px] w-[4422px]\" data-node-id=\"6923:23060\" data-name=\"дом с перегруженым осломР2 3\">\n        <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+    },
+    {
+      "key": "imgBg",
+      "sourceContext": "5263:1970",
+      "file": "48210.png",
+      "sourceLayer": "5263:2285",
+      "layerName": "Bg",
+      "path": "assets/48210.png",
+      "geometry": "<div className=\"absolute h-[2985px] left-[-1895px] top-[-21px] w-[5348px]\" data-node-id=\"5263:2285\" data-name=\"Bg\">\n        <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+    },
+    {
+      "key": "imgImage395",
+      "sourceContext": "5216:20962",
+      "file": "74275.png",
+      "sourceLayer": "6611:18371",
+      "layerName": "image 395",
+      "path": "assets/74275.png",
+      "geometry": "<div className=\"absolute h-[64px] left-[-1px] top-0 w-[66px]\" data-node-id=\"6611:18371\" data-name=\"image 395\">\n              <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+    },
+    {
+      "key": "imgEllipse534",
+      "sourceContext": "5216:20962",
+      "file": "97f1c.png",
+      "sourceLayer": "5216:20962",
+      "layerName": "imgEllipse534",
+      "path": "assets/97f1c.png",
+      "geometry": " "
+    },
+    {
+      "key": "imgImgMoney",
+      "sourceContext": "5216:20962",
+      "file": "93112.png",
+      "sourceLayer": "5050:61484",
+      "layerName": "img_money",
+      "path": "assets/93112.png",
+      "geometry": "<div className=\"absolute h-[71px] left-[53px] top-[12px] w-[69px]\" data-node-id=\"5050:61484\" data-name=\"img_money\">\n            <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+    },
+    {
+      "key": "imgMedvedkoS",
+      "sourceContext": "8846:41059",
+      "file": "231f0.png",
+      "sourceLayer": "8846:41059",
+      "layerName": "Medvedko - S",
+      "path": "assets/231f0.png",
+      "geometry": "<div className=\"relative size-full\" data-node-id=\"8846:41059\" data-name=\"Medvedko - S\">\n      <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+    },
+    {
+      "key": "imgDubinyaS",
+      "sourceContext": "8846:41061",
+      "file": "13124.png",
+      "sourceLayer": "8846:41061",
+      "layerName": "Dubinya - S",
+      "path": "assets/13124.png",
+      "geometry": "<div className=\"relative size-full\" data-node-id=\"8846:41061\" data-name=\"Dubinya - S\">\n      <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+    },
+    {
+      "key": "imgUsynyaS",
+      "sourceContext": "8846:41056",
+      "file": "250ac.png",
+      "sourceLayer": "8846:41056",
+      "layerName": "Usynya - S",
+      "path": "assets/250ac.png",
+      "geometry": "<div className=\"relative size-full\" data-node-id=\"8846:41056\" data-name=\"Usynya - S\">\n      <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+    },
+    {
+      "key": "imgRusenS",
+      "sourceContext": "8846:41058",
+      "file": "f5057.png",
+      "sourceLayer": "8846:41058",
+      "layerName": "Rusen - S",
+      "path": "assets/f5057.png",
+      "geometry": "<div className=\"relative size-full\" data-node-id=\"8846:41058\" data-name=\"Rusen - S\">\n      <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+    },
+    {
+      "key": "imgAlkonostS",
+      "sourceContext": "8846:41052",
+      "file": "4efb0.png",
+      "sourceLayer": "8846:41052",
+      "layerName": "Alkonost - S",
+      "path": "assets/4efb0.png",
+      "geometry": "<div className=\"relative size-full\" data-node-id=\"8846:41052\" data-name=\"Alkonost - S\">\n      <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+    }
+  ]
+}

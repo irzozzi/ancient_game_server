@@ -16,12 +16,15 @@ namespace AncientServer.Controllers
         // до реализации настоящего административного доступа в задаче O01.
         // Флаг не читается из конфигурации и не переключается во время работы:
         // чтобы вернуть операции, нужна правка кода и повторная сборка.
-        private static readonly bool AdminOperationsAvailable = false;
+        private readonly HashSet<string> _adminPlayerIds;
+        private bool AdminOperationsAvailable => ControllerContext.HttpContext?.User.Identity?.IsAuthenticated == true &&
+            _adminPlayerIds.Contains(GetPlayerIdFromToken() ?? "");
 
         private readonly AncientGameContext _context;
 
-        public PromoController(AncientGameContext context)
+        public PromoController(AncientGameContext context, IConfiguration? configuration = null)
         {
+            _adminPlayerIds = (configuration?.GetSection("AdminPlayerIds").Get<string[]>() ?? Array.Empty<string>()).ToHashSet(StringComparer.Ordinal);
             _context = context;
         }
 
@@ -214,6 +217,7 @@ namespace AncientServer.Controllers
         /// [АДМИН] Создать новый промокод.
         /// Временно закрыто: 403 до обращения к БД (до задачи O01).
         /// </summary>
+        [Authorize(Policy = "GameAdmin")]
         [HttpPost("create")]
         public async Task<IActionResult> Create([FromBody] CreatePromoRequest request)
         {
@@ -223,7 +227,9 @@ namespace AncientServer.Controllers
             if (request == null || string.IsNullOrWhiteSpace(request.Code))
                 return BadRequest(new { error = "Код обязателен" });
 
-            var code = request.Code.Trim().ToUpper();
+            if (request.RewardPlatinum < 0 || request.RewardSpiritEnergy < 0 || request.RewardExperience < 0 || request.MaxUses < -1)
+                return BadRequest(new { error = "Награды должны быть неотрицательными; лимит — неотрицательным либо -1" });
+            var code = request.Code.Trim().ToUpperInvariant();
 
             if (code.Length < 3 || code.Length > 50)
                 return BadRequest(new { error = "Код должен быть от 3 до 50 символов" });
@@ -261,6 +267,7 @@ namespace AncientServer.Controllers
         /// [АДМИН] Список всех промокодов.
         /// Временно закрыто: 403 до обращения к БД (до задачи O01).
         /// </summary>
+        [Authorize(Policy = "GameAdmin")]
         [HttpGet("list")]
         public async Task<IActionResult> List()
         {
@@ -291,6 +298,7 @@ namespace AncientServer.Controllers
         /// [АДМИН] Деактивировать промокод.
         /// Временно закрыто: 403 до обращения к БД (до задачи O01).
         /// </summary>
+        [Authorize(Policy = "GameAdmin")]
         [HttpPost("{promoId}/deactivate")]
         public async Task<IActionResult> Deactivate(string promoId)
         {

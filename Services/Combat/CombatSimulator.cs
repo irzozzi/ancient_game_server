@@ -45,7 +45,9 @@ public static class CombatSimulator
         IReadOnlyList<CombatFighter> defenders,
         ulong seed,
         DamageType damageType = DamageType.Physical,
-        bool enableTestStrike = false)
+        bool enableTestStrike = false,
+        bool enableHealthRegen = false,
+        bool enableSkills = false)
     {
         ValidateLineup(attackers, CombatSide.Attacker, nameof(attackers));
         ValidateLineup(defenders, CombatSide.Defender, nameof(defenders));
@@ -74,6 +76,7 @@ public static class CombatSimulator
         var random = new CombatRandom(seed);
         var events = new List<CombatEvent>();
         var damage = new decimal[3];
+        decimal nextRegen = 1m;
 
         while (true)
         {
@@ -86,10 +89,13 @@ public static class CombatSimulator
                 if (nextTime is null || time < nextTime) nextTime = time;
             }
 
+            if ((enableHealthRegen || enableSkills) && nextRegen < MaxDurationSeconds && (nextTime is null || nextRegen < nextTime))
+                nextTime = nextRegen;
+
             // Событий нет вообще (все ASPD = 0) либо следующий такт вне интервала `[0, 120)`:
             // бой закрывается по таймеру (§4.4, §4.5, E8.1).
             if (nextTime is null || nextTime.Value >= MaxDurationSeconds)
-                return Build(FromDamage(damage), MaxDurationSeconds, slots, events, seed);
+                return Build(FromDamage(damage), MaxDurationSeconds, slots, events, seed, damage, enableHealthRegen);
 
             decimal now = nextTime.Value;
 
@@ -102,6 +108,7 @@ public static class CombatSimulator
             }
             due.Sort(CompareScheduleOrder);
 
+            int tickEventStart = events.Count;
             Cycle(now, due, fighters, slotOf, damageType, random, damage, events);
 
             // The dev effect is a separate simultaneous phase after normal hits. No dead actor,
@@ -111,6 +118,42 @@ public static class CombatSimulator
             {
                 var skillDue = due.Where(s => s.Health > 0 && activated.Add(s.Fighter)).ToList();
                 Cycle(now, skillDue, fighters, slotOf, damageType, random, damage, events, "dev.test-strike.v1");
+            }
+
+            // Provisional regeneration: once per simulated second after damage. Dead fighters
+            // never resurrect. Healing is explicitly journalled and never counted as damage.
+            if ((enableHealthRegen || enableSkills) && now == nextRegen)
+            {
+                foreach (var slot in slots.Where(x => x.Health > 0m))
+                {
+                    if (enableSkills) slot.Energy = Math.Min(100m, slot.Energy + slot.Fighter.Stats.EnergyRegen);
+                    decimal heal = enableHealthRegen ? Math.Min(slot.Fighter.Stats.HealthRegen, slot.Fighter.Stats.MaxHealth - slot.Health) : 0m;
+                    if (heal <= 0m) continue;
+                    slot.Health += heal;
+                    var f = slot.Fighter;
+                    events.Add(new CombatEvent(now, f.Side, f.Position, f.FighterId, f.Side, f.Position,
+                        f.FighterId, false, false, 0m, 0m, "provisional.hp-regeneration.v1", heal));
+                }
+                nextRegen++;
+            }
+
+            if (enableSkills)
+            {
+                // Energy is server-owned and battle-local: successful normal hits and received
+                // damage grant energy, capped at 100. The provisional active skill costs 100.
+                foreach (var entry in events.Skip(tickEventStart).Where(e => e.EffectId is null && !e.Dodged))
+                {
+                    var actor = slots.Single(x => x.Fighter.Side == entry.Side && x.Fighter.FighterId == entry.FighterId);
+                    actor.Energy = Math.Min(100m, actor.Energy + actor.Fighter.Stats.EnergyPerHit);
+                    if (entry.AppliedDamage > 0)
+                    {
+                        var victim = slots.Single(x => x.Fighter.Side == entry.TargetSide && x.Fighter.FighterId == entry.TargetFighterId);
+                        victim.Energy = Math.Min(100m, victim.Energy + victim.Fighter.Stats.EnergyPerDamage);
+                    }
+                }
+                var skillDue = slots.Where(s => s.Health > 0m && s.Energy >= 100m).ToList();
+                foreach (var slot in skillDue) slot.Energy -= 100m;
+                Cycle(now, skillDue, fighters, slotOf, damageType, random, damage, events, "provisional.power-strike.v1", CompletionBalance.Data.SkillDamageMultiplier);
             }
 
             // Смерти фиксируются после применения всех ударов такта (§4.2, шаг 6).
@@ -130,7 +173,7 @@ public static class CombatSimulator
                     (true, false) => CombatOutcome.AttackerWin,
                     _ => CombatOutcome.DefenderWin,
                 };
-                return Build(outcome, now, slots, events, seed);
+                return Build(outcome, now, slots, events, seed, damage, enableHealthRegen);
             }
 
             // Предел шагов (T-10): защита от бесконечного боя на «нулевом» уроне.
@@ -154,7 +197,7 @@ public static class CombatSimulator
         CombatRandom random,
         decimal[] damage,
         List<CombatEvent> events,
-        string? effectId = null)
+        string? effectId = null, decimal skillMultiplier = 1m)
     {
         var hits = new List<Hit>(due.Count);
         foreach (var attacker in due)
@@ -170,7 +213,7 @@ public static class CombatSimulator
                 slotOf[target].Fighter.Stats,
                 attacker.Fighter.DamageType ?? damageType,
                 random);
-            hits.Add(new Hit(attacker, slotOf[target], resolved));
+            hits.Add(new Hit(attacker, slotOf[target], resolved with { Damage = resolved.Damage * skillMultiplier }));
         }
 
         if (effectId is null) foreach (var attacker in due) attacker.Advance();
@@ -257,10 +300,10 @@ public static class CombatSimulator
         decimal durationSeconds,
         List<Slot> slots,
         List<CombatEvent> events,
-        ulong seed)
+        ulong seed, decimal[] damage, bool regenEnabled)
     {
         var finalStates = new CombatFinalState[slots.Count];
-        decimal attackerDamage = 0m, defenderDamage = 0m;
+        decimal attackerDamage = damage[(int)CombatSide.Attacker], defenderDamage = damage[(int)CombatSide.Defender];
 
         for (int i = 0; i < slots.Count; i++)
         {
@@ -271,9 +314,7 @@ public static class CombatSimulator
                 slot.Fighter.FighterId,
                 slot.Health);
 
-            decimal lost = slot.Fighter.Stats.CurrentHealth - slot.Health;
-            if (slot.Fighter.Side == CombatSide.Attacker) defenderDamage += lost;
-            else attackerDamage += lost;
+            // Damage totals include repeated damage after healing; net HP loss is not damage.
         }
 
         return new CombatResult(
@@ -284,7 +325,7 @@ public static class CombatSimulator
             finalStates,
             events,
             seed,
-            HealthRegenEnabled: false);
+            HealthRegenEnabled: regenEnabled);
     }
 
     /// <summary>
@@ -330,6 +371,8 @@ public static class CombatSimulator
 
         /// <summary>Текущее HP; меняется только симулятором и только внутри такта.</summary>
         public decimal Health { get; set; }
+
+        public decimal Energy { get; set; }
 
         /// <summary>`t_k = k × interval` умножением, без накопления суммы (§4.1).</summary>
         public decimal NextAttackTime => _attackIndex == 0 ? 0m

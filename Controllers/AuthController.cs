@@ -6,6 +6,7 @@ using AncientServer.Services;
 
 namespace AncientServer.Controllers
 {
+    [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("auth")]
     [ApiController]
     [Route("api/[controller]")]
     public class AuthController : ControllerBase
@@ -34,9 +35,14 @@ namespace AncientServer.Controllers
             if (request.Username.Length < 3 || request.Username.Length > 20)
                 return BadRequest(new { error = "Имя должно быть 3–20 символов" });
 
+            if (System.Text.Encoding.UTF8.GetByteCount(request.Password) > 72)
+                return BadRequest(new { error = "Пароль слишком длинный" });
+
             if (request.Password.Length < 6)
                 return BadRequest(new { error = "Пароль должен быть минимум 6 символов" });
 
+            request.Username = request.Username.Trim();
+            if (request.Username.Length < 3) return BadRequest(new { error = "Имя слишком короткое" });
             var existing = await _context.Players
                 .FirstOrDefaultAsync(p => p.Username.ToLower() == request.Username.ToLower());
             if (existing != null)
@@ -85,6 +91,12 @@ namespace AncientServer.Controllers
             if (!PasswordService.VerifyPassword(request.Password, player.PasswordHash))
                 return Unauthorized(new { error = "Неверный логин или пароль" });
 
+            // Expired deletion requests cannot log in. Physical deletion needs world/guild cleanup.
+            if (player.PendingDeletion && player.DeletionScheduledAt.HasValue && DateTime.UtcNow >= player.DeletionScheduledAt.Value)
+            {
+                return Unauthorized(new { error = "Срок восстановления аккаунта истёк", code = "ACCOUNT_DELETION_PENDING" });
+            }
+
             player.LastLogin = DateTime.UtcNow;
             await _context.SaveChangesAsync();
 
@@ -96,7 +108,9 @@ namespace AncientServer.Controllers
                 playerId = player.Id,
                 username = player.Username,
                 token = token,
-                message = "Успешный вход"
+                message = "Успешный вход",
+                pendingDeletion = player.PendingDeletion,
+                deletionScheduledAt = player.DeletionScheduledAt
             });
         }
     }

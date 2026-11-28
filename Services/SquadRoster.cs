@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AncientServer.Services;
 
-internal enum RosterStatus { Success, InvalidPosition, NotFound, HeroNotFound, HeroAlreadyAssigned, BattleActive, HeroHealing }
+internal enum RosterStatus { Success, InvalidPosition, NotFound, HeroNotFound, HeroAlreadyAssigned, BattleActive, HeroHealing, MarchActive }
 
 internal static class SquadRoster
 {
@@ -19,7 +19,9 @@ internal static class SquadRoster
         await GatheringLock.LockPlayerAsync(db, playerId);
         if (!await db.Squads.AnyAsync(s => s.Id == squadId && s.PlayerId == playerId, ct))
             return RosterStatus.NotFound;
-        if (await db.Set<Battle>().AnyAsync(b => b.PlayerId == playerId && b.Active, ct)) return RosterStatus.BattleActive;
+        if (await db.Set<Battle>().AnyAsync(b => b.PlayerId == playerId && b.SquadId == squadId && b.Active, ct)) return RosterStatus.BattleActive;
+        if (await db.Set<March>().AnyAsync(x => x.OwnerId == playerId && x.SquadId == squadId && x.Active, ct)) return RosterStatus.MarchActive;
+        if (await db.Set<BattleReservation>().AnyAsync(x => x.OwnerId == playerId && db.SquadMembers.Any(m => m.SquadId == squadId && m.PlayerHeroId == x.HeroId), ct)) return RosterStatus.BattleActive;
         var member = await db.SquadMembers.SingleOrDefaultAsync(
             m => m.SquadId == squadId && m.Position == position, ct);
         if (heroId is not null)

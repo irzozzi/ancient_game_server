@@ -13,6 +13,7 @@ internal static partial class EstateCommands
 
     private static async Task MaterializeAsync(AncientGameContext db, Player player, Estate estate, DateTime now, CancellationToken ct)
     {
+        await MaterializeFaithAsync(db, player, estate, now, ct);
         var operations = await db.Set<EstateOperation>().Where(x => x.OwnerId == player.Id && x.Status == "running").ToListAsync(ct);
         foreach (var operation in operations.Where(x => x.ReadyAtUtc <= now))
         {
@@ -30,14 +31,14 @@ internal static partial class EstateCommands
                         var resource = room.Kind == "platinum-workshop" ? "platinum" : "spirit";
                         var bonus = Deserialize<EstateOperationSnapshot>(operation.SnapshotJson).ProductionBonus;
                         db.Add(new RoomProduction { RoomId = room.Id, OwnerId = player.Id, Resource = resource,
-                            PerHour = EstateContent.Level(room.Level).ProductionPerHour * (1 + bonus), BufferCapacity = Capacity(estate),
+                            PerHour = EstateContent.Level(room.Level).ProductionPerHour * (1 + bonus), BufferCapacity = await CapacityAsync(db, player, estate, resource, ct),
                             AccruedAtUtc = operation.ReadyAtUtc, ContentVersion = EstateContent.Data.Version });
                     }
                 }
                 else room.Level = operation.TargetLevel;
                 if (room.Kind == "kapishche")
                 {
-                    var limit = room.Level >= 30 ? 5 : room.Level >= 20 ? 4 : room.Level >= 15 ? 3 : room.Level >= 8 ? 2 : 1;
+                    var limit = EstateExtraContent.Level(room.Level).Squads;
                     var count = await db.Squads.CountAsync(x => x.PlayerId == player.Id, ct);
                     for (; count < limit; count++) db.Squads.Add(new Squad { PlayerId = player.Id });
                 }
@@ -50,6 +51,9 @@ internal static partial class EstateCommands
                     "Чародей" => HeroClass.Sorcerer, "Целитель" => HeroClass.Healer, _ => (HeroClass)0 };
                 Require(template is not null && Enum.IsDefined(heroClass), "CONTENT_UNAVAILABLE");
                 var full = HeroStatsCalculator.Calculate(heroClass, (HeroRarity)template!.Rarity, hero.Level, hero.Stars);
+                var home = await db.Cities.AsNoTracking().SingleOrDefaultAsync(x => x.Id == player.CityId, ct);
+                full = await HeroEquipmentBonuses.ApplyAsync(db, player.Id, hero.Id, full, ct);
+                full = CityHeroBonuses.Apply(full, template!, home?.Buff);
                 var hp = await db.Set<HeroCombatHealth>().SingleAsync(x => x.HeroId == hero.Id, ct);
                 hp.Health = hp.MaxHealthAtSave = full.Health;
             }
@@ -73,7 +77,7 @@ internal static partial class EstateCommands
         var production = db.Set<RoomProduction>().Local.SingleOrDefault(x => x.RoomId == roomId && x.OwnerId == player.Id)
             ?? await db.Set<RoomProduction>().SingleOrDefaultAsync(x => x.RoomId == roomId && x.OwnerId == player.Id, ct);
         Require(production is not null, "NOT_FOUND");
-        var capacity = Capacity(estate);
+        var capacity = await CapacityAsync(db, player, estate, production!.Resource, ct);
         var wallet = production!.Resource == "platinum" ? player.Platinum : player.SpiritEnergy;
         var amount = Math.Min(checked((int)decimal.Truncate(production.Buffer)), Math.Max(0, capacity - wallet));
         if (production.Resource == "platinum") player.Platinum = checked(player.Platinum + amount);

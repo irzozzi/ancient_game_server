@@ -43,6 +43,60 @@ namespace AncientServer.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<FaithProgress>(e =>
+            {
+                e.HasKey(x => x.OwnerId);
+                e.Property(x => x.Buffer).HasPrecision(28, 12);
+                e.Property(x => x.PerHour).HasPrecision(28, 12);
+                e.HasOne<Player>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
+                e.ToTable("FaithProgress", t => t.HasCheckConstraint("CK_FaithProgress_Amounts", "\"Followers\" >= 0 AND \"Buffer\" >= 0 AND \"Buffer\" <= \"BufferCapacity\" AND \"BufferCapacity\" > 0 AND \"PerHour\" >= 0"));
+            });
+            modelBuilder.Entity<EquipmentItem>(e =>
+            {
+                e.HasKey(x => x.Id);
+                e.Property(x => x.OwnerId).HasMaxLength(32);
+                e.Property(x => x.HeroId).HasMaxLength(32);
+                e.Property(x => x.Slot).HasMaxLength(16);
+                e.HasOne<Player>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
+                e.HasOne<PlayerHero>().WithMany().HasForeignKey(x => new { x.HeroId, x.OwnerId })
+                    .HasPrincipalKey(x => new { x.Id, x.PlayerId }).OnDelete(DeleteBehavior.Cascade);
+                e.HasIndex(x => new { x.HeroId, x.Slot }).IsUnique().HasFilter("\"HeroId\" IS NOT NULL");
+                e.ToTable("EquipmentItems", t => t.HasCheckConstraint("CK_EquipmentItems_Stats", "\"Level\" BETWEEN 1 AND 35 AND \"Attack\" >= 0 AND \"Health\" >= 0 AND \"Armor\" >= 0"));
+            });
+            modelBuilder.Entity<CityGarrison>(e =>
+            {
+                e.HasKey(x => x.CityId);
+                e.HasOne<City>().WithMany().HasForeignKey(x => x.CityId).OnDelete(DeleteBehavior.Cascade);
+                e.HasOne<Player>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
+                e.HasOne<Squad>().WithMany().HasForeignKey(x => x.SquadId).OnDelete(DeleteBehavior.Cascade);
+            });
+            modelBuilder.Entity<BattleReservation>(e =>
+            {
+                e.HasKey(x => x.HeroId);
+                e.HasIndex(x => x.OwnerId);
+                e.HasOne<PlayerHero>().WithMany().HasForeignKey(x => x.HeroId).OnDelete(DeleteBehavior.Cascade);
+                e.HasOne<Battle>().WithMany().HasForeignKey(x => x.BattleId).OnDelete(DeleteBehavior.Cascade);
+                e.HasOne<Player>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
+            });
+            // CODEX world: durable journeys, one active operation per shared squad.
+            modelBuilder.Entity<March>(e =>
+            {
+                e.HasKey(x => x.Id);
+                e.Property(x => x.OwnerId).HasMaxLength(32);
+                e.Property(x => x.SquadId).HasMaxLength(32);
+                e.Property(x => x.CommandId).HasMaxLength(64);
+                e.Property(x => x.Kind).HasMaxLength(16);
+                e.Property(x => x.TargetId).HasMaxLength(64);
+                e.HasIndex(x => new { x.OwnerId, x.CommandId }).IsUnique();
+                e.HasIndex(x => x.SquadId).IsUnique().HasFilter("\"Active\"");
+                e.HasOne<Player>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
+                e.HasOne<Squad>().WithMany().HasForeignKey(x => x.SquadId).OnDelete(DeleteBehavior.Cascade);
+                e.ToTable("Marches", t =>
+                {
+                    t.HasCheckConstraint("CK_Marches_Time", "\"ArrivesAtUtc\" >= \"StartedAtUtc\"");
+                    t.HasCheckConstraint("CK_Marches_State", "(\"Active\" AND \"Status\" IN ('outbound','arrived','gathering','battling','returning') AND \"ReturnedAtUtc\" IS NULL) OR (NOT \"Active\" AND \"Status\" = 'returned' AND \"ReturnedAtUtc\" IS NOT NULL)");
+                });
+            });
             // CODEX E: player row locks serialize every estate command across processes.
             modelBuilder.Entity<EstateOperation>(e =>
             {
@@ -104,11 +158,11 @@ namespace AncientServer.Data
                 e.Property(b => b.PlannedResultJson).HasColumnType("jsonb");
                 e.Property(b => b.FinalResultJson).HasColumnType("jsonb");
                 e.HasIndex(b => new { b.PlayerId, b.CommandId }).IsUnique();
-                e.HasIndex(b => b.PlayerId).IsUnique().HasFilter("\"Active\"");
+                e.HasIndex(b => b.SquadId).IsUnique().HasFilter("\"Active\"");
                 e.HasIndex(b => b.TargetId).IsUnique().HasFilter("\"Active\" AND \"Kind\" = 'camp'");
                 e.HasOne<Player>().WithMany().HasForeignKey(b => b.PlayerId).OnDelete(DeleteBehavior.Cascade);
                 e.ToTable("Battles", t => t.HasCheckConstraint("CK_Battles_State",
-                    "\"Kind\" IN ('camp','dungeon') AND \"ReadyAtUtc\" >= \"StartedAtUtc\" AND " +
+                    "\"Kind\" IN ('camp','dungeon','city') AND \"ReadyAtUtc\" >= \"StartedAtUtc\" AND " +
                     "((\"Active\" AND \"FinishedAtUtc\" IS NULL AND \"FinalResultJson\" IS NULL AND NOT \"Cancelled\") OR " +
                     "(NOT \"Active\" AND \"FinishedAtUtc\" IS NOT NULL AND \"FinalResultJson\" IS NOT NULL))"));
             });

@@ -77,11 +77,19 @@ namespace AncientServer.Services
             if (await context.Set<Battle>().AnyAsync(b => b.PlayerId == playerId && b.Active, cancellationToken))
                 return HeroLevelUpResult.BattleActive(); // C05: no progression during the frozen combat snapshot.
 
+            if (await MarchJourney.BusyAsync(context, playerId, cancellationToken)) return HeroLevelUpResult.BattleActive();
+            if (await context.Set<BattleReservation>().AnyAsync(x => x.OwnerId == playerId, cancellationToken)) return HeroLevelUpResult.BattleActive();
             if (hero.Level != expectedLevel.Value)
                 return HeroLevelUpResult.Mismatch(hero.Level);
 
             if (hero.Level >= PlayerHero.MaxLevel) return HeroLevelUpResult.MaxLevelReached();
             int targetLevel = hero.Level + 1;
+            var capital = await (from room in context.Rooms.AsNoTracking()
+                join estate in context.Estates.AsNoTracking() on room.EstateId equals estate.Id
+                where estate.OwnerId == playerId && room.Kind == "kapishche"
+                select room.Level).FirstOrDefaultAsync(cancellationToken);
+            if (capital > 0 && targetLevel > EstateExtraContent.Level(capital).HeroLevelLimit)
+                return HeroLevelUpResult.EstateLevelRequired(EstateExtraContent.Level(capital).HeroLevelLimit);
             if (!HeroLevelUpCost.TryGetForHero(targetLevel, hero.TemplateId, hero.TemplateVersion, out HeroLevelCost cost))
                 return HeroLevelUpResult.CostUnresolved();
 
@@ -94,13 +102,18 @@ namespace AncientServer.Services
                 ? await context.PlayerHeroFragments.SingleOrDefaultAsync(f => f.HeroId == hero.Id, cancellationToken)
                 : null;
             int availableFragments = fragments?.Amount ?? 0;
-            int availableShards = resources is null ? 0 : ShardsOf(resources, cost.ShardTier);
+            var template = HeroContent.Find(hero.TemplateId, hero.TemplateVersion);
+            string shardKind = template?.Kind switch { "миф" => "myth", "бог" => "divine", _ => "ordinary" };
+            var special = shardKind == "ordinary" ? null : await context.Set<EstateInventory>().SingleOrDefaultAsync(
+                x => x.OwnerId == playerId && x.Item == $"shards:{shardKind}:{cost.ShardTier}", cancellationToken);
+            int availableShards = shardKind == "ordinary" ? (resources is null ? 0 : ShardsOf(resources, cost.ShardTier)) : special?.Amount ?? 0;
             int availableBadges = resources?.Badges ?? 0;
             if (resources is null || availableShards < cost.Shards || availableBadges < cost.Badges || availableFragments < cost.Fragments)
-                return HeroLevelUpResult.Insufficient(cost, availableShards, availableBadges, availableFragments);
+                return HeroLevelUpResult.Insufficient(cost, availableShards, availableBadges, availableFragments, shardKind);
 
             // Все проверки пройдены: списание и награда (уровень +1) идут одной записью.
-            SetShards(resources, cost.ShardTier, availableShards - cost.Shards);
+            if (shardKind == "ordinary") SetShards(resources, cost.ShardTier, availableShards - cost.Shards);
+            else special!.Amount = availableShards - cost.Shards;
             resources.Badges -= cost.Badges;
             if (cost.Fragments > 0) fragments!.Amount -= cost.Fragments;
             hero.Level = targetLevel;
@@ -108,7 +121,7 @@ namespace AncientServer.Services
             await context.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
 
-            return HeroLevelUpResult.Succeeded(hero, cost);
+            return HeroLevelUpResult.Succeeded(hero, cost, shardKind);
         }
 
         /// <summary>Баланс осколков указанного тира. Тир вне 1…6 — ошибка кода, а не «0».</summary>

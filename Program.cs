@@ -6,9 +6,20 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Npgsql;
 using System.Text;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.DataProtection;
 
+void TraceStartup(string stage)
+{
+    if (Environment.GetEnvironmentVariable("ANCIENT_STARTUP_TRACE") == "1") Console.WriteLine("[startup] " + stage);
+}
+TraceStartup("entry");
+// Migration tooling uses DesignTimeDbContextFactory, never the running world's configuration.
+if (Environment.GetEnvironmentVariable("ANCIENT_EF_DESIGN_TIME") == "1") return;
+
 var builder = WebApplication.CreateBuilder(args);
+TraceStartup("configuration loaded");
 // DataProtection — хранит ключи в папке, чтобы они не терялись при перезапуске
 var keysPath = Path.Combine(builder.Environment.ContentRootPath, "DataProtectionKeys");
 Directory.CreateDirectory(keysPath);
@@ -22,18 +33,35 @@ var dataSourceBuilder = new NpgsqlDataSourceBuilder(
     builder.Configuration.GetConnectionString("DefaultConnection"));
 dataSourceBuilder.EnableDynamicJson();
 var dataSource = dataSourceBuilder.Build();
+TraceStartup("data source configured");
 
-builder.Services.AddDbContext<AncientGameContext>(options =>
-    options.UseNpgsql(dataSource));
+builder.Services.AddSingleton<NpgsqlDataSource>(_ => dataSource);
+builder.Services.AddDbContext<AncientGameContext>((services, options) =>
+    options.UseNpgsql(services.GetRequiredService<NpgsqlDataSource>()));
 
 // JWT-сервис
 builder.Services.AddScoped<JwtService>();
 
 // Аутентификация по JWT
-var jwtKey = builder.Configuration["Jwt:Key"]!;
+var jwtKey = builder.Configuration["Jwt:Key"] ?? throw new InvalidOperationException("Configure Jwt:Key locally");
+if (Encoding.UTF8.GetByteCount(jwtKey) < 32 || jwtKey.StartsWith("SET_", StringComparison.Ordinal))
+    throw new InvalidOperationException("Jwt:Key must be a non-example secret of at least 32 bytes");
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
+        options.Events = new JwtBearerEvents
+        {
+            OnTokenValidated = async context =>
+            {
+                var owner = context.Principal?.FindFirst("playerId")?.Value;
+                if (string.IsNullOrWhiteSpace(owner)) { context.Fail("Owner claim missing"); return; }
+                var db = context.HttpContext.RequestServices.GetRequiredService<AncientGameContext>();
+                var player = await db.Players.AsNoTracking().Where(x => x.Id == owner)
+                    .Select(x => new { x.IsActive, x.PendingDeletion, x.DeletionScheduledAt }).SingleOrDefaultAsync(context.HttpContext.RequestAborted);
+                if (player is null || !player.IsActive || (player.PendingDeletion && player.DeletionScheduledAt <= DateTime.UtcNow))
+                    context.Fail("Account unavailable");
+            }
+        };
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = true,
@@ -46,8 +74,20 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-builder.Services.AddAuthorization();
+var adminPlayerIds = (builder.Configuration.GetSection("AdminPlayerIds").Get<string[]>() ?? Array.Empty<string>()).ToHashSet(StringComparer.Ordinal);
+builder.Services.AddAuthorization(options => options.AddPolicy("GameAdmin", policy =>
+    policy.RequireAuthenticatedUser().RequireAssertion(context => adminPlayerIds.Contains(context.User.FindFirst("playerId")?.Value ?? ""))));
+builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 1024 * 1024);
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("auth", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown", _ => new FixedWindowRateLimiterOptions
+        { PermitLimit = 20, Window = TimeSpan.FromMinutes(1), QueueLimit = 0, AutoReplenishment = true }));
+});
 builder.Services.AddControllers();
+builder.Services.AddHostedService<WorldTickWorker>();
+builder.Services.AddHealthChecks().AddCheck<DatabaseReadiness>("database");
 builder.Services.AddEndpointsApiExplorer();
 
 // Swagger с поддержкой JWT
@@ -78,7 +118,16 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
+TraceStartup("services registered");
 var app = builder.Build();
+TraceStartup("host built");
+
+app.UseExceptionHandler(handler => handler.Run(async context =>
+{
+    var error = context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>()?.Error;
+    context.Response.StatusCode = error is OverflowException ? 409 : 500;
+    await context.Response.WriteAsJsonAsync(new { code = error is OverflowException ? "BALANCE_LIMIT" : "SERVER_ERROR", traceId = context.TraceIdentifier });
+}));
 
 // Сидер
 using (var scope = app.Services.CreateScope())
@@ -93,7 +142,11 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.UseAuthentication();
+app.UseRateLimiter();
 app.UseAuthorization();
+app.MapHealthChecks("/health");
 app.MapControllers();
 app.Run();

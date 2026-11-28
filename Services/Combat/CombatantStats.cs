@@ -32,7 +32,8 @@ public sealed record CombatantStats
         decimal dodge,
         decimal critChance,
         decimal maxHealth,
-        decimal currentHealth)
+        decimal currentHealth,
+        decimal healthRegen = 0m, decimal energyRegen = 0m, decimal energyPerHit = 0m, decimal energyPerDamage = 0m)
     {
         if (attack < 0m) throw new ArgumentOutOfRangeException(nameof(attack));
         if (attackSpeed < 0m) throw new ArgumentOutOfRangeException(nameof(attackSpeed));
@@ -44,6 +45,10 @@ public sealed record CombatantStats
         if (currentHealth < 0m || currentHealth > maxHealth)
             throw new ArgumentOutOfRangeException(nameof(currentHealth));
 
+        if (healthRegen < 0m) throw new ArgumentOutOfRangeException(nameof(healthRegen));
+        if (energyRegen < 0 || energyPerHit < 0 || energyPerDamage < 0) throw new ArgumentOutOfRangeException(nameof(energyRegen));
+        EnergyRegen = energyRegen; EnergyPerHit = energyPerHit; EnergyPerDamage = energyPerDamage;
+        HealthRegen = healthRegen;
         Attack = attack;
         AttackSpeed = attackSpeed;
         Armor = armor;
@@ -55,6 +60,11 @@ public sealed record CombatantStats
     }
 
     /// <summary>Эффективная сила атаки (полная атака × доля здоровья).</summary>
+    public decimal EnergyRegen { get; }
+    public decimal EnergyPerHit { get; }
+    public decimal EnergyPerDamage { get; }
+    public decimal HealthRegen { get; }
+
     public decimal Attack { get; }
 
     /// <summary>Эффективная скорость атаки, атак в минуту; задаёт частоту, не силу удара.</summary>
@@ -97,6 +107,8 @@ public sealed record CombatantStats
             dodge: effective.Dodge,
             critChance: effective.CritChance,
             maxHealth: effective.MaxHealth,
-            currentHealth: currentHp);
+            currentHealth: currentHp,
+            healthRegen: effective.HealthRegen, energyRegen: effective.EnergyRegen,
+            energyPerHit: effective.EnergyPerHit, energyPerDamage: effective.EnergyPerDamage);
     }
 }

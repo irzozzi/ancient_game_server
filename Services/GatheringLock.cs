@@ -80,6 +80,10 @@ namespace AncientServer.Services
                 """SELECT "Id" FROM "Cities" WHERE "Id" = @id FOR UPDATE""",
                 cityId);
 
+        internal static Task LockContinentAsync(AncientGameContext context, int continentId) =>
+            ExecuteRowLockAsync(context,
+                """SELECT "Id" FROM "Continents" WHERE "Id" = @id FOR UPDATE""", continentId);
+
         /// <summary>Заблокировать строку игрока до конца текущей транзакции.</summary>
         public static Task LockPlayerAsync(AncientGameContext context, string playerId) =>
             ExecuteRowLockAsync(

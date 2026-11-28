@@ -173,7 +173,7 @@ public sealed class BattleSessionTests(PostgresFixture fixture) : IAsyncLifetime
         await using var db = fixture.CreateContext();
         var controller = new CombatController(db, new Environment("Production"), _clock);
         controller.ControllerContext = new() { HttpContext = new DefaultHttpContext { User = Owner() } };
-        Assert.Equal(503, Assert.IsType<ObjectResult>(await controller.StartCamp(TestSeed.MobId, new() { SquadId = _squad, CommandId = "test" })).StatusCode);
+        Assert.Equal(409, Assert.IsType<ConflictObjectResult>(await controller.StartCamp(TestSeed.MobId, new() { SquadId = _squad, CommandId = "test" })).StatusCode);
         controller.ControllerContext.HttpContext.User = new();
         Assert.IsType<UnauthorizedResult>(await controller.Get("id"));
         var dungeon = new DungeonController(db) { ControllerContext = new() { HttpContext = new DefaultHttpContext { User = Owner() } } };
@@ -285,6 +285,53 @@ public sealed class BattleSessionTests(PostgresFixture fixture) : IAsyncLifetime
             Assert.Single(state.GetProperty("savedHealth").EnumerateArray());
         }
     }
+    [PostgresFact]
+    public async Task IndependentSquadsCanFightConcurrently_AndRewardsRemainAtomic()
+    {
+        string secondSquad;
+        await using (var db = fixture.CreateContext())
+        {
+            var firstTemplate = (await db.PlayerHeroes.SingleAsync()).TemplateId;
+            var template = HeroContent.Templates.First(x => x.Id != firstTemplate);
+            var squad = new Squad { PlayerId = TestSeed.PlayerId };
+            var hero = new PlayerHero { PlayerId = TestSeed.PlayerId, TemplateId = template.Id, TemplateVersion = template.Version,
+                Level = 100, Stars = 1, CreatedAtUtc = _clock.Now.UtcDateTime };
+            db.AddRange(squad, hero);
+            db.Add(new SquadMember { PlayerId = TestSeed.PlayerId, SquadId = squad.Id, PlayerHeroId = hero.Id, Position = 1 });
+            var city = await db.Cities.SingleAsync();
+            city.MobCamps.Add(new MobCamp { Id = "second-camp", Level = 1 });
+            db.Entry(city).Property(x => x.MobCamps).IsModified = true;
+            await db.SaveChangesAsync(); secondSquad = squad.Id;
+        }
+        var one = await Start(command: "first-squad");
+        var two = await Start(command: "second-squad", squad: secondSquad, target: "second-camp");
+        Assert.Equal("OK", one.Code); Assert.Equal("OK", two.Code);
+        _clock.Advance(TimeSpan.FromSeconds(121));
+        var completed = await Task.WhenAll(Finish(one.Battle!.Id), Finish(two.Battle!.Id));
+        Assert.All(completed, x => Assert.Equal(CombatOutcome.AttackerWin, x.Battle!.Result!.Outcome));
+        await using var check = fixture.CreateContext();
+        Assert.Equal(20, (await check.Set<CombatTestWallet>().SingleAsync()).Tokens);
+        Assert.False(await check.Set<Battle>().AnyAsync(x => x.Active));
+    }
+
+    [PostgresFact]
+    public async Task LiveTimelineCannotLeakFutureEventsSeedOrForeignBattles()
+    {
+        var started = (await Start()).Battle!;
+        await using var db = fixture.CreateContext();
+        var initial = await BattleTimelineReader.ReadAsync(db, TestSeed.PlayerId, started.Id, 0, _clock);
+        Assert.Equal("OK", initial.Code);
+        Assert.All(initial.Data!.Events, x => Assert.Equal(0, x.TimeSeconds));
+        _clock.Advance(TimeSpan.FromSeconds(1));
+        var next = await BattleTimelineReader.ReadAsync(db, TestSeed.PlayerId, started.Id, initial.Data.Cursor, _clock);
+        Assert.All(next.Data!.Events, x => Assert.InRange(x.TimeSeconds, 0m, 1m));
+        var serialized = JsonSerializer.Serialize(next);
+        Assert.DoesNotContain("seed", serialized, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("outcome", serialized, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal("NOT_FOUND", (await BattleTimelineReader.ReadAsync(db, "foreign", started.Id, 0, _clock)).Code);
+        Assert.Equal("INVALID_REQUEST", (await BattleTimelineReader.ReadAsync(db, TestSeed.PlayerId, started.Id, -1, _clock)).Code);
+    }
+
     private static ClaimsPrincipal Owner() => new(new ClaimsIdentity(new[] { new Claim("playerId", TestSeed.PlayerId) }, "test"));
     private sealed class Clock : TimeProvider
     {

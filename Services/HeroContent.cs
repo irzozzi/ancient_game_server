@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace AncientServer.Services;
 
-internal sealed record HeroTemplate(string Id, int Version, string Name, string HeroClass, int Rarity, int SourceRow);
+internal sealed record HeroTemplate(string Id, int Version, string Name, string HeroClass, int Rarity, int SourceRow, string Kind = "", int Season = 1);
 internal sealed record HeroCostRow(int TargetLevel, int ShardTier, int Shards, int Badges, int[] FragmentsByRarity, bool IsProvisional);
 
 internal static class HeroContent

@@ -1,0 +1,2 @@
+# Preserve existing C# line endings while checking real trailing whitespace.
+*.cs whitespace=trailing-space,space-before-tab,cr-at-eol

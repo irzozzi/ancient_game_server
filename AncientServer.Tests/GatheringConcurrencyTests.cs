@@ -115,9 +115,7 @@ public class GatheringConcurrencyTests : IAsyncLifetime
 
         await using var gatherContext = _db.CreateContext();
         var controller = CreateController(gatherContext, TestSeed.PlayerId);
-        var gather = controller.GatherMine(
-            TestSeed.MineId,
-            new GatherMineRequest { Amount = 5 });
+        var gather = controller.GatherMineAtomicAsync(TestSeed.PlayerId, TestSeed.MineId, 5);
 
         var early = await Task.WhenAny(gather, Task.Delay(TimeSpan.FromMilliseconds(750)));
 
@@ -150,9 +148,7 @@ public class GatheringConcurrencyTests : IAsyncLifetime
 
             // Ошибка возникает при сохранении второго участника транзакции (игрока),
             // уже после того, как шахта была изменена в том же SaveChanges.
-            var exception = await Record.ExceptionAsync(() => controller.GatherMine(
-                TestSeed.MineId,
-                new GatherMineRequest { Amount = 5 }));
+            var exception = await Record.ExceptionAsync(() => controller.GatherMineAtomicAsync(TestSeed.PlayerId, TestSeed.MineId, 5));
 
             Assert.NotNull(exception);
         }
@@ -180,7 +176,7 @@ public class GatheringConcurrencyTests : IAsyncLifetime
             await using var context = _db.CreateContext();
             var controller = CreateController(context, playerId);
             await start.Task;
-            return await controller.GatherMine(mineId, new GatherMineRequest { PlayerId = playerId, Amount = amount });
+            return await controller.GatherMineAtomicAsync(playerId, mineId, amount);
         }).ToArray();
 
         start.SetResult();

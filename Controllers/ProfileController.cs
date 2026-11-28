@@ -135,5 +135,94 @@ namespace AncientServer.Controllers
                 }
             });
         }
+
+        // ========== УДАЛЕНИЕ ПЕРСОНАЖА ==========
+
+        /// <summary>
+        /// Запросить удаление аккаунта. Удаление произойдёт через 7 дней.
+        /// </summary>
+        [Authorize]
+        [HttpPost("delete-request")]
+        public async Task<IActionResult> RequestDeletion()
+        {
+            var playerId = GetPlayerIdFromToken();
+            if (string.IsNullOrEmpty(playerId))
+                return Unauthorized(new { error = "Токен не содержит playerId" });
+
+            var player = await _context.Players.FindAsync(playerId);
+            if (player == null) return NotFound(new { error = "Игрок не найден" });
+
+            if (player.PendingDeletion)
+                return BadRequest(new { error = "Удаление уже запрошено", scheduledAt = player.DeletionScheduledAt });
+
+            player.PendingDeletion = true;
+            player.DeletionRequestedAt = DateTime.UtcNow;
+            player.DeletionScheduledAt = DateTime.UtcNow.AddDays(7);
+
+            await _context.SaveChangesAsync();
+
+            return Ok(new
+            {
+                success = true,
+                message = "Запрос на удаление принят. Аккаунт будет удалён через 7 дней. Вы можете отменить удаление в любой момент до этого срока.",
+                scheduledAt = player.DeletionScheduledAt
+            });
+        }
+
+        /// <summary>
+        /// Отменить запрос на удаление аккаунта.
+        /// </summary>
+        [Authorize]
+        [HttpPost("delete-cancel")]
+        public async Task<IActionResult> CancelDeletion()
+        {
+            var playerId = GetPlayerIdFromToken();
+            if (string.IsNullOrEmpty(playerId))
+                return Unauthorized(new { error = "Токен не содержит playerId" });
+
+            var player = await _context.Players.FindAsync(playerId);
+            if (player == null) return NotFound(new { error = "Игрок не найден" });
+
+            if (!player.PendingDeletion)
+                return BadRequest(new { error = "Удаление не было запрошено" });
+
+            player.PendingDeletion = false;
+            player.DeletionRequestedAt = null;
+            player.DeletionScheduledAt = null;
+
+            await _context.SaveChangesAsync();
+
+            return Ok(new { success = true, message = "Удаление отменено. Добро пожаловать обратно!" });
+        }
+
+        /// <summary>
+        /// Узнать статус удаления.
+        /// </summary>
+        [Authorize]
+        [HttpGet("delete-status")]
+        public async Task<IActionResult> GetDeletionStatus()
+        {
+            var playerId = GetPlayerIdFromToken();
+            if (string.IsNullOrEmpty(playerId))
+                return Unauthorized(new { error = "Токен не содержит playerId" });
+
+            var player = await _context.Players.FindAsync(playerId);
+            if (player == null) return NotFound(new { error = "Игрок не найден" });
+
+            if (!player.PendingDeletion)
+                return Ok(new { pending = false });
+
+            var daysLeft = player.DeletionScheduledAt.HasValue
+                ? (int)Math.Ceiling((player.DeletionScheduledAt.Value - DateTime.UtcNow).TotalDays)
+                : 0;
+
+            return Ok(new
+            {
+                pending = true,
+                requestedAt = player.DeletionRequestedAt,
+                scheduledAt = player.DeletionScheduledAt,
+                daysLeft = Math.Max(0, daysLeft)
+            });
+        }
     }
 }

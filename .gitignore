@@ -50,3 +50,26 @@ packages/
 # Python tooling cache
 __pycache__/
 *.py[cod]
+
+# Local configuration and credentials (tracked configuration must be removed separately)
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.local.json
+
+# Test reports and local tooling output
+TestResults/
+*.trx
+coverage/
+*.coverage
+*.coveragexml
+
+# Machine-specific signing keys and database configuration
+appsettings.json
+appsettings.*.json
+!appsettings.Example.json
+
+# Database exports belong outside the repository
+*.dump
+*.backup

@@ -5,6 +5,7 @@ public sealed class Battle
 {
     public string Id { get; set; } = Guid.NewGuid().ToString("N");
     public string PlayerId { get; set; } = string.Empty;
+    public string? DefendingPlayerId { get; set; }
     public string CommandId { get; set; } = string.Empty;
     public string SquadId { get; set; } = string.Empty;
     public int CityId { get; set; }

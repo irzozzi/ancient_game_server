@@ -32,6 +32,7 @@ namespace AncientServer.Services
         CostUnresolved,
         BattleActive,
         MaxLevelReached,
+        EstateLevelRequired,
         InsufficientResources
     }
 
@@ -47,9 +48,10 @@ namespace AncientServer.Services
             HeroLevelCost? cost = null,
             int? currentLevel = null,
             int? availableShards = null,
-            int? availableBadges = null, int? availableFragments = null)
+            int? availableBadges = null, int? availableFragments = null, string shardKind = "ordinary")
         {
             Status = status;
+            ShardKind = shardKind;
             Hero = hero;
             Cost = cost;
             CurrentLevel = currentLevel;
@@ -59,6 +61,7 @@ namespace AncientServer.Services
         }
 
         public HeroLevelUpStatus Status { get; }
+        public string ShardKind { get; }
 
         /// <summary>Экземпляр после успешного шага; null при любом отказе.</summary>
         public PlayerHero? Hero { get; }
@@ -76,8 +79,8 @@ namespace AncientServer.Services
         public int? AvailableBadges { get; }
         public int? AvailableFragments { get; }
 
-        public static HeroLevelUpResult Succeeded(PlayerHero hero, HeroLevelCost cost) =>
-            new(HeroLevelUpStatus.Success, hero, cost);
+        public static HeroLevelUpResult Succeeded(PlayerHero hero, HeroLevelCost cost, string shardKind = "ordinary") =>
+            new(HeroLevelUpStatus.Success, hero, cost, shardKind: shardKind);
 
         public static HeroLevelUpResult PlayerMissing() => new(HeroLevelUpStatus.PlayerNotFound);
 
@@ -88,17 +91,19 @@ namespace AncientServer.Services
         public static HeroLevelUpResult Mismatch(int currentLevel) =>
             new(HeroLevelUpStatus.LevelMismatch, currentLevel: currentLevel);
 
+        public static HeroLevelUpResult EstateLevelRequired(int limit) => new(HeroLevelUpStatus.EstateLevelRequired, currentLevel: limit);
+
         public static HeroLevelUpResult MaxLevelReached() => new(HeroLevelUpStatus.MaxLevelReached);
 
         public static HeroLevelUpResult BattleActive() => new(HeroLevelUpStatus.BattleActive);
 
         public static HeroLevelUpResult CostUnresolved() => new(HeroLevelUpStatus.CostUnresolved);
 
-        public static HeroLevelUpResult Insufficient(HeroLevelCost cost, int availableShards, int availableBadges, int availableFragments = 0) =>
+        public static HeroLevelUpResult Insufficient(HeroLevelCost cost, int availableShards, int availableBadges, int availableFragments = 0, string shardKind = "ordinary") =>
             new(HeroLevelUpStatus.InsufficientResources,
                 cost: cost,
                 currentLevel: null,
                 availableShards: availableShards,
-                availableBadges: availableBadges, availableFragments: availableFragments);
+                availableBadges: availableBadges, availableFragments: availableFragments, shardKind: shardKind);
     }
 }

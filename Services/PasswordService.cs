@@ -10,7 +10,8 @@ namespace AncientServer.Services
         public static bool VerifyPassword(string password, string hash)
         {
             if (string.IsNullOrEmpty(hash)) return false;
-            return BCrypt.Net.BCrypt.Verify(password, hash);
+            try { return BCrypt.Net.BCrypt.Verify(password, hash); }
+            catch (BCrypt.Net.SaltParseException) { return false; }
         }
     }
 }

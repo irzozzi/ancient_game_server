@@ -66,20 +66,13 @@ public class GatherMineValidationTests
     [InlineData(1)]
     [InlineData(100)]
     [InlineData(int.MaxValue)]
-    public async Task GatherMine_WithPositiveAmount_PassesValidation_AndReachesDatabase(int amount)
+    public async Task GatherMine_WithPositiveAmount_ReturnsGoneWithoutInstantReward(int amount)
     {
         using var context = TestDb.CreateContext();
         var controller = CreateController(context);
 
-        // Валидное количество не отклоняется: метод идёт дальше и упирается
-        // в недоступную тестовую БД, а не возвращает 400/404.
-        var exception = await Record.ExceptionAsync(() => controller.GatherMine(
-            MineId,
-            new GatherMineRequest { PlayerId = PlayerId, Amount = amount }));
-
-        Assert.True(
-            HasDatabaseFailure(exception),
-            $"Ожидалась ошибка доступа к недоступной тестовой БД, получено: {exception}");
+        var result = await controller.GatherMine(MineId, new GatherMineRequest { PlayerId = PlayerId, Amount = amount });
+        Assert.Equal(410, Assert.IsType<ObjectResult>(result).StatusCode);
     }
 
     [Fact]

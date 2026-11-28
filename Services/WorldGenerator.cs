@@ -1,163 +1,61 @@
 using AncientServer.Models;
 
-namespace AncientServer.Services
+namespace AncientServer.Services;
+
+public static class WorldGenerator
 {
-    public static class WorldGenerator
+    // Shared topology on every continent. Local city coordinates are combined with the
+    // continent origin by journey calculations; numeric IDs remain stable in one seed run.
+    public static List<City> GenerateCitiesForContinent(int continentId, ref int nextCityId)
     {
-        private const float CENTER_RADIUS = 0.15f;
-        private const float MIN_DISTANCE = 0.1f;
-        private static readonly Random _rand = new Random();
-
-        public static List<City> GenerateCitiesForContinent(int continentId, ref int nextCityId)
+        if (continentId < 1) throw new ArgumentOutOfRangeException(nameof(continentId));
+        var cities = new List<City>(120);
+        int sourceOrdinal = 0;
+        var rings = new[] { (36, 100f, 1), (30, 80f, 2), (24, 60f, 3), (18, 40f, 4), (12, 20f, 5) };
+        foreach (var (count, radius, level) in rings)
+        for (int index = 0; index < count; index++)
         {
-            var cities = new List<City>();
-
-            var rings = new[]
+            float angle = 2 * MathF.PI * index / count;
+            sourceOrdinal++;
+            var source = WorldCityContent.Data.Items.SingleOrDefault(x => x.ContinentId == continentId && x.SourceId == sourceOrdinal);
+            var city = new City { Id = nextCityId++, ContinentId = continentId, Level = level,
+                CenterX = radius * MathF.Cos(angle), CenterZ = radius * MathF.Sin(angle),
+                Name = source?.Name ?? $"Энтелий — город {sourceOrdinal}", Buff = source?.Buff ?? "", ContentId = source?.Id };
+            // Bounded placement with guaranteed separation instead of an unbounded retry
+            // loop or placing an overlapping object after 500 failed random attempts.
+            var points = (from x in Enumerable.Range(0, 10)
+                          from z in Enumerable.Range(0, 10)
+                          let px = .05f + x * .1f
+                          let pz = .05f + z * .1f
+                          where Math.Pow(px - .5f, 2) + Math.Pow(pz - .5f, 2) >= .15 * .15
+                          select (X: px, Z: pz)).ToArray();
+            Random.Shared.Shuffle(points);
+            int cursor = 0;
+            for (int i = 0; i < 15; i++)
             {
-                new { Count = 36, Radius = 100f, Level = 1 },
-                new { Count = 30, Radius = 80f, Level = 2 },
-                new { Count = 24, Radius = 60f, Level = 3 },
-                new { Count = 18, Radius = 40f, Level = 4 },
-                new { Count = 12, Radius = 20f, Level = 5 }
-            };
-
-            foreach (var ring in rings)
-            {
-                float angleStep = 2 * MathF.PI / ring.Count;
-                for (int i = 0; i < ring.Count; i++)
-                {
-                    float angle = i * angleStep;
-                    float x = ring.Radius * MathF.Cos(angle);
-                    float z = ring.Radius * MathF.Sin(angle);
-
-                    var city = new City
-                    {
-                        Id = nextCityId++,
-                        ContinentId = continentId,
-                        Level = ring.Level,
-                        CenterX = x,
-                        CenterZ = z,
-                        Name = $"City {nextCityId - 1}",
-                        Buff = ""
-                    };
-
-                    // 10 шахт
-                    for (int m = 0; m < 10; m++)
-                    {
-                        float localX, localZ;
-                        int attempts = 0;
-                        do
-                        {
-                            localX = (float)_rand.NextDouble();
-                            localZ = (float)_rand.NextDouble();
-                            attempts++;
-                            if (attempts > 500) break;
-                        } while (IsTooCloseToCenter(localX, localZ, CENTER_RADIUS) ||
-                                 IsOverlappingWithMines(localX, localZ, city.Mines, MIN_DISTANCE));
-
-                        city.Mines.Add(new Mine
-                        {
-                            Type = _rand.Next(2) == 0 ? "platinum" : "spirit",
-                            LocalX = localX,
-                            LocalZ = localZ,
-                            Amount = _rand.Next(800, 1200),
-                            MaxAmount = 1200
-                        });
-                    }
-
-                    // 20 мобов
-                    for (int m = 0; m < 20; m++)
-                    {
-                        float localX, localZ;
-                        int attempts = 0;
-                        do
-                        {
-                            localX = (float)_rand.NextDouble();
-                            localZ = (float)_rand.NextDouble();
-                            attempts++;
-                            if (attempts > 500) break;
-                        } while (IsTooCloseToCenter(localX, localZ, CENTER_RADIUS) ||
-                                 IsOverlappingWithMines(localX, localZ, city.Mines, MIN_DISTANCE) ||
-                                 IsOverlappingWithMobs(localX, localZ, city.MobCamps, MIN_DISTANCE));
-
-                        int health = 50 + ring.Level * 10;
-                        city.MobCamps.Add(new MobCamp
-                        {
-                            MobType = _rand.Next(3) switch { 0 => "goblin", 1 => "wolf", _ => "skeleton" },
-                            Level = _rand.Next(1, city.Level + 2),
-                            LocalX = localX,
-                            LocalZ = localZ,
-                            IsAlive = true,
-                            Health = health,
-                            MaxHealth = health,
-                            AttackPower = 10 + city.Level * 2,
-                            RewardExp = 50 + city.Level * 10,
-                            RewardMinPlatinum = 10,
-                            RewardMaxPlatinum = 50
-                        });
-                    }
-
-                    // 3 подземелья
-                    for (int m = 0; m < 3; m++)
-                    {
-                        float localX, localZ;
-                        int attempts = 0;
-                        do
-                        {
-                            localX = (float)_rand.NextDouble();
-                            localZ = (float)_rand.NextDouble();
-                            attempts++;
-                            if (attempts > 500) break;
-                        } while (IsTooCloseToCenter(localX, localZ, CENTER_RADIUS) ||
-                                 IsOverlappingWithMines(localX, localZ, city.Mines, MIN_DISTANCE) ||
-                                 IsOverlappingWithMobs(localX, localZ, city.MobCamps, MIN_DISTANCE) ||
-                                 IsOverlappingWithDungeons(localX, localZ, city.Dungeons, MIN_DISTANCE));
-
-                        city.Dungeons.Add(new Dungeon
-                        {
-                            DungeonType = _rand.Next(2) == 0 ? "ancient_temple" : "cursed_crypt",
-                            LocalX = localX,
-                            LocalZ = localZ,
-                            LastCompletedTime = DateTime.UtcNow.AddHours(-_rand.Next(0, 24))
-                        });
-                    }
-
-                    cities.Add(city);
-                }
+                var point = points[cursor++];
+                city.Mines.Add(new Mine { Type = Random.Shared.Next(2) == 0 ? "platinum" : "spirit",
+                    LocalX = point.X, LocalZ = point.Z, Amount = 1200, MaxAmount = 1200 });
             }
-
-            return cities;
+            for (int i = 0; i < 30; i++)
+            {
+                var point = points[cursor++];
+                city.MobCamps.Add(new MobCamp { MobType = new[] { "goblin", "wolf", "skeleton", "bandit" }[Random.Shared.Next(4)],
+                    Level = level, LocalX = point.X, LocalZ = point.Z, Health = 50 + level * 10,
+                    MaxHealth = 50 + level * 10, AttackPower = 10 + level * 2,
+                    RewardExp = 50 + level * 10, RewardMinPlatinum = 10, RewardMaxPlatinum = 50 });
+            }
+            for (int i = 0; i < 3; i++)
+            {
+                var point = points[cursor++];
+                city.Dungeons.Add(new Dungeon { DungeonType = new[] { "ancient_temple", "cursed_crypt", "dragon_lair" }[Random.Shared.Next(3)],
+                    Level = level, LocalX = point.X, LocalZ = point.Z, LastCompletedTime = DateTime.MinValue,
+                    CooldownHours = 24, RewardExp = 200 + level * 100, RewardMinPlatinum = 50 + level * 25,
+                    RewardMaxPlatinum = 150 + level * 50, RewardMinSpirit = 30 + level * 15,
+                    RewardMaxSpirit = 100 + level * 30, MinPlayerLevel = level * 2 });
+            }
+            cities.Add(city);
         }
-
-        private static bool IsTooCloseToCenter(float x, float z, float minDistance)
-        {
-            float dx = x - 0.5f;
-            float dz = z - 0.5f;
-            return Math.Sqrt(dx * dx + dz * dz) < minDistance;
-        }
-
-        private static bool IsOverlappingWithMines(float x, float z, List<Mine> mines, float minDist)
-        {
-            foreach (var m in mines)
-                if (Math.Abs(m.LocalX - x) < minDist && Math.Abs(m.LocalZ - z) < minDist)
-                    return true;
-            return false;
-        }
-
-        private static bool IsOverlappingWithMobs(float x, float z, List<MobCamp> mobs, float minDist)
-        {
-            foreach (var m in mobs)
-                if (Math.Abs(m.LocalX - x) < minDist && Math.Abs(m.LocalZ - z) < minDist)
-                    return true;
-            return false;
-        }
-
-        private static bool IsOverlappingWithDungeons(float x, float z, List<Dungeon> dungeons, float minDist)
-        {
-            foreach (var d in dungeons)
-                if (Math.Abs(d.LocalX - x) < minDist && Math.Abs(d.LocalZ - z) < minDist)
-                    return true;
-            return false;
-        }
+        return cities;
     }
 }

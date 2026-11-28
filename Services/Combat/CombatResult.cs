@@ -51,14 +51,15 @@ public readonly record struct CombatEvent(
     bool Critical,
     decimal RawDamage,
     decimal AppliedDamage,
-    string? EffectId = null);
+    string? EffectId = null,
+    decimal AppliedHealing = 0m, int Wave = 1);
 
 /// <summary>Итоговое состояние бойца после боя (COMBAT-SPEC §7.4): HP, переносимое в следующий бой.</summary>
 /// <param name="Side">Сторона бойца.</param>
 /// <param name="Position">Позиция слота 1–5.</param>
 /// <param name="FighterId">Идентификатор источника.</param>
 /// <param name="Health">Оставшееся HP (не ниже 0), без округления (T-04).</param>
-public readonly record struct CombatFinalState(CombatSide Side, int Position, string FighterId, decimal Health);
+public readonly record struct CombatFinalState(CombatSide Side, int Position, string FighterId, decimal Health, int Wave = 1);
 
 /// <summary>
 /// Результат боя одного отряда (задача C03; COMBAT-SPEC §7.4, §8). Одинаковый вход и одинаковый
@@ -94,6 +95,6 @@ public sealed record CombatResult(
     };
 
     /// <summary>Итоговое состояние бойца указанной стороны и позиции.</summary>
-    public CombatFinalState FinalStateOf(CombatSide side, int position) =>
-        FinalStates.Single(state => state.Side == side && state.Position == position);
+    public CombatFinalState FinalStateOf(CombatSide side, int position, int wave = 1) =>
+        FinalStates.Single(state => state.Side == side && state.Position == position && state.Wave == wave);
 }

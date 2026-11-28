@@ -23,7 +23,7 @@ public sealed class CombatController : ControllerBase
     { _db = db; _environment = environment; _clock = clock ?? TimeProvider.System; }
     private string? Owner => User.FindFirst("playerId")?.Value;
     private IActionResult? Guard() => string.IsNullOrWhiteSpace(Owner) ? Unauthorized()
-        : !_environment.IsDevelopment() ? StatusCode(503, new { code = "COMBAT_CONTENT_NOT_APPROVED" }) : null;
+        : null;
 
     [HttpPost("camps/{targetId}/start")]
     public Task<IActionResult> StartCamp(string targetId, [FromBody] StartBattleRequest? request, CancellationToken ct = default) => Start("camp", targetId, request, ct);
@@ -32,6 +32,7 @@ public sealed class CombatController : ControllerBase
     private async Task<IActionResult> Start(string kind, string targetId, StartBattleRequest? request, CancellationToken ct)
     {
         if (Guard() is { } guard) return guard;
+        if (!_environment.IsDevelopment()) return Conflict(new { code = "MARCH_REQUIRED" });
         if (request is null) return BadRequest(new { code = "INVALID_REQUEST" });
         return Reply(await BattleSession.StartAsync(_db, Owner!, kind, targetId, request.SquadId, request.CommandId, _clock, ct));
     }
@@ -39,8 +40,8 @@ public sealed class CombatController : ControllerBase
     public async Task<IActionResult> MyState(CancellationToken ct = default)
     {
         if (Guard() is { } guard) return guard;
-        var activeBattleId = await _db.Set<Battle>().AsNoTracking()
-            .Where(b => b.PlayerId == Owner && b.Active).Select(b => b.Id).SingleOrDefaultAsync(ct);
+        var activeBattleIds = await _db.Set<Battle>().AsNoTracking()
+            .Where(b => (b.PlayerId == Owner || b.DefendingPlayerId == Owner) && b.Active).OrderBy(b => b.StartedAtUtc).Select(b => b.Id).ToListAsync(ct);
         var health = await (from h in _db.Set<HeroCombatHealth>().AsNoTracking()
             join hero in _db.PlayerHeroes.AsNoTracking() on h.HeroId equals hero.Id
             where hero.PlayerId == Owner
@@ -50,13 +51,21 @@ public sealed class CombatController : ControllerBase
                 needsHealing = h.Health < h.MaxHealthAtSave, incapacitated = h.Health == 0m }).ToListAsync(ct);
         var testTokens = await _db.Set<CombatTestWallet>().AsNoTracking()
             .Where(w => w.PlayerId == Owner).Select(w => (long?)w.Tokens).SingleOrDefaultAsync(ct) ?? 0L;
-        return Ok(new { isTest = true, activeBattleId, savedHealth = health, testTokens });
+        return Ok(new { isTest = _environment.IsDevelopment(), activeBattleId = activeBattleIds.FirstOrDefault(), activeBattleIds, savedHealth = health, testTokens });
     }
     [HttpGet("battles/{id}")]
     public async Task<IActionResult> Get(string id, CancellationToken ct = default)
     {
         if (Guard() is { } guard) return guard;
         return Reply(await BattleSession.GetAsync(_db, Owner!, id, ct));
+    }
+    [HttpGet("battles/{id}/timeline")]
+    public async Task<IActionResult> Timeline(string id, [FromQuery] int cursor = 0, CancellationToken ct = default)
+    {
+        if (Guard() is { } guard) return guard;
+        var result = await BattleTimelineReader.ReadAsync(_db, Owner!, id, cursor, _clock, ct);
+        return result.Code switch { "OK" => Ok(result.Data), "NOT_FOUND" => NotFound(new { code = result.Code }),
+            _ => BadRequest(new { code = result.Code }) };
     }
     [HttpPost("battles/{id}/complete")]
     public Task<IActionResult> Complete(string id, CancellationToken ct = default) => Finish(id, false, ct);

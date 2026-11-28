@@ -1,4 +1,6 @@
 using AncientServer.Data;
+using AncientServer.Models;
+using Microsoft.EntityFrameworkCore;
 using AncientServer.Models.DTOs;
 using AncientServer.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -53,6 +55,45 @@ namespace AncientServer.Controllers
             return Ok(new { heroes = dtos });
         }
 
+        [HttpGet("catalog")]
+        public IActionResult Catalog() => Ok(new { templates = HeroContent.Templates,
+            provisional = CompletionBalance.Data, maxLevel = 250, maxStars = 12,
+            summonDistribution = "Equal probability per template (provisional)" });
+
+        [HttpGet("development-wallet")]
+        public async Task<IActionResult> Wallet(CancellationToken ct)
+        {
+            var owner = GetPlayerIdFromToken();
+            if (string.IsNullOrWhiteSpace(owner)) return Unauthorized();
+            var wallet = await _context.PlayerHeroLevelResources.AsNoTracking().SingleOrDefaultAsync(x => x.PlayerId == owner, ct);
+            var fragments = await (from fragment in _context.PlayerHeroFragments
+                join hero in _context.PlayerHeroes on fragment.HeroId equals hero.Id
+                where hero.PlayerId == owner
+                select new { fragment.HeroId, fragment.Amount }).ToListAsync(ct);
+            return Ok(new { wallet, fragments });
+        }
+
+        [HttpGet("{heroId}/stats")]
+        public async Task<IActionResult> Stats(string heroId, CancellationToken ct)
+        {
+            var owner = GetPlayerIdFromToken();
+            if (string.IsNullOrWhiteSpace(owner)) return Unauthorized();
+            var hero = await PlayerHeroOwnership.FindOwnedAsync(_context, owner, heroId, ct);
+            if (hero is null) return NotFound(new { code = "NOT_FOUND" });
+            var template = HeroContent.Find(hero.TemplateId, hero.TemplateVersion);
+            var heroClass = template?.HeroClass switch { "Воитель" => HeroClass.Warrior, "Охотник" => HeroClass.Hunter,
+                "Чародей" => HeroClass.Sorcerer, "Целитель" => HeroClass.Healer, _ => (HeroClass)0 };
+            if (template is null || !Enum.IsDefined(heroClass)) return Conflict(new { code = "CONTENT_UNAVAILABLE" });
+            var full = HeroStatsCalculator.Calculate(heroClass, (HeroRarity)template.Rarity, hero.Level, hero.Stars);
+            var player = await _context.Players.AsNoTracking().SingleAsync(x => x.Id == owner, ct);
+            var home = await _context.Cities.AsNoTracking().SingleOrDefaultAsync(x => x.Id == player.CityId, ct);
+            full = await HeroEquipmentBonuses.ApplyAsync(_context, owner, hero.Id, full, ct);
+            full = CityHeroBonuses.Apply(full, template, home?.Buff);
+            var saved = await _context.Set<HeroCombatHealth>().AsNoTracking().SingleOrDefaultAsync(x => x.HeroId == heroId, ct);
+            decimal hp = saved is null ? full.Health : full.Health * saved.Health / saved.MaxHealthAtSave;
+            return Ok(new { hero = PlayerHeroDto.From(hero), template, full, effective = HeroHealth.Apply(full, hp), currentHealth = hp });
+        }
+
         /// <summary>
         /// Один собственный экземпляр по его ID. Для чужого и несуществующего ID ответ
         /// одинаков — 404 «Герой не найден», чтобы не раскрывать чужие экземпляры.
@@ -101,6 +142,7 @@ namespace AncientServer.Controllers
                         hero = PlayerHeroDto.From(outcome.Hero!),
                         cost = new
                         {
+                            shardKind = outcome.ShardKind,
                             shardTier = cost.ShardTier,
                             shards = cost.Shards,
                             badges = cost.Badges,
@@ -130,6 +172,8 @@ namespace AncientServer.Controllers
                         currentLevel = outcome.CurrentLevel
                     });
 
+                case HeroLevelUpStatus.EstateLevelRequired:
+                    return Conflict(new { code = "ESTATE_LEVEL_REQUIRED", heroLevelLimit = outcome.CurrentLevel });
                 case HeroLevelUpStatus.MaxLevelReached:
                     return Conflict(new { error = "Достигнут максимальный уровень героя", code = "MAX_LEVEL_REACHED" });
 
@@ -151,6 +195,7 @@ namespace AncientServer.Controllers
                         code = HeroLevelUpErrorCodes.InsufficientResources,
                         required = new
                         {
+                            shardKind = outcome.ShardKind,
                             shardTier = required.ShardTier,
                             shards = required.Shards,
                             badges = required.Badges,

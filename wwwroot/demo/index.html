@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><title>Древние · Живой мир</title
+  ><link rel="stylesheet" href="demo.css?v=3" />
+  <body>
+    <section id="login" class="login">
+      <form id="auth">
+        <small>МИР СЛАВЯНСКИХ ЛЕГЕНД</small>
+        <h1>Древние</h1>
+        <p>Ваше поселение. Ваши герои. Живой мир.</p>
+        <label
+          >Имя игрока<input
+            name="username"
+            minlength="3"
+            maxlength="20"
+            autocomplete="username"
+            required /></label
+        ><label
+          >Пароль<input
+            name="password"
+            type="password"
+            minlength="6"
+            autocomplete="current-password"
+            required
+        /></label>
+        <div class="row">
+          <button name="mode" value="login">Войти</button
+          ><button name="mode" value="register" class="secondary">
+            Создать игрока
+          </button>
+        </div>
+        <p class="muted">
+          Демонстрационный клиент настоящего сервера. Прогресс сохраняется в
+          базе.
+        </p>
+      </form>
+    </section>
+    <div id="game" hidden>
+      <header>
+        <div class="brand">Древние <small id="player"></small></div>
+        <div id="wallet" class="wallet"></div>
+        <button id="logout" class="quiet">Выйти</button>
+      </header>
+      <main id="scene">
+        <div id="art"></div>
+        <section id="content"></section>
+      </main>
+      <nav id="nav">
+        <button data-tab="map">Карта</button
+        ><button data-tab="estate">Поселение</button
+        ><button data-tab="heroes">Герои</button
+        ><button data-tab="marches">Походы</button
+        ><button data-tab="guild">Гильдия</button
+        ><button data-tab="battle">Бой</button>
+      </nav>
+      <aside id="drawer" hidden></aside>
+      <div id="connection" role="status">Соединение с сервером</div>
+    </div>
+    <div id="toast" role="alert" hidden></div>
+    <script src="demo.js?v=3" defer></script>
+  </body>
+</html>

@@ -5,7 +5,9 @@
     "Name": "Русен",
     "HeroClass": "Чародей",
     "Rarity": 1,
-    "SourceRow": 2
+    "SourceRow": 2,
+    "Kind": "человек",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.volkhv",
@@ -13,7 +15,9 @@
     "Name": "Волхв",
     "HeroClass": "Чародей",
     "Rarity": 1,
-    "SourceRow": 3
+    "SourceRow": 3,
+    "Kind": "человек",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.sviatorus",
@@ -21,7 +25,9 @@
     "Name": "Святорус",
     "HeroClass": "Целитель",
     "Rarity": 1,
-    "SourceRow": 4
+    "SourceRow": 4,
+    "Kind": "человек",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.horynia",
@@ -29,7 +35,9 @@
     "Name": "Горыня",
     "HeroClass": "Чародей",
     "Rarity": 1,
-    "SourceRow": 5
+    "SourceRow": 5,
+    "Kind": "человек",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.usynya",
@@ -37,7 +45,9 @@
     "Name": "Усыня",
     "HeroClass": "Охотник",
     "Rarity": 1,
-    "SourceRow": 6
+    "SourceRow": 6,
+    "Kind": "человек",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.dubynya",
@@ -45,7 +55,9 @@
     "Name": "Дубыня",
     "HeroClass": "Воитель",
     "Rarity": 1,
-    "SourceRow": 7
+    "SourceRow": 7,
+    "Kind": "человек",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.medvedko",
@@ -53,7 +65,9 @@
     "Name": "Медведко",
     "HeroClass": "Воитель",
     "Rarity": 1,
-    "SourceRow": 8
+    "SourceRow": 8,
+    "Kind": "миф",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.auka",
@@ -61,7 +75,9 @@
     "Name": "Аука",
     "HeroClass": "Охотник",
     "Rarity": 2,
-    "SourceRow": 9
+    "SourceRow": 9,
+    "Kind": "миф",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.volkolak",
@@ -69,7 +85,9 @@
     "Name": "Волколак",
     "HeroClass": "Воитель",
     "Rarity": 2,
-    "SourceRow": 10
+    "SourceRow": 10,
+    "Kind": "человек",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.charodey",
@@ -77,7 +95,9 @@
     "Name": "Чародей",
     "HeroClass": "Чародей",
     "Rarity": 2,
-    "SourceRow": 11
+    "SourceRow": 11,
+    "Kind": "человек",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.vasilisa",
@@ -85,7 +105,9 @@
     "Name": "Василиса",
     "HeroClass": "Чародей",
     "Rarity": 2,
-    "SourceRow": 12
+    "SourceRow": 12,
+    "Kind": "человек",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.necromancer",
@@ -93,7 +115,9 @@
     "Name": "Некромант",
     "HeroClass": "Чародей",
     "Rarity": 2,
-    "SourceRow": 13
+    "SourceRow": 13,
+    "Kind": "человек",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.leshy",
@@ -101,7 +125,9 @@
     "Name": "Леший",
     "HeroClass": "Чародей",
     "Rarity": 2,
-    "SourceRow": 14
+    "SourceRow": 14,
+    "Kind": "миф",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.sirin",
@@ -109,7 +135,9 @@
     "Name": "Сирин",
     "HeroClass": "Целитель",
     "Rarity": 2,
-    "SourceRow": 15
+    "SourceRow": 15,
+    "Kind": "миф",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.mermaid",
@@ -117,7 +145,9 @@
     "Name": "Русалка",
     "HeroClass": "Воитель",
     "Rarity": 2,
-    "SourceRow": 16
+    "SourceRow": 16,
+    "Kind": "миф",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.lepnya",
@@ -125,7 +155,9 @@
     "Name": "Лепня",
     "HeroClass": "Чародей",
     "Rarity": 2,
-    "SourceRow": 17
+    "SourceRow": 17,
+    "Kind": "миф",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.cat-bayun",
@@ -133,7 +165,9 @@
     "Name": "Кот-Баюн",
     "HeroClass": "Охотник",
     "Rarity": 2,
-    "SourceRow": 18
+    "SourceRow": 18,
+    "Kind": "миф",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.copper-man",
@@ -141,7 +175,9 @@
     "Name": "Медный человек",
     "HeroClass": "Воитель",
     "Rarity": 2,
-    "SourceRow": 19
+    "SourceRow": 19,
+    "Kind": "миф",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.kikimora",
@@ -149,7 +185,9 @@
     "Name": "Кикимора",
     "HeroClass": "Охотник",
     "Rarity": 2,
-    "SourceRow": 20
+    "SourceRow": 20,
+    "Kind": "миф",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.sea-king",
@@ -157,7 +195,9 @@
     "Name": "Морской царь",
     "HeroClass": "Чародей",
     "Rarity": 3,
-    "SourceRow": 21
+    "SourceRow": 21,
+    "Kind": "миф",
+    "Season": 2
   },
   {
     "Id": "heroes.hero.vodynoy",
@@ -165,7 +205,9 @@
     "Name": "Водяной",
     "HeroClass": "Охотник",
     "Rarity": 3,
-    "SourceRow": 22
+    "SourceRow": 22,
+    "Kind": "миф",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.alkonost",
@@ -173,7 +215,9 @@
     "Name": "Алконост",
     "HeroClass": "Целитель",
     "Rarity": 3,
-    "SourceRow": 23
+    "SourceRow": 23,
+    "Kind": "миф",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.devana",
@@ -181,7 +225,9 @@
     "Name": "Девана",
     "HeroClass": "Охотник",
     "Rarity": 3,
-    "SourceRow": 24
+    "SourceRow": 24,
+    "Kind": "бог",
+    "Season": 2
   },
   {
     "Id": "heroes.hero.mora",
@@ -189,7 +235,9 @@
     "Name": "Мора",
     "HeroClass": "Чародей",
     "Rarity": 3,
-    "SourceRow": 25
+    "SourceRow": 25,
+    "Kind": "миф",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.moraine",
@@ -197,7 +245,9 @@
     "Name": "Морена",
     "HeroClass": "Чародей",
     "Rarity": 3,
-    "SourceRow": 26
+    "SourceRow": 26,
+    "Kind": "миф",
+    "Season": 3
   },
   {
     "Id": "heroes.hero.yaginya",
@@ -205,7 +255,9 @@
     "Name": "Ягиня",
     "HeroClass": "Целитель",
     "Rarity": 3,
-    "SourceRow": 27
+    "SourceRow": 27,
+    "Kind": "бог",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.zhelya",
@@ -213,7 +265,9 @@
     "Name": "Желя",
     "HeroClass": "Охотник",
     "Rarity": 3,
-    "SourceRow": 28
+    "SourceRow": 28,
+    "Kind": "бог",
+    "Season": 2
   },
   {
     "Id": "heroes.hero.lelya",
@@ -221,7 +275,9 @@
     "Name": "Леля",
     "HeroClass": "Чародей",
     "Rarity": 3,
-    "SourceRow": 29
+    "SourceRow": 29,
+    "Kind": "бог",
+    "Season": 2
   },
   {
     "Id": "heroes.hero.khors",
@@ -229,7 +285,9 @@
     "Name": "Хорс",
     "HeroClass": "Воитель",
     "Rarity": 3,
-    "SourceRow": 30
+    "SourceRow": 30,
+    "Kind": "бог",
+    "Season": 2
   },
   {
     "Id": "heroes.hero.chur",
@@ -237,7 +295,9 @@
     "Name": "Чур",
     "HeroClass": "Воитель",
     "Rarity": 3,
-    "SourceRow": 31
+    "SourceRow": 31,
+    "Kind": "бог",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.berolag",
@@ -245,7 +305,9 @@
     "Name": "Беролаг",
     "HeroClass": "Охотник",
     "Rarity": 3,
-    "SourceRow": 32
+    "SourceRow": 32,
+    "Kind": "миф",
+    "Season": 2
   },
   {
     "Id": "heroes.hero.semargl",
@@ -253,7 +315,9 @@
     "Name": "Семаргл",
     "HeroClass": "Чародей",
     "Rarity": 3,
-    "SourceRow": 33
+    "SourceRow": 33,
+    "Kind": "бог",
+    "Season": 2
   },
   {
     "Id": "heroes.hero.stribog",
@@ -261,7 +325,9 @@
     "Name": "Стрибог",
     "HeroClass": "Охотник",
     "Rarity": 3,
-    "SourceRow": 34
+    "SourceRow": 34,
+    "Kind": "бог",
+    "Season": 2
   },
   {
     "Id": "heroes.hero.makosh",
@@ -269,7 +335,9 @@
     "Name": "Макошь",
     "HeroClass": "Воитель",
     "Rarity": 3,
-    "SourceRow": 35
+    "SourceRow": 35,
+    "Kind": "бог",
+    "Season": 2
   },
   {
     "Id": "heroes.hero.dana",
@@ -277,7 +345,9 @@
     "Name": "Дана",
     "HeroClass": "Целитель",
     "Rarity": 3,
-    "SourceRow": 36
+    "SourceRow": 36,
+    "Kind": "бог",
+    "Season": 2
   },
   {
     "Id": "heroes.hero.karna",
@@ -285,7 +355,9 @@
     "Name": "Карна",
     "HeroClass": "Охотник",
     "Rarity": 3,
-    "SourceRow": 37
+    "SourceRow": 37,
+    "Kind": "бог",
+    "Season": 2
   },
   {
     "Id": "heroes.hero.aspid",
@@ -293,7 +365,9 @@
     "Name": "Аспид",
     "HeroClass": "Охотник",
     "Rarity": 4,
-    "SourceRow": 38
+    "SourceRow": 38,
+    "Kind": "миф",
+    "Season": 3
   },
   {
     "Id": "heroes.hero.fire-bird",
@@ -301,7 +375,9 @@
     "Name": "Жар-птица",
     "HeroClass": "Охотник",
     "Rarity": 4,
-    "SourceRow": 39
+    "SourceRow": 39,
+    "Kind": "миф",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.zhiva",
@@ -309,7 +385,9 @@
     "Name": "Жива",
     "HeroClass": "Целитель",
     "Rarity": 4,
-    "SourceRow": 40
+    "SourceRow": 40,
+    "Kind": "бог",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.viy",
@@ -317,7 +395,9 @@
     "Name": "ВИЙ",
     "HeroClass": "Чародей",
     "Rarity": 4,
-    "SourceRow": 41
+    "SourceRow": 41,
+    "Kind": "бог",
+    "Season": 3
   },
   {
     "Id": "heroes.hero.koschei",
@@ -325,7 +405,9 @@
     "Name": "Кощей",
     "HeroClass": "Чародей",
     "Rarity": 4,
-    "SourceRow": 42
+    "SourceRow": 42,
+    "Kind": "бог",
+    "Season": 3
   },
   {
     "Id": "heroes.hero.mara",
@@ -333,7 +415,9 @@
     "Name": "Мара",
     "HeroClass": "Чародей",
     "Rarity": 4,
-    "SourceRow": 43
+    "SourceRow": 43,
+    "Kind": "бог",
+    "Season": 3
   },
   {
     "Id": "heroes.hero.chernobog",
@@ -341,7 +425,9 @@
     "Name": "Чернобог",
     "HeroClass": "Воитель",
     "Rarity": 4,
-    "SourceRow": 44
+    "SourceRow": 44,
+    "Kind": "бог",
+    "Season": 3
   },
   {
     "Id": "heroes.hero.gorynych",
@@ -349,7 +435,9 @@
     "Name": "Горыныч",
     "HeroClass": "Охотник",
     "Rarity": 4,
-    "SourceRow": 45
+    "SourceRow": 45,
+    "Kind": "бог",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.veles",
@@ -357,7 +445,9 @@
     "Name": "Велес",
     "HeroClass": "Чародей",
     "Rarity": 4,
-    "SourceRow": 46
+    "SourceRow": 46,
+    "Kind": "бог",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.perun",
@@ -365,7 +455,9 @@
     "Name": "Перун",
     "HeroClass": "Воитель",
     "Rarity": 4,
-    "SourceRow": 47
+    "SourceRow": 47,
+    "Kind": "бог",
+    "Season": 3
   },
   {
     "Id": "heroes.hero.dazhbog",
@@ -373,7 +465,9 @@
     "Name": "Даждьбог",
     "HeroClass": "Охотник",
     "Rarity": 4,
-    "SourceRow": 48
+    "SourceRow": 48,
+    "Kind": "бог",
+    "Season": 1
   },
   {
     "Id": "heroes.hero.lada",
@@ -381,7 +475,9 @@
     "Name": "Лада",
     "HeroClass": "Охотник",
     "Rarity": 4,
-    "SourceRow": 49
+    "SourceRow": 49,
+    "Kind": "бог",
+    "Season": 3
   },
   {
     "Id": "heroes.hero.belobog",
@@ -389,7 +485,9 @@
     "Name": "Белобог",
     "HeroClass": "Воитель",
     "Rarity": 4,
-    "SourceRow": 50
+    "SourceRow": 50,
+    "Kind": "бог",
+    "Season": 3
   },
   {
     "Id": "heroes.hero.svarog",
@@ -397,6 +495,8 @@
     "Name": "Сварог",
     "HeroClass": "Чародей",
     "Rarity": 4,
-    "SourceRow": 51
+    "SourceRow": 51,
+    "Kind": "бог",
+    "Season": 3
   }
 ]

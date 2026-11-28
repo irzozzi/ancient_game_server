@@ -15,6 +15,7 @@ public sealed class PostgresFixture : IAsyncLifetime
     public const string CollectionName = "PostgresTestDatabase";
 
     private NpgsqlDataSource _dataSource = null!;
+    private NpgsqlConnection? _suiteLease;
     private DbContextOptions<AncientGameContext> _options = null!;
 
     public string ConnectionString { get; private set; } = string.Empty;
@@ -43,6 +44,14 @@ public sealed class PostgresFixture : IAsyncLifetime
 
         ServerVersion = await ScalarAsync("SELECT version()") ?? "(неизвестно)";
         await EnsureMarkerAsync();
+        // Serialise independent test processes too. xUnit collections only protect a single
+        // process; two launches must never truncate each other's synthetic fixtures.
+        _suiteLease = await _dataSource.OpenConnectionAsync();
+        await using (var lease = new NpgsqlCommand("SELECT pg_advisory_lock(2026112801)", _suiteLease))
+        {
+            lease.CommandTimeout = 600;
+            await lease.ExecuteNonQueryAsync();
+        }
         await using (var context = CreateContext())
         {
             await context.Database.MigrateAsync();
@@ -118,6 +127,7 @@ public sealed class PostgresFixture : IAsyncLifetime
 
     public async Task DisposeAsync()
     {
+        if (_suiteLease is not null) await _suiteLease.DisposeAsync();
         if (_dataSource is not null)
         {
             await _dataSource.DisposeAsync();

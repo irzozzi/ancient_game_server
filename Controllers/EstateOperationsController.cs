@@ -27,8 +27,8 @@ public sealed class EstateOperationsController(AncientGameContext db, TimeProvid
         return Reply(await EstateCommands.ReadAsync(db, Owner, _clock, ct));
     }
 
-    [HttpPost("commands/{action}")]
-    public async Task<IActionResult> Execute(string action, [FromBody] EstateActionRequest? request, CancellationToken ct = default)
+    [HttpPost("commands/{command}")]
+    public async Task<IActionResult> Execute([FromRoute(Name = "command")] string action, [FromBody] EstateActionRequest? request, CancellationToken ct = default)
     {
         if (string.IsNullOrWhiteSpace(Owner)) return Unauthorized();
         if (request is null) return BadRequest(new { code = "INVALID_REQUEST" });
@@ -37,7 +37,7 @@ public sealed class EstateOperationsController(AncientGameContext db, TimeProvid
     }
 
     [HttpGet("catalog")]
-    public IActionResult Catalog() => Ok(new { content = EstateContent.Data, provisional = EstateContent.Provisional });
+    public IActionResult Catalog() => Ok(new { content = EstateContent.Data, extras = EstateExtraContent.Data, provisional = EstateContent.Provisional });
 
     private IActionResult Reply(EstateReply result) => result.Code switch
     {

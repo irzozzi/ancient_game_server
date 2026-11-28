@@ -6,7 +6,7 @@ namespace AncientServer.Services;
 
 internal static partial class EstateCommands
 {
-    private static async Task LockGuildAsync(AncientGameContext db, string id, CancellationToken ct) =>
+    internal static async Task LockGuildAsync(AncientGameContext db, string id, CancellationToken ct) =>
         _ = await db.Set<Guild>().FromSqlInterpolated($"SELECT * FROM \"Guilds\" WHERE \"Id\" = {id} FOR UPDATE").SingleOrDefaultAsync(ct);
 
     private static async Task<object> GuildCommandAsync(AncientGameContext db, Player player, Estate estate,
@@ -35,7 +35,7 @@ internal static partial class EstateCommands
             Require(RoomLevel(estate, "guild-hall") > 0, "GUILD_HALL_REQUIRED");
             await LockGuildAsync(db, request.TargetId, ct);
             Require(await db.Set<Guild>().AnyAsync(x => x.Id == request.TargetId, ct), "NOT_FOUND");
-            Require(await db.Set<GuildMembership>().CountAsync(x => x.GuildId == request.TargetId, ct) < EstateContent.Provisional.GuildMemberLimit, "GUILD_FULL");
+            Require(await db.Set<GuildMembership>().CountAsync(x => x.GuildId == request.TargetId, ct) < EstateContent.Provisional.GuildMemberLimit + await GuildBonusAsync(db, request.TargetId, "guild-members", ct), "GUILD_FULL");
             db.Add(new GuildMembership { PlayerId = player.Id, GuildId = request.TargetId });
             player.GuildId = request.TargetId;
             return new { guildId = request.TargetId, role = "member" };
@@ -77,6 +77,7 @@ internal static partial class EstateCommands
         var state = Deserialize<GuildResearchState>(current.ResearchJson);
         if (action == "research-select")
         {
+            Require(EstateExtraContent.Data.Research.All(x => x.Id != request.TargetId || x.Enabled), "CONTENT_UNAVAILABLE");
             Require(membership.Role is "leader" or "officer", "FORBIDDEN");
             var result = GuildResearchDomain.Select(state, EstateContent.ResearchDefinitions, request.TargetId);
             Require(result.Success, result.Code);
@@ -86,6 +87,7 @@ internal static partial class EstateCommands
         Require(action == "research-contribute", "INVALID_ACTION");
         Require(request.Value is "platinum" or "donation", "INVALID_CURRENCY");
         Require(request.Value == "platinum" ? player.Platinum >= 250 : player.DonationCoins >= 10, "INSUFFICIENT_RESOURCES");
+        Require(EstateExtraContent.Data.Research.All(x => x.Id != request.TargetId || x.Enabled), "CONTENT_UNAVAILABLE");
         var contribution = GuildResearchDomain.Contribute(state, EstateContent.ResearchDefinitions, player.Id, request.CommandId, request.TargetId);
         Require(contribution.Success, contribution.Code);
         if (request.Value == "platinum") player.Platinum -= 250;
@@ -96,13 +98,23 @@ internal static partial class EstateCommands
         return new { current.Id, research = updated, paidCurrency = request.Value, point = 1 };
     }
 
-    private static async Task<decimal> ResearchBonusAsync(AncientGameContext db, string owner, string effect, CancellationToken ct)
+    internal static async Task<decimal> ResearchBonusAsync(AncientGameContext db, string owner, string effect, CancellationToken ct)
     {
         var membership = await db.Set<GuildMembership>().AsNoTracking().SingleOrDefaultAsync(x => x.PlayerId == owner, ct);
         if (membership is null) return 0;
         var guild = await db.Set<Guild>().AsNoTracking().SingleAsync(x => x.Id == membership.GuildId, ct);
+        return Bonus(guild, effect);
+    }
+    internal static async Task<decimal> GuildBonusAsync(AncientGameContext db, string guildId, string effect, CancellationToken ct)
+    {
+        var guild = await db.Set<Guild>().AsNoTracking().SingleAsync(x => x.Id == guildId, ct);
+        return Bonus(guild, effect);
+    }
+    private static decimal Bonus(Guild guild, string effect)
+    {
+        if (string.IsNullOrWhiteSpace(guild.ResearchJson)) return 0;
         var state = Deserialize<GuildResearchState>(guild.ResearchJson);
-        return EstateContent.Data.Research.Where(x => x.Effect == effect).Sum(definition =>
+        return EstateExtraContent.Data.Research.Where(x => x.Effect == effect && x.Enabled).Sum(definition =>
         {
             var level = state.Progress.SingleOrDefault(x => x.NodeId == definition.Id)?.Level ?? 0;
             return level == 0 ? 0 : definition.Bonuses[level - 1];

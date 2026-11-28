@@ -20,4 +20,17 @@ public class EstateContentTests
         Assert.All(EstateContent.Data.Research, node => Assert.Equal(new[] { 200, 400, 600, 800, 1000 }, node.PointsPerLevel));
         Assert.Equal("estate-provisional.v1", EstateContent.Provisional.Version);
     }
+    [Fact]
+    public void ExtraWorkbookRecipesAndLimitsPreserveSourceValues()
+    {
+        Assert.Equal(210, EstateExtraContent.Data.Recipes.Length);
+        var tier2 = EstateExtraContent.Data.Recipes.Single(x => x.Level == 5 && x.Tier == 2);
+        Assert.Equal(5, tier2.Unlock);
+        Assert.Equal(35, EstateExtraContent.Data.Levels.Length);
+        Assert.Equal(20, EstateExtraContent.Level(1).HeroLevelLimit);
+        Assert.Equal(250, EstateExtraContent.Level(35).HeroLevelLimit);
+        Assert.Equal(60, EstateExtraContent.Level(1).HelpSeconds);
+        Assert.Equal(5, EstateExtraContent.Level(1).HelpLimit);
+    }
+
 }
