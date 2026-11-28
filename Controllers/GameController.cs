@@ -143,7 +143,8 @@ namespace AncientServer.Controllers
                 c.Description,
                 Players = $"{c.CurrentPlayers}/{c.MaxPlayers}",
                 c.LevelRequirement,
-                CanSpawn = WorldAccess.CanEnter(c, player?.Level ?? 1),
+                c.CurrentPlayers, c.MaxPlayers,
+                CanSpawn = WorldAccess.CanEnter(c, player?.Level ?? 1) && c.CurrentPlayers < c.MaxPlayers,
                 IsLocked = !(WorldAccess.CanEnter(c, player?.Level ?? 1))
             });
             return Ok(result);
@@ -195,6 +196,7 @@ namespace AncientServer.Controllers
                 player.Experience,
                 player.Platinum,
                 player.SpiritEnergy,
+                player.ContinentId,
                 Continent = continent?.Name ?? "Не выбран",
                 Element = continent?.Element,
                 SpawnPosition = player.ContinentId.HasValue ? new { player.SpawnX, player.SpawnZ } : null,
@@ -270,7 +272,7 @@ namespace AncientServer.Controllers
             if (city == null) return BadRequest(new { error = "Город не найден" });
             if (city.ContinentId != continent.Id) return BadRequest(new { error = "Город не принадлежит выбранному континенту" });
             if (city.Level != 1) return BadRequest(new { error = "Вы можете заселяться только в город первого уровня (внешний круг)" });
-            if (city.Settlements.Count >= 30) return BadRequest(new { error = "В этом городе нет свободных мест" });
+            if (city.Settlements.Count >= City.SettlementCapacity) return BadRequest(new { error = "В этом городе нет свободных мест" });
 
             float localX, localZ;
             int attempts = 0;
@@ -487,18 +489,22 @@ namespace AncientServer.Controllers
             if (minX.HasValue && maxX.HasValue && minZ.HasValue && maxZ.HasValue)
                 query = query.Where(c => c.CenterX >= minX && c.CenterX <= maxX && c.CenterZ >= minZ && c.CenterZ <= maxZ);
 
-            var cities = await query.ToListAsync();
-
-            var result = cities.Select(c => new
+            var cities = await query.AsNoTracking().Select(c => new
             {
-                c.Id,
+                c.Id, c.Name,
                 c.Level,
                 c.CenterX,
                 c.CenterZ,
-                SettlementsCount = c.Settlements.Count,
+                c.Settlements,
                 c.CastleOwnerGuildId
-            });
-            return Ok(result);
+            }).ToListAsync();
+            return Ok(cities.Select(c => new
+            {
+                c.Id, c.Name, c.Level, c.CenterX, c.CenterZ, c.CastleOwnerGuildId,
+                SettlementsCount = c.Settlements.Count,
+                Capacity = City.SettlementCapacity,
+                CanSettle = c.Level == 1 && c.Settlements.Count < City.SettlementCapacity
+            }));
         }
 
         [HttpGet("cities/{cityId}")]
@@ -534,8 +540,10 @@ namespace AncientServer.Controllers
             return Ok(new
             {
                 city.Id,
+                city.ContinentId,
                 city.Level,
                 city.Name,
+                Capacity = City.SettlementCapacity,
                 city.Buff,
                 city.CenterX,
                 city.CenterZ,

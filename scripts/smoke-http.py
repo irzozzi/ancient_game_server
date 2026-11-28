@@ -48,8 +48,27 @@ assert login['playerId']==owner
 checks.append('registration/login')
 _,continents=call('GET','/api/game/continents?playerId='+owner); assert len(continents)==5
 _,cities=call('GET','/api/game/cities?continentId=1'); assert len(cities)==120
-city=next(c for c in cities if c['level']==1)['id']
-call('POST','/api/game/spawn',{'continentId':1,'cityId':city}); checks.append('settlement/estate grant')
+assert len([c for c in cities if c['level']==1]) == 36
+assert all(c['name'] and c['capacity'] == 30 and
+           c['canSettle'] == (c['level']==1 and c['settlementsCount'] < c['capacity'])
+           for c in cities)
+for continent in continents:
+    _, other_cities = call('GET', f"/api/game/cities?continentId={continent['id']}")
+    assert len(other_cities) == 120
+    assert all(not c['canSettle'] for c in other_cities if c['level'] > 1)
+
+inner_city = next(c for c in cities if c['level'] > 1)['id']
+try:
+    call('POST', '/api/game/spawn', {'continentId': 1, 'cityId': inner_city})
+except AssertionError as error:
+    assert str(error).endswith('400'), error
+else:
+    raise AssertionError('An inner-ring city accepted a new settlement')
+city = next(c for c in cities if c['canSettle'])['id']
+call('POST','/api/game/spawn',{'continentId':1,'cityId':city})
+_, profile = call('GET', '/api/game/player/'+owner)
+assert profile['continentId'] == 1 and profile['cityId'] == city
+checks.append('five maps, first-level city gate, settlement/estate grant')
 _,grant=call('POST','/api/estate/commands/hero-starter',{'commandId':'http-starter'})
 heroes=grant['data']['heroIds']; assert len(heroes)==5
 _,replay=call('POST','/api/estate/commands/hero-starter',{'commandId':'http-starter'}); assert replay['replayed']
@@ -73,11 +92,18 @@ while time.monotonic()-started<180:
     try:
         _,state=call('GET','/api/combat/my-state')
         if state.get('activeBattleId'): battle=state['activeBattleId']
+        if not battle:
+            _, journeys = call('GET', '/api/marches/my')
+            battle = next((j['battleId'] for j in journeys if j['id'] == march['id']), None)
         if battle:
+            _, timeline = call('GET', '/api/combat/battles/'+battle+'/timeline?cursor=0')
+            assert timeline['fighters'] and timeline['cursor'] == len(timeline['events'])
+            assert all(event['timeSeconds'] <= timeline['elapsedSeconds'] for event in timeline['events'])
+            assert not {'seed', 'outcome', 'finalStates'}.intersection(timeline)
             _,result=call('GET','/api/combat/battles/'+battle)
             if not result['active']:
                 assert result['result'] is not None and not result['isTest']
-                checks.append('worker arrival/combat completion/persisted result')
+                checks.append('worker arrival/combat completion, result and replay timeline')
                 break
     except (urllib.error.URLError,TimeoutError,ConnectionError): pass  # tolerates server restart
     time.sleep(.5)

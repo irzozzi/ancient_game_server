@@ -43,7 +43,21 @@
   "icons": {
     "spirit": "assets/74275.png",
     "platinum": "assets/97f1c.png",
-    "gold": "assets/93112.png"
+    "gold": "assets/93112.png",
+    "energy": "assets/63863.png",
+    "guild": "assets/c5e48.png",
+    "heroes": "assets/22c9b.png",
+    "cache": "assets/635b5.png",
+    "shop": "assets/2e37a.png",
+    "map": "assets/18686.png",
+    "catacombs": "assets/1cefa.png",
+    "home": "assets/626e7.png",
+    "back": "assets/60329.png"
+  },
+  "buttons": {
+    "main": "assets/96160.png",
+    "ornate": "assets/ddc01.png",
+    "panel": "assets/d3d90.png"
   },
   "fonts": [
     "Playfair Display",
@@ -52,13 +66,64 @@
   ],
   "assets": [
     {
+      "key": "img1",
+      "sourceContext": "3510:2821",
+      "file": "ddc01.png",
+      "sourceLayer": "3597:3365",
+      "layerName": "тонкая 1",
+      "path": "assets/ddc01.png",
+      "geometry": "<div className=\"absolute inset-0 overflow-hidden pointer-events-none\">\n          <img alt=\"\" className=\"absolute h-[325.42%] left-[-16.38%] max-w-none top-[-192.8%] w-[132.56%]\" ",
+      "pixelWidth": 2752,
+      "pixelHeight": 1536,
+      "bytes": 1067835
+    },
+    {
+      "key": "img2",
+      "sourceContext": "3510:2821",
+      "file": "d3d90.png",
+      "sourceLayer": "3683:4033",
+      "layerName": "больш кнопка 2",
+      "path": "assets/d3d90.png",
+      "geometry": "<div className=\"absolute inset-0 overflow-hidden pointer-events-none\">\n          <img alt=\"\" className=\"absolute h-[127.26%] left-[-21.58%] max-w-none top-[-14.25%] w-[143.48%]\" ",
+      "pixelWidth": 2752,
+      "pixelHeight": 1536,
+      "bytes": 2396804
+    },
+    {
       "key": "img3",
       "sourceContext": "3510:2821",
       "file": "b10c0.png",
       "sourceLayer": "3510:2827",
       "layerName": "карта мира 1",
       "path": "assets/b10c0.png",
-      "geometry": "<div className=\"-translate-y-1/2 absolute h-[1773px] left-[-541px] top-[calc(50%-171.5px)] w-[1851px]\" data-node-id=\"3510:2827\" data-name=\"карта мира 1\">\n        <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+      "geometry": "<div className=\"-translate-y-1/2 absolute h-[1773px] left-[-541px] top-[calc(50%-171.5px)] w-[1851px]\" data-node-id=\"3510:2827\" data-name=\"карта мира 1\">\n        <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 4096,
+      "pixelHeight": 2465,
+      "bytes": 17338707
+    },
+    {
+      "key": "imgTissue",
+      "sourceContext": "6923:23059",
+      "file": "48295.png",
+      "sourceLayer": "5050:61678",
+      "layerName": "imgTissue",
+      "path": "assets/48295.png",
+      "geometry": "<div className=\"absolute h-[446px] left-0 top-0 w-[249px]\" id={isCannotBeOpened ? \"node-6319_34420\" : \"node-6319_34418\"} data-name=\"tissue\">\n          <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 252,
+      "pixelHeight": 411,
+      "bytes": 354754
+    },
+    {
+      "key": "imgLock",
+      "sourceContext": "6923:23059",
+      "file": "f9675.png",
+      "sourceLayer": "6509:66745",
+      "layerName": "lock",
+      "path": "assets/f9675.png",
+      "geometry": "<div className=\"absolute inset-0 overflow-hidden pointer-events-none\">\n            <img alt=\"\" className=\"absolute h-[237.59%] left-[-465.94%] max-w-none top-[-116.12%] w-[571%]\" ",
+      "pixelWidth": 1536,
+      "pixelHeight": 1024,
+      "bytes": 2319668
     },
     {
       "key": "img23",
@@ -67,7 +132,142 @@
       "sourceLayer": "6923:23060",
       "layerName": "дом с перегруженым осломР2 3",
       "path": "assets/cc4fa.png",
-      "geometry": "<div className=\"absolute h-[2468px] left-[-1405px] top-[227px] w-[4422px]\" data-node-id=\"6923:23060\" data-name=\"дом с перегруженым осломР2 3\">\n        <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+      "geometry": "<div className=\"absolute h-[2468px] left-[-1405px] top-[227px] w-[4422px]\" data-node-id=\"6923:23060\" data-name=\"дом с перегруженым осломР2 3\">\n        <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 4096,
+      "pixelHeight": 2286,
+      "bytes": 18590040
+    },
+    {
+      "key": "imgHospital1",
+      "sourceContext": "6923:23059",
+      "file": "40576.png",
+      "sourceLayer": "6923:23325",
+      "layerName": "Hospital - 1",
+      "path": "assets/40576.png",
+      "geometry": "<div className=\"-translate-x-1/2 -translate-y-1/2 absolute h-[443px] left-1/2 top-[calc(50%-0.5px)] w-[247px]\" data-node-id=\"6923:23325\" data-name=\"Hospital - 1\">\n            <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 1536,
+      "pixelHeight": 2752,
+      "bytes": 2640177
+    },
+    {
+      "key": "imgKplatinum1",
+      "sourceContext": "6923:23059",
+      "file": "2fe1f.png",
+      "sourceLayer": "6923:23334",
+      "layerName": "Kplatinum- 1",
+      "path": "assets/2fe1f.png",
+      "geometry": "<div className=\"-translate-x-1/2 -translate-y-1/2 absolute h-[443px] left-1/2 top-[calc(50%-0.5px)] w-[247px]\" data-node-id=\"6923:23334\" data-name=\"Kplatinum- 1\">\n            <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 1536,
+      "pixelHeight": 2752,
+      "bytes": 3206224
+    },
+    {
+      "key": "imgStorage1",
+      "sourceContext": "6923:23059",
+      "file": "0de3b.png",
+      "sourceLayer": "6923:23376",
+      "layerName": "Storage - 1",
+      "path": "assets/0de3b.png",
+      "geometry": "<div className=\"-translate-x-1/2 -translate-y-1/2 absolute h-[443px] left-1/2 top-[calc(50%-0.5px)] w-[247px]\" data-node-id=\"6923:23376\" data-name=\"Storage - 1\">\n            <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 1536,
+      "pixelHeight": 2752,
+      "bytes": 2703440
+    },
+    {
+      "key": "imgWSpirit1",
+      "sourceContext": "6923:23059",
+      "file": "7fb87.png",
+      "sourceLayer": "6923:23340",
+      "layerName": "WSpirit - 1",
+      "path": "assets/7fb87.png",
+      "geometry": "<div className=\"-translate-x-1/2 -translate-y-1/2 absolute h-[443px] left-1/2 top-[calc(50%-0.5px)] w-[247px]\" data-node-id=\"6923:23340\" data-name=\"WSpirit - 1\">\n            <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 1536,
+      "pixelHeight": 2752,
+      "bytes": 3191090
+    },
+    {
+      "key": "imgDivineW1",
+      "sourceContext": "6923:23059",
+      "file": "41dd3.png",
+      "sourceLayer": "6923:23321",
+      "layerName": "DivineW - 1",
+      "path": "assets/41dd3.png",
+      "geometry": "<div className=\"-translate-x-1/2 -translate-y-1/2 absolute h-[443px] left-1/2 top-[calc(50%-0.5px)] w-[247px]\" data-node-id=\"6923:23321\" data-name=\"DivineW - 1\">\n            <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 1536,
+      "pixelHeight": 2752,
+      "bytes": 3057646
+    },
+    {
+      "key": "imgOrdinaryW1",
+      "sourceContext": "6923:23059",
+      "file": "dc028.png",
+      "sourceLayer": "6923:23307",
+      "layerName": "OrdinaryW - 1",
+      "path": "assets/dc028.png",
+      "geometry": "<div className=\"absolute h-[446px] left-[506px] top-[520px] w-[249px]\" data-node-id=\"6923:23305\" data-name=\"State\">\n          <a className=\"-translate-x-1/2 absolute block cursor-pointer h-[443px] left-[calc(50%+1px)] top-[2px] w-[247px]\" data-node-id=\"6923:23307\" data-name=\"OrdinaryW - 1\">\n            <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 1536,
+      "pixelHeight": 2752,
+      "bytes": 2937608
+    },
+    {
+      "key": "imgMythicalW1",
+      "sourceContext": "6923:23059",
+      "file": "31cef.png",
+      "sourceLayer": "6923:23316",
+      "layerName": "MythicalW - 1",
+      "path": "assets/31cef.png",
+      "geometry": "<div className=\"-translate-x-1/2 -translate-y-1/2 absolute h-[443px] left-1/2 top-[calc(50%-0.5px)] w-[247px]\" data-node-id=\"6923:23316\" data-name=\"MythicalW - 1\">\n            <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 1536,
+      "pixelHeight": 2752,
+      "bytes": 3079257
+    },
+    {
+      "key": "imgIconEnergy",
+      "sourceContext": "6923:23059",
+      "file": "63863.png",
+      "sourceLayer": "6923:23110",
+      "layerName": "icon_energy",
+      "path": "assets/63863.png",
+      "geometry": "<div className=\"absolute left-[-5px] size-[63px] top-[-3px]\" data-node-id=\"6923:23110\" data-name=\"icon_energy\">\n            <img alt=\"\" className=\"absolute block inset-0 max-w-none size-full\" height=\"63\" ",
+      "pixelWidth": 126,
+      "pixelHeight": 126,
+      "bytes": 26677
+    },
+    {
+      "key": "imgImgAvatarGamer",
+      "sourceContext": "6923:23059",
+      "file": "c5014.png",
+      "sourceLayer": "6923:23114",
+      "layerName": "img avatar_gamer",
+      "path": "assets/c5014.png",
+      "geometry": "<div className=\"absolute h-[230px] left-[23.11px] top-[6.11px] w-[176px]\" data-node-id=\"6923:23114\" data-name=\"img avatar_gamer\">\n            <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 1636,
+      "pixelHeight": 2132,
+      "bytes": 2243497
+    },
+    {
+      "key": "imgProperty1LMain",
+      "sourceContext": "5263:1970",
+      "file": "96160.png",
+      "sourceLayer": "5424:16477",
+      "layerName": "imgProperty1LMain",
+      "path": "assets/96160.png",
+      "geometry": "<div className={className || \"content-stretch flex h-[153px] items-center justify-center overflow-clip pb-[46px] pl-[229px] pr-[230px] pt-[47px] relative w-[605px]\"} data-node-id=\"5424:16477\">\n      <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 605,
+      "pixelHeight": 153,
+      "bytes": 166947
+    },
+    {
+      "key": "imgNoBgPreviewCarvePhotos1",
+      "sourceContext": "5263:1970",
+      "file": "1d423.png",
+      "sourceLayer": "5267:3777",
+      "layerName": "медведь-no-bg-preview (carve.photos) 1",
+      "path": "assets/1d423.png",
+      "geometry": "<div className=\"absolute aspect-[714/1280] left-[4.55%] right-0 top-[50px]\" data-node-id=\"5267:3777\" data-name=\"медведь-no-bg-preview (carve.photos) 1\">\n        <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 714,
+      "pixelHeight": 1280,
+      "bytes": 1125451
     },
     {
       "key": "imgBg",
@@ -76,7 +276,94 @@
       "sourceLayer": "5263:2285",
       "layerName": "Bg",
       "path": "assets/48210.png",
-      "geometry": "<div className=\"absolute h-[2985px] left-[-1895px] top-[-21px] w-[5348px]\" data-node-id=\"5263:2285\" data-name=\"Bg\">\n        <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+      "geometry": "<div className=\"absolute h-[2985px] left-[-1895px] top-[-21px] w-[5348px]\" data-node-id=\"5263:2285\" data-name=\"Bg\">\n        <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 2752,
+      "pixelHeight": 1536,
+      "bytes": 2963430
+    },
+    {
+      "key": "imgVeles",
+      "sourceContext": "5263:1970",
+      "file": "59964.png",
+      "sourceLayer": "I5267:2062;5263:2286",
+      "layerName": "Veles",
+      "path": "assets/59964.png",
+      "geometry": "<div className=\"absolute inset-0 overflow-hidden pointer-events-none\">\n              <img alt=\"\" className=\"absolute h-[185.46%] left-[-17.79%] max-w-none top-[-3.02%] w-[144.84%]\" ",
+      "pixelWidth": 714,
+      "pixelHeight": 1280,
+      "bytes": 760067
+    },
+    {
+      "key": "imgAlkonost",
+      "sourceContext": "5263:1970",
+      "file": "85507.png",
+      "sourceLayer": "I5267:2073;5267:2028",
+      "layerName": "Alkonost",
+      "path": "assets/85507.png",
+      "geometry": "<div className=\"absolute inset-0 overflow-hidden pointer-events-none\">\n              <img alt=\"\" className=\"absolute h-[221.43%] left-[-38.4%] max-w-none top-[-15.78%] w-[172.92%]\" ",
+      "pixelWidth": 714,
+      "pixelHeight": 1280,
+      "bytes": 865143
+    },
+    {
+      "key": "imgDana",
+      "sourceContext": "5263:1970",
+      "file": "866f6.png",
+      "sourceLayer": "I5267:2073;6470:62505",
+      "layerName": "Dana",
+      "path": "assets/866f6.png",
+      "geometry": "<div className=\"absolute inset-0 overflow-hidden pointer-events-none\">\n              <img alt=\"\" className=\"absolute h-[214.82%] left-[-45.17%] max-w-none top-[0.05%] w-[167.76%]\" ",
+      "pixelWidth": 714,
+      "pixelHeight": 1280,
+      "bytes": 881699
+    },
+    {
+      "key": "imgNoBgPreviewCarvePhotos2",
+      "sourceContext": "5263:1970",
+      "file": "e5b87.png",
+      "sourceLayer": "5267:3780",
+      "layerName": "старик-no-bg-preview (carve.photos) 1",
+      "path": "assets/e5b87.png",
+      "geometry": "<div className=\"absolute h-[309px] left-[1171px] top-[832px] w-[172px]\" data-node-id=\"5267:3780\" data-name=\"старик-no-bg-preview (carve.photos) 1\">\n          <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 714,
+      "pixelHeight": 1280,
+      "bytes": 885245
+    },
+    {
+      "key": "imgNoBgPreviewCarvePhotos3",
+      "sourceContext": "5263:1970",
+      "file": "cd387.png",
+      "sourceLayer": "5267:3779",
+      "layerName": "тип тор-no-bg-preview (carve.photos) 1",
+      "path": "assets/cd387.png",
+      "geometry": "<div className=\"absolute h-[314px] left-[826px] top-[723px] w-[175px]\" data-node-id=\"5267:3779\" data-name=\"тип тор-no-bg-preview (carve.photos) 1\">\n          <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 714,
+      "pixelHeight": 1280,
+      "bytes": 986385
+    },
+    {
+      "key": "imgImg",
+      "sourceContext": "5263:1970",
+      "file": "1920c.png",
+      "sourceLayer": "5267:3778",
+      "layerName": "img",
+      "path": "assets/1920c.png",
+      "geometry": "<div className=\"absolute h-[341px] left-[539px] top-[600px] w-[190px]\" data-node-id=\"5267:3778\" data-name=\"img\">\n          <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 714,
+      "pixelHeight": 1280,
+      "bytes": 766135
+    },
+    {
+      "key": "imgNoBgPreviewCarvePhotos4",
+      "sourceContext": "5263:1970",
+      "file": "434e5.png",
+      "sourceLayer": "5267:3782",
+      "layerName": "жива-no-bg-preview (carve.photos) 1",
+      "path": "assets/434e5.png",
+      "geometry": "<div className=\"absolute h-[329px] left-[896px] top-[968px] w-[183px]\" data-node-id=\"5267:3782\" data-name=\"жива-no-bg-preview (carve.photos) 1\">\n          <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 714,
+      "pixelHeight": 1280,
+      "bytes": 527151
     },
     {
       "key": "imgImage395",
@@ -85,7 +372,10 @@
       "sourceLayer": "6611:18371",
       "layerName": "image 395",
       "path": "assets/74275.png",
-      "geometry": "<div className=\"absolute h-[64px] left-[-1px] top-0 w-[66px]\" data-node-id=\"6611:18371\" data-name=\"image 395\">\n              <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+      "geometry": "<div className=\"absolute h-[64px] left-[-1px] top-0 w-[66px]\" data-node-id=\"6611:18371\" data-name=\"image 395\">\n              <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 2400,
+      "pixelHeight": 1340,
+      "bytes": 2337019
     },
     {
       "key": "imgEllipse534",
@@ -94,7 +384,34 @@
       "sourceLayer": "5216:20962",
       "layerName": "imgEllipse534",
       "path": "assets/97f1c.png",
-      "geometry": " "
+      "geometry": " ",
+      "pixelWidth": 142,
+      "pixelHeight": 142,
+      "bytes": 23375
+    },
+    {
+      "key": "imgImage264",
+      "sourceContext": "5216:20962",
+      "file": "b3c2a.png",
+      "sourceLayer": "5050:61455",
+      "layerName": "image 264",
+      "path": "assets/b3c2a.png",
+      "geometry": "<div className=\"absolute inset-0 overflow-hidden pointer-events-none\">\n              <img alt=\"\" className=\"absolute h-[626.94%] left-[-16.41%] max-w-none top-[-35.51%] w-[141.24%]\" ",
+      "pixelWidth": 1024,
+      "pixelHeight": 1536,
+      "bytes": 621677
+    },
+    {
+      "key": "imgBg",
+      "sourceContext": "5216:20962",
+      "file": "5cf54.png",
+      "sourceLayer": "5050:61460",
+      "layerName": "bg",
+      "path": "assets/5cf54.png",
+      "geometry": "<div className=\"absolute h-[93px] left-[29px] opacity-70 top-0 w-[1440px]\" data-node-id=\"5050:61460\" data-name=\"bg\">\n            <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 1024,
+      "pixelHeight": 67,
+      "bytes": 64639
     },
     {
       "key": "imgImgMoney",
@@ -103,7 +420,106 @@
       "sourceLayer": "5050:61484",
       "layerName": "img_money",
       "path": "assets/93112.png",
-      "geometry": "<div className=\"absolute h-[71px] left-[53px] top-[12px] w-[69px]\" data-node-id=\"5050:61484\" data-name=\"img_money\">\n            <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+      "geometry": "<div className=\"absolute h-[71px] left-[53px] top-[12px] w-[69px]\" data-node-id=\"5050:61484\" data-name=\"img_money\">\n            <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 461,
+      "pixelHeight": 475,
+      "bytes": 461878
+    },
+    {
+      "key": "imgGuildIcon",
+      "sourceContext": "6509:75294",
+      "file": "c5e48.png",
+      "sourceLayer": "6509:75311",
+      "layerName": "guild icon",
+      "path": "assets/c5e48.png",
+      "geometry": "<div className=\"absolute inset-0 overflow-hidden pointer-events-none rounded-[6px]\">\n                          <img alt=\"\" className=\"absolute h-[101.35%] left-[5.51%] max-w-none top-[-0.73%] w-[86.29%]\" ",
+      "pixelWidth": 429,
+      "pixelHeight": 447,
+      "bytes": 407487
+    },
+    {
+      "key": "imgHeroesIcon",
+      "sourceContext": "6509:75294",
+      "file": "22c9b.png",
+      "sourceLayer": "6509:75348",
+      "layerName": "imgHeroesIcon",
+      "path": "assets/22c9b.png",
+      "geometry": "<div className=\"absolute inset-0 overflow-hidden pointer-events-none rounded-[6px]\">\n                      <img alt=\"\" className=\"absolute h-[101.35%] left-[5.51%] max-w-none top-[-0.73%] w-[86.29%]\" ",
+      "pixelWidth": 512,
+      "pixelHeight": 596,
+      "bytes": 686592
+    },
+    {
+      "key": "imgCacheIcon",
+      "sourceContext": "6509:75294",
+      "file": "635b5.png",
+      "sourceLayer": "6509:75294",
+      "layerName": "imgCacheIcon",
+      "path": "assets/635b5.png",
+      "geometry": "<div className=\"absolute inset-0 overflow-hidden pointer-events-none rounded-[6px]\">\n                      <img alt=\"\" className=\"absolute h-[101.35%] left-[5.51%] max-w-none top-[-0.73%] w-[86.29%]\" ",
+      "pixelWidth": 508,
+      "pixelHeight": 604,
+      "bytes": 705452
+    },
+    {
+      "key": "imgShopIcon",
+      "sourceContext": "6509:75294",
+      "file": "2e37a.png",
+      "sourceLayer": "6509:75294",
+      "layerName": "imgShopIcon",
+      "path": "assets/2e37a.png",
+      "geometry": "<div className=\"absolute inset-0 overflow-hidden pointer-events-none rounded-[6px]\">\n                      <img alt=\"\" className=\"absolute h-[101.35%] left-[5.51%] max-w-none top-[-0.73%] w-[86.29%]\" ",
+      "pixelWidth": 512,
+      "pixelHeight": 612,
+      "bytes": 689620
+    },
+    {
+      "key": "imgMapIcon",
+      "sourceContext": "6509:75294",
+      "file": "18686.png",
+      "sourceLayer": "5188:609",
+      "layerName": "map icon",
+      "path": "assets/18686.png",
+      "geometry": "<div className=\"absolute inset-0 overflow-hidden pointer-events-none\">\n                    <img alt=\"\" className=\"absolute h-[118.1%] left-[-0.1%] max-w-none top-[-6.15%] w-full\" ",
+      "pixelWidth": 626,
+      "pixelHeight": 766,
+      "bytes": 448174
+    },
+    {
+      "key": "imgCatacombsIcon",
+      "sourceContext": "6509:75294",
+      "file": "1cefa.png",
+      "sourceLayer": "5188:611",
+      "layerName": "Catacombs icon",
+      "path": "assets/1cefa.png",
+      "geometry": "<div className=\"absolute inset-0 overflow-hidden pointer-events-none\">\n                    <img alt=\"\" className=\"absolute h-[99.62%] left-0 max-w-none top-[0.19%] w-full\" ",
+      "pixelWidth": 596,
+      "pixelHeight": 380,
+      "bytes": 456602
+    },
+    {
+      "key": "imgHomeIcon",
+      "sourceContext": "6509:75294",
+      "file": "626e7.png",
+      "sourceLayer": "6509:75329",
+      "layerName": "home icon",
+      "path": "assets/626e7.png",
+      "geometry": "<div className=\"absolute h-[239px] left-[1185px] shadow-[0px_4px_5px_0px_rgba(0,0,0,0)] top-[-5px] w-[233px]\" data-node-id=\"6509:75329\" data-name=\"home icon\">\n                  <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 592,
+      "pixelHeight": 606,
+      "bytes": 461801
+    },
+    {
+      "key": "imgArrowBackIcon",
+      "sourceContext": "6509:75294",
+      "file": "60329.png",
+      "sourceLayer": "6509:75513",
+      "layerName": "arrow back icon",
+      "path": "assets/60329.png",
+      "geometry": "<div className=\"-translate-y-1/2 absolute h-[145.237px] left-[43.13px] top-[calc(50%+0.13px)] w-[179.411px]\" data-node-id=\"6509:75513\" data-name=\"arrow back icon\">\n              <img alt=\"\" className=\"absolute inset-0 max-w-none object-bottom pointer-events-none size-full\" ",
+      "pixelWidth": 1024,
+      "pixelHeight": 683,
+      "bytes": 498028
     },
     {
       "key": "imgMedvedkoS",
@@ -112,7 +528,10 @@
       "sourceLayer": "8846:41059",
       "layerName": "Medvedko - S",
       "path": "assets/231f0.png",
-      "geometry": "<div className=\"relative size-full\" data-node-id=\"8846:41059\" data-name=\"Medvedko - S\">\n      <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+      "geometry": "<div className=\"relative size-full\" data-node-id=\"8846:41059\" data-name=\"Medvedko - S\">\n      <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 232,
+      "pixelHeight": 232,
+      "bytes": 95931
     },
     {
       "key": "imgDubinyaS",
@@ -121,7 +540,10 @@
       "sourceLayer": "8846:41061",
       "layerName": "Dubinya - S",
       "path": "assets/13124.png",
-      "geometry": "<div className=\"relative size-full\" data-node-id=\"8846:41061\" data-name=\"Dubinya - S\">\n      <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+      "geometry": "<div className=\"relative size-full\" data-node-id=\"8846:41061\" data-name=\"Dubinya - S\">\n      <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 232,
+      "pixelHeight": 232,
+      "bytes": 109046
     },
     {
       "key": "imgUsynyaS",
@@ -130,7 +552,10 @@
       "sourceLayer": "8846:41056",
       "layerName": "Usynya - S",
       "path": "assets/250ac.png",
-      "geometry": "<div className=\"relative size-full\" data-node-id=\"8846:41056\" data-name=\"Usynya - S\">\n      <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+      "geometry": "<div className=\"relative size-full\" data-node-id=\"8846:41056\" data-name=\"Usynya - S\">\n      <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 232,
+      "pixelHeight": 232,
+      "bytes": 119329
     },
     {
       "key": "imgRusenS",
@@ -139,7 +564,10 @@
       "sourceLayer": "8846:41058",
       "layerName": "Rusen - S",
       "path": "assets/f5057.png",
-      "geometry": "<div className=\"relative size-full\" data-node-id=\"8846:41058\" data-name=\"Rusen - S\">\n      <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+      "geometry": "<div className=\"relative size-full\" data-node-id=\"8846:41058\" data-name=\"Rusen - S\">\n      <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 232,
+      "pixelHeight": 232,
+      "bytes": 120268
     },
     {
       "key": "imgAlkonostS",
@@ -148,7 +576,419 @@
       "sourceLayer": "8846:41052",
       "layerName": "Alkonost - S",
       "path": "assets/4efb0.png",
-      "geometry": "<div className=\"relative size-full\" data-node-id=\"8846:41052\" data-name=\"Alkonost - S\">\n      <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" "
+      "geometry": "<div className=\"relative size-full\" data-node-id=\"8846:41052\" data-name=\"Alkonost - S\">\n      <img alt=\"\" className=\"absolute inset-0 max-w-none object-cover pointer-events-none size-full\" ",
+      "pixelWidth": 232,
+      "pixelHeight": 232,
+      "bytes": 98704
+    },
+    {
+      "file": "d7995.png",
+      "path": "assets/d7995.png",
+      "sourceContext": "6923:23059",
+      "sourceLayer": "6317:33645",
+      "layerName": "Открытый зал",
+      "pixelWidth": 1536,
+      "pixelHeight": 2752,
+      "bytes": 3281526
+    },
+    {
+      "file": "168f4.png",
+      "path": "assets/168f4.png",
+      "sourceContext": "6923:23059",
+      "sourceLayer": "6923:23344",
+      "layerName": "Хранилище · вариант",
+      "pixelWidth": 1536,
+      "pixelHeight": 2752,
+      "bytes": 3393662
+    },
+    {
+      "file": "59987.png",
+      "path": "assets/59987.png",
+      "sourceContext": "6923:23059",
+      "sourceLayer": "I5050:61447;1541:1759",
+      "layerName": "Зелёная рамка редкости",
+      "pixelWidth": 570,
+      "pixelHeight": 571,
+      "bytes": 485395
+    },
+    {
+      "file": "4fff9.png",
+      "path": "assets/4fff9.png",
+      "sourceContext": "5263:1970",
+      "sourceLayer": "I5267:2062;5265:3812;1541:1763",
+      "layerName": "Красная рамка редкости",
+      "pixelWidth": 602,
+      "pixelHeight": 609,
+      "bytes": 565933
+    },
+    {
+      "file": "0d4d7.png",
+      "path": "assets/0d4d7.png",
+      "sourceContext": "5263:1970",
+      "sourceLayer": "I5267:2115;5267:2047;1541:1757",
+      "layerName": "Синяя рамка редкости",
+      "pixelWidth": 570,
+      "pixelHeight": 576,
+      "bytes": 516963
+    },
+    {
+      "file": "a6802.png",
+      "path": "assets/a6802.png",
+      "sourceContext": "5263:1970",
+      "sourceLayer": "5263:1970",
+      "layerName": "Фиолетовая рамка редкости",
+      "pixelWidth": 595,
+      "pixelHeight": 598,
+      "bytes": 528907
+    },
+    {
+      "file": "cd164.png",
+      "path": "assets/cd164.png",
+      "sourceContext": "6509:75294",
+      "sourceLayer": "6509:75365",
+      "layerName": "Закрытый переход",
+      "pixelWidth": 608,
+      "pixelHeight": 668,
+      "bytes": 709611
+    }
+  ],
+  "crops": {
+    "mapBackground": {
+      "sourceLayer": "3510:2827",
+      "design": {
+        "left": -541,
+        "top": -67,
+        "width": 1851,
+        "height": 1773
+      },
+      "note": "Original source ratio differs from layer ratio; Figma object-cover within layer."
+    },
+    "estateBackground": {
+      "sourceLayer": "6923:23060",
+      "design": {
+        "left": -1405,
+        "top": 227,
+        "width": 4422,
+        "height": 2468
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 2960
+      }
+    },
+    "battleBackground": {
+      "sourceLayer": "5263:2285",
+      "design": {
+        "left": -1895,
+        "top": -21,
+        "width": 5348,
+        "height": 2985
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 2960
+      }
+    },
+    "resourceSpirit": {
+      "sourceLayer": "6611:18371",
+      "width": 66,
+      "height": 64,
+      "objectFit": "cover"
+    },
+    "resourcePlatinum": {
+      "sourceLayer": "7070:28542",
+      "width": 71,
+      "height": 71,
+      "objectFit": "fill"
+    },
+    "resourceGold": {
+      "sourceLayer": "5050:61484",
+      "width": 69,
+      "height": 71,
+      "objectFit": "cover"
+    },
+    "navigation": {
+      "guild": {
+        "width": 165,
+        "height": 147
+      },
+      "heroes": {
+        "width": 165,
+        "height": 147
+      },
+      "cache": {
+        "width": 165,
+        "height": 147
+      },
+      "shop": {
+        "width": 165,
+        "height": 147
+      },
+      "map": {
+        "width": 249,
+        "height": 258,
+        "imageCss": {
+          "height": "118.1%",
+          "left": "-0.1%",
+          "top": "-6.15%",
+          "width": "100%"
+        }
+      },
+      "catacombs": {
+        "width": 247,
+        "height": 125,
+        "imageCss": {
+          "height": "99.62%",
+          "left": "0",
+          "top": "0.19%",
+          "width": "100%"
+        }
+      }
+    },
+    "ornateButton": {
+      "sourceLayer": "3597:3365",
+      "width": 576,
+      "height": 131,
+      "imageCss": {
+        "height": "325.42%",
+        "left": "-16.38%",
+        "top": "-192.8%",
+        "width": "132.56%"
+      }
+    },
+    "ornatePanel": {
+      "sourceLayer": "3683:4033",
+      "width": 1014,
+      "height": 638,
+      "imageCss": {
+        "height": "127.26%",
+        "left": "-21.58%",
+        "top": "-14.25%",
+        "width": "143.48%"
+      }
+    },
+    "mainButton": {
+      "sourceLayer": "5424:16477",
+      "width": 605,
+      "height": 153,
+      "objectFit": "cover"
+    },
+    "roomPlaque": {
+      "sourceLayer": "6923:23065",
+      "width": 450,
+      "height": 107,
+      "objectFit": "cover"
+    },
+    "roomLock": {
+      "sourceLayer": "6509:66745",
+      "width": 76,
+      "height": 122,
+      "imageCss": {
+        "height": "237.59%",
+        "left": "-465.94%",
+        "top": "-116.12%",
+        "width": "571%"
+      }
+    }
+  },
+  "rooms": [
+    {
+      "key": "hospital",
+      "name": "Больница",
+      "path": "assets/40576.png",
+      "sourceLayer": "6923:23325",
+      "slot": {
+        "left": 237,
+        "top": 975,
+        "width": 249,
+        "height": 446
+      },
+      "imageSlot": {
+        "left": 1,
+        "top": 1.5,
+        "width": 247,
+        "height": 443
+      },
+      "objectFit": "cover",
+      "relativeTo": "6923:23061; x40,y266 of 1440x2960 estate viewport"
+    },
+    {
+      "key": "platinum",
+      "name": "Мастерская платины",
+      "path": "assets/2fe1f.png",
+      "sourceLayer": "6923:23334",
+      "slot": {
+        "left": 502,
+        "top": 975,
+        "width": 249,
+        "height": 446
+      },
+      "imageSlot": {
+        "left": 1,
+        "top": 1.5,
+        "width": 247,
+        "height": 443
+      },
+      "objectFit": "cover",
+      "relativeTo": "6923:23061; x40,y266 of 1440x2960 estate viewport"
+    },
+    {
+      "key": "storage",
+      "name": "Склад",
+      "path": "assets/0de3b.png",
+      "sourceLayer": "6923:23376",
+      "slot": {
+        "left": -8,
+        "top": 1454,
+        "width": 249,
+        "height": 446
+      },
+      "imageSlot": {
+        "left": 1,
+        "top": 1.5,
+        "width": 247,
+        "height": 443
+      },
+      "objectFit": "cover",
+      "relativeTo": "6923:23061; x40,y266 of 1440x2960 estate viewport"
+    },
+    {
+      "key": "spirit",
+      "name": "Мастерская духа",
+      "path": "assets/7fb87.png",
+      "sourceLayer": "6923:23340",
+      "slot": {
+        "left": 767,
+        "top": 975,
+        "width": 249,
+        "height": 446
+      },
+      "imageSlot": {
+        "left": 1,
+        "top": 1.5,
+        "width": 247,
+        "height": 443
+      },
+      "objectFit": "cover",
+      "relativeTo": "6923:23061; x40,y266 of 1440x2960 estate viewport"
+    },
+    {
+      "key": "divine",
+      "name": "Божественный цех",
+      "path": "assets/41dd3.png",
+      "sourceLayer": "6923:23321",
+      "slot": {
+        "left": 1032,
+        "top": 520,
+        "width": 249,
+        "height": 446
+      },
+      "imageSlot": {
+        "left": 1,
+        "top": 1.5,
+        "width": 247,
+        "height": 443
+      },
+      "objectFit": "cover",
+      "relativeTo": "6923:23061; x40,y266 of 1440x2960 estate viewport"
+    },
+    {
+      "key": "ordinary",
+      "name": "Обычный цех",
+      "path": "assets/dc028.png",
+      "sourceLayer": "6923:23307",
+      "slot": {
+        "left": 506,
+        "top": 520,
+        "width": 249,
+        "height": 446
+      },
+      "imageSlot": {
+        "left": 1,
+        "top": 1.5,
+        "width": 247,
+        "height": 443
+      },
+      "objectFit": "cover",
+      "relativeTo": "6923:23061; x40,y266 of 1440x2960 estate viewport"
+    },
+    {
+      "key": "mythical",
+      "name": "Мифический цех",
+      "path": "assets/31cef.png",
+      "sourceLayer": "6923:23316",
+      "slot": {
+        "left": 769,
+        "top": 520,
+        "width": 249,
+        "height": 446
+      },
+      "imageSlot": {
+        "left": 1,
+        "top": 1.5,
+        "width": 247,
+        "height": 443
+      },
+      "objectFit": "cover",
+      "relativeTo": "6923:23061; x40,y266 of 1440x2960 estate viewport"
+    }
+  ],
+  "battleCharacters": [
+    {
+      "key": "medvedko",
+      "path": "assets/1d423.png",
+      "sourceLayer": "5267:3777",
+      "pixelWidth": 714,
+      "pixelHeight": 1280
+    },
+    {
+      "key": "veles",
+      "path": "assets/59964.png",
+      "sourceLayer": "I5267:2062;5263:2286",
+      "pixelWidth": 714,
+      "pixelHeight": 1280
+    },
+    {
+      "key": "dana",
+      "path": "assets/866f6.png",
+      "sourceLayer": "I5267:2073;6470:62505",
+      "pixelWidth": 714,
+      "pixelHeight": 1280
+    },
+    {
+      "key": "alkonost",
+      "path": "assets/85507.png",
+      "sourceLayer": "I5267:2073;5267:2028",
+      "pixelWidth": 714,
+      "pixelHeight": 1280
+    },
+    {
+      "key": "oldMan",
+      "path": "assets/e5b87.png",
+      "sourceLayer": "5267:3780",
+      "pixelWidth": 714,
+      "pixelHeight": 1280
+    },
+    {
+      "key": "warrior",
+      "path": "assets/cd387.png",
+      "sourceLayer": "5267:3779",
+      "pixelWidth": 714,
+      "pixelHeight": 1280
+    },
+    {
+      "key": "woman",
+      "path": "assets/1920c.png",
+      "sourceLayer": "5267:3778",
+      "pixelWidth": 714,
+      "pixelHeight": 1280
+    },
+    {
+      "key": "zhiva",
+      "path": "assets/434e5.png",
+      "sourceLayer": "5267:3782",
+      "pixelWidth": 714,
+      "pixelHeight": 1280
     }
   ]
 }

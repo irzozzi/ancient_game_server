@@ -5,6 +5,7 @@ namespace AncientServer.Models
 {
     public class City
     {
+        public const int SettlementCapacity = 30;
         public int Id { get; set; }
         public int ContinentId { get; set; }
         public int Level { get; set; }          // 1..5
