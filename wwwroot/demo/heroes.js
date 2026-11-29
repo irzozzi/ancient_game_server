@@ -11,9 +11,11 @@ import {
   portraits,
   selectOptions,
   toast,
-} from "./ui.js?v=6";
+} from "./ui.js?v=7";
 
-const rarities = ["", "Зелёный", "Синий", "Фиолетовый", "Оранжевый", "Красный"];
+import { summoning } from "./market.js?v=7";
+
+const rarities = ["", "Зелёный", "Синий", "Фиолетовый", "Золотой", "Красный"];
 const frames = { 1: "59987", 2: "0d4d7", 3: "a6802", 5: "4fff9" };
 const heroClass = { Воитель: "⚔", Охотник: "➶", Чародей: "✦", Целитель: "✚" };
 
@@ -36,6 +38,7 @@ export function heroes(game, root) {
       },
       { className: "gold" },
     );
+    action(empty, "Призыв за книги", () => summoning(game));
     return;
   }
 
@@ -89,19 +92,9 @@ export function heroes(game, root) {
       el("small", "Ур. " + hero.level),
     );
   }
-  action(
-    commands,
-    "Призвать · " +
-      count(game.heroCatalog.provisional.summonPlatinum) +
-      " платины",
-    async () => {
-      const response = await game.command("hero-summon");
-      game.selectedHeroId = response.data.heroId;
-      await game.open("heroes", { keepScroll: true });
-      toast(response.data.duplicate ? "Получены фрагменты" : "Новый герой");
-    },
-    { className: "gold" },
-  );
+  action(commands, "Призыв за книги", () => summoning(game), {
+    className: "gold",
+  });
   action(commands, "Галерея", () => gallery(game), {
     className: "ornate-button",
   });

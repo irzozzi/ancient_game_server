@@ -24,7 +24,8 @@ internal static partial class EstateCommands
             guild.ResearchJson = Serialize(new GuildResearchState(guild.Id, null,
                 Array.Empty<GuildResearchProgress>(), Array.Empty<GuildResearchReceipt>()));
             db.Add(guild);
-            db.Add(new GuildMembership { PlayerId = player.Id, GuildId = guild.Id, Role = "leader" });
+            db.Add(new GuildMembership { PlayerId = player.Id, GuildId = guild.Id, Role = "leader", JoinedAtUtc = now });
+            GuildActivity.Log(db, guild.Id, "members", $"{player.Username} основывает гильдию", now);
             player.Platinum -= EstateContent.Provisional.GuildCreationPlatinum;
             player.GuildId = guild.Id;
             return new { guild.Id, guild.Name, role = "leader" };
@@ -36,7 +37,8 @@ internal static partial class EstateCommands
             await LockGuildAsync(db, request.TargetId, ct);
             Require(await db.Set<Guild>().AnyAsync(x => x.Id == request.TargetId, ct), "NOT_FOUND");
             Require(await db.Set<GuildMembership>().CountAsync(x => x.GuildId == request.TargetId, ct) < EstateContent.Provisional.GuildMemberLimit + await GuildBonusAsync(db, request.TargetId, "guild-members", ct), "GUILD_FULL");
-            db.Add(new GuildMembership { PlayerId = player.Id, GuildId = request.TargetId });
+            db.Add(new GuildMembership { PlayerId = player.Id, GuildId = request.TargetId, JoinedAtUtc = now });
+            GuildActivity.Log(db, request.TargetId, "members", $"{player.Username} вступает в гильдию", now);
             player.GuildId = request.TargetId;
             return new { guildId = request.TargetId, role = "member" };
         }
@@ -52,6 +54,7 @@ internal static partial class EstateCommands
             db.Remove(membership);
             player.GuildId = "";
             if (count == 1) db.Remove(current);
+            else GuildActivity.Log(db, current.Id, "members", $"{player.Username} покидает гильдию", now);
             return new { left = true };
         }
         if (action is "guild-role" or "guild-transfer")
@@ -72,7 +75,31 @@ internal static partial class EstateCommands
                 Require(request.Value is "member" or "officer", "INVALID_ROLE");
                 target!.Role = request.Value;
             }
-            return new { target!.PlayerId, target.Role };
+            var name = await db.Players.Where(x => x.Id == target!.PlayerId).Select(x => x.Username).SingleAsync(ct);
+            var role = target!.Role == "leader" ? "лидер" : target.Role == "officer" ? "офицер" : "участник";
+            GuildActivity.Log(db, current.Id, "members", $"{player.Username} меняет роль {name} на «{role}»", now);
+            return new { target.PlayerId, target.Role };
+        }
+        if (action == "guild-announcement")
+        {
+            Require(membership.Role is "leader" or "officer", "FORBIDDEN");
+            Require(!request.Value.Any(char.IsControl), "INVALID_REQUEST");
+            current.Announcement = request.Value.Trim();
+            return new { current.Announcement };
+        }
+        if (action == "guild-task-claim")
+        {
+            var task = GuildActivity.Tasks.SingleOrDefault(x => x.Id == request.TargetId);
+            Require(task is not null, "NOT_FOUND");
+            var progress = await GuildActivity.TaskAsync(db, membership, task!, now, ct);
+            Require(!progress.Claimed, "TASK_CLAIMED");
+            Require(progress.Progress >= progress.Goal, "TASK_INCOMPLETE");
+            player.DonationCoins = checked(player.DonationCoins + task!.Donation);
+            var payload = new { task.Id, task.Donation };
+            db.CommandReceipts.Add(new CommandReceipt { OwnerId = player.Id, Scope = GuildActivity.ClaimScope,
+                CommandId = GuildActivity.ClaimId(task.Id, now), Fingerprint = new string('0', 64),
+                ResponseJson = Serialize(payload), CreatedAtUtc = now, ResponseStatus = 200 });
+            return payload;
         }
         var state = Deserialize<GuildResearchState>(current.ResearchJson);
         if (action == "research-select")
@@ -82,6 +109,8 @@ internal static partial class EstateCommands
             var result = GuildResearchDomain.Select(state, EstateContent.ResearchDefinitions, request.TargetId);
             Require(result.Success, result.Code);
             current.ResearchJson = Serialize(result.State);
+            var name = EstateExtraContent.Data.Research.SingleOrDefault(x => x.Id == request.TargetId)?.Name ?? request.TargetId;
+            GuildActivity.Log(db, current.Id, "research", $"{player.Username} начинает исследование «{name}»", now);
             return new { current.Id, research = result.State };
         }
         Require(action == "research-contribute", "INVALID_ACTION");
@@ -95,6 +124,13 @@ internal static partial class EstateCommands
         // Persistent receipts belong to CommandReceipts (including payment fingerprint), not to a growing JSON array.
         var updated = contribution.State with { Receipts = Array.Empty<GuildResearchReceipt>() };
         current.ResearchJson = Serialize(updated);
+        var previousLevel = state.Progress.SingleOrDefault(x => x.NodeId == request.TargetId)?.Level ?? 0;
+        var updatedLevel = updated.Progress.SingleOrDefault(x => x.NodeId == request.TargetId)?.Level ?? 0;
+        if (previousLevel != updatedLevel)
+        {
+            var name = EstateExtraContent.Data.Research.SingleOrDefault(x => x.Id == request.TargetId)?.Name ?? request.TargetId;
+            GuildActivity.Log(db, current.Id, "research", $"Исследование «{name}» достигло уровня {updatedLevel}", now);
+        }
         return new { current.Id, research = updated, paidCurrency = request.Value, point = 1 };
     }
 

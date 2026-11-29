@@ -41,11 +41,20 @@ builder.Services.AddDbContext<AncientGameContext>((services, options) =>
 
 // JWT-сервис
 builder.Services.AddScoped<JwtService>();
+builder.Services.AddSingleton(TimeProvider.System);
 
 // Аутентификация по JWT
 var jwtKey = builder.Configuration["Jwt:Key"] ?? throw new InvalidOperationException("Configure Jwt:Key locally");
 if (Encoding.UTF8.GetByteCount(jwtKey) < 32 || jwtKey.StartsWith("SET_", StringComparison.Ordinal))
     throw new InvalidOperationException("Jwt:Key must be a non-example secret of at least 32 bytes");
+TokenValidationParameters TokenValidation(string audience) => new()
+{
+    ValidateIssuer = true, ValidateAudience = true, ValidateLifetime = true, ValidateIssuerSigningKey = true,
+    ValidIssuer = builder.Configuration["Jwt:Issuer"] ?? "AncientGameServer",
+    ValidAudience = audience,
+    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
+};
+var gameAudience = builder.Configuration["Jwt:Audience"] ?? "AncientGameClient";
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -62,15 +71,20 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                     context.Fail("Account unavailable");
             }
         };
-        options.TokenValidationParameters = new TokenValidationParameters
+        options.TokenValidationParameters = TokenValidation(gameAudience);
+    })
+    .AddJwtBearer(JwtService.AccountScheme, options =>
+    {
+        options.TokenValidationParameters = TokenValidation(JwtService.AccountAudience(gameAudience));
+        options.Events = new JwtBearerEvents
         {
-            ValidateIssuer = true,
-            ValidateAudience = true,
-            ValidateLifetime = true,
-            ValidateIssuerSigningKey = true,
-            ValidIssuer = builder.Configuration["Jwt:Issuer"],
-            ValidAudience = builder.Configuration["Jwt:Audience"],
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
+            OnTokenValidated = async context =>
+            {
+                var id = context.Principal?.FindFirst("accountId")?.Value;
+                var db = context.HttpContext.RequestServices.GetRequiredService<AncientGameContext>();
+                if (id is null || !await db.Set<AncientServer.Models.GameAccount>().AnyAsync(x => x.Id == id, context.HttpContext.RequestAborted))
+                    context.Fail("Account unavailable");
+            }
         };
     });
 

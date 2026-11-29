@@ -40,6 +40,7 @@ public sealed class Guild
     public string Id { get; set; } = Guid.NewGuid().ToString("N");
     public string Name { get; set; } = "";
     public DateTime CreatedAtUtc { get; set; }
+    public string Announcement { get; set; } = "";
     public string ResearchJson { get; set; } = "";
 }
 
@@ -48,4 +49,5 @@ public sealed class GuildMembership
     public string PlayerId { get; set; } = "";
     public string GuildId { get; set; } = "";
     public string Role { get; set; } = "member";
+    public DateTime? JoinedAtUtc { get; set; }
 }

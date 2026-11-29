@@ -1,21 +1,26 @@
-import {
-  $,
-  action,
-  art,
-  block,
-  count,
-  el,
-  heading,
-  names,
-  selectOptions,
-  toast,
-} from "./ui.js?v=6";
-import { world } from "./world.js?v=6";
-import { estate } from "./estate.js?v=6";
-import { heroes } from "./heroes.js?v=6";
-import { battle } from "./battle.js?v=6";
+import { $, action, art, block, count, el, heading, toast } from "./ui.js?v=7";
+import { world, worldAtlas } from "./world.js?v=7";
+import { estate } from "./estate.js?v=7";
+import { heroes } from "./heroes.js?v=7";
+import { battle } from "./battle.js?v=7";
 
-const scenes = { map: world, estate, heroes, battle, marches, guild };
+import { sessionScreens } from "./session.js?v=7";
+import { market, stash } from "./market.js?v=7";
+import { campaign } from "./campaign.js?v=7";
+import { guild } from "./guild.js?v=7";
+
+const scenes = {
+  map: world,
+  atlas: worldAtlas,
+  estate,
+  heroes,
+  battle,
+  marches,
+  guild,
+  campaign,
+  market,
+  stash,
+};
 const scene = $("#scene");
 const drawer = $("#drawer");
 const panel = $("#drawer-content");
@@ -23,7 +28,9 @@ const panel = $("#drawer-content");
 const app = {
   token: sessionStorage.getItem("ancient-token"),
   owner: sessionStorage.getItem("ancient-owner"),
-  tab: "map",
+  accountToken: sessionStorage.getItem("ancient-account"),
+  accountLogin: "",
+  tab: "estate",
   continentId: null,
   player: null,
   heroCatalog: null,
@@ -37,7 +44,10 @@ const app = {
   closePanel,
   command,
   march,
+  logout,
+  registeredCommand,
 };
+const session = sessionScreens(app, enter, leaveCharacter);
 
 function commandId() {
   return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
@@ -45,8 +55,8 @@ function commandId() {
   ).join("");
 }
 
-async function request(path, { method = "GET", body } = {}) {
-  const token = app.token;
+async function request(path, { method = "GET", body, auth = "game" } = {}) {
+  const token = auth === "account" ? app.accountToken : auth && app.token;
   const response = await fetch("/api/" + path, {
     method,
     headers: {
@@ -54,7 +64,7 @@ async function request(path, { method = "GET", body } = {}) {
       ...(token && { Authorization: "Bearer " + token }),
     },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(16000),
+    signal: AbortSignal.timeout?.(16000),
     cache: "no-store",
   });
   const text = await response.text();
@@ -69,7 +79,13 @@ async function request(path, { method = "GET", body } = {}) {
     }
   }
   if (!response.ok) {
-    if (response.status === 401 && token && app.token === token) logout();
+    if (response.status === 401 && token) {
+      if (auth === "account" && app.accountToken === token) logout();
+      else if (auth === "game" && app.token === token) {
+        leaveCharacter();
+        session.characters().catch((error) => toast(error.message));
+      }
+    }
     const error = new Error(
       data?.code ||
         data?.error ||
@@ -82,12 +98,14 @@ async function request(path, { method = "GET", body } = {}) {
   return data;
 }
 
-async function registeredCommand(scope, url, payload) {
+async function registeredCommand(scope, url, payload, auth = "game") {
   const key =
     "ancient-command:" +
-    app.owner +
+    (auth === "account" ? app.accountLogin : app.owner) +
     ":" +
     scope +
+    ":" +
+    url +
     ":" +
     JSON.stringify(payload);
   const id = sessionStorage.getItem(key) ?? commandId();
@@ -95,6 +113,7 @@ async function registeredCommand(scope, url, payload) {
   try {
     const data = await request(url, {
       method: "POST",
+      auth,
       body: { ...payload, commandId: id },
     });
     sessionStorage.removeItem(key);
@@ -129,7 +148,7 @@ async function refresh() {
       request("heroes/my"),
       request("squads/my"),
       app.heroCatalog || request("heroes/catalog"),
-      player.cityId ? request("estate/my") : null,
+      player.cityId ? loadEstate() : null,
       player.cityId && (app.estateCatalog || request("estate/catalog")),
     ]);
   if (app.owner !== owner || !app.token) return;
@@ -161,6 +180,20 @@ async function refresh() {
   }
 }
 
+async function loadEstate() {
+  try {
+    return await request("estate/my");
+  } catch (error) {
+    if (error.status !== 404 || !app.token) throw error;
+    try {
+      await registeredCommand("estate-provision", "estate/provision", {});
+    } catch (failure) {
+      if (failure.message !== "ALREADY_CLAIMED") throw failure;
+    }
+    return request("estate/my");
+  }
+}
+
 async function open(
   tab,
   { keepPanel = false, reload = true, keepScroll = false } = {},
@@ -178,6 +211,8 @@ async function open(
   }
   if (reload) await refresh();
   if (version !== app.version || !app.token) return;
+  if (tab === "estate" && !app.player.cityId)
+    return open("map", { reload: false });
   updateNav();
   const root = el("section", null, "scene-body");
   const tick = await scenes[tab](app, root);
@@ -188,8 +223,16 @@ async function open(
 }
 
 function updateNav() {
-  for (const button of $("#nav").querySelectorAll("button")) {
-    const active = button.dataset.tab === app.tab;
+  for (const button of $("#game").querySelectorAll("[data-tab]")) {
+    const visibleTab =
+      app.tab === "battle"
+        ? app.battleFrom === "marches"
+          ? "map"
+          : "campaign"
+        : app.tab === "atlas" || app.tab === "marches"
+          ? "map"
+          : app.tab;
+    const active = button.dataset.tab === visibleTab;
     button.disabled =
       !!app.player && !app.player.cityId && button.dataset.tab !== "map";
     if (active) button.setAttribute("aria-current", "page");
@@ -229,13 +272,13 @@ drawer.addEventListener("click", (event) => {
   }
 });
 
-function logout() {
+function leaveCharacter() {
   sessionStorage.removeItem("ancient-token");
   sessionStorage.removeItem("ancient-owner");
   Object.assign(app, {
     token: null,
     owner: null,
-    tab: "map",
+    tab: "estate",
     player: null,
     continentId: null,
     estate: null,
@@ -245,6 +288,16 @@ function logout() {
     roomPanel: null,
     operationPanel: null,
     battleId: null,
+    battleFrom: null,
+    replayRequested: null,
+    worldCityId: null,
+    worldCamera: null,
+    atlasContinentId: null,
+    guildPage: null,
+    guildFilter: null,
+    campaignChapter: null,
+    marketCategory: null,
+    stashCategory: null,
     tick: null,
   });
   app.version++;
@@ -252,56 +305,51 @@ function logout() {
   closePanel();
   scene.replaceChildren();
   $("#game").hidden = true;
-  $("#login").hidden = false;
 }
-$("#logout").onclick = logout;
-$("#nav").addEventListener("click", (event) => {
-  const button = event.target.closest("[data-tab]");
-  if (button) {
-    if (button.dataset.tab === "battle" && app.tab !== "battle")
-      app.battleId = null;
+
+function logout() {
+  sessionStorage.removeItem("ancient-account");
+  app.accountToken = null;
+  app.accountLogin = "";
+  leaveCharacter();
+  session.credentials();
+}
+
+$("#profile-menu").onclick = () =>
+  showPanel(app.player?.username || "Персонаж", (menu) => {
+    action(
+      menu,
+      "Персонажи",
+      () => {
+        if (app.accountToken) return session.characters();
+        logout();
+        toast("Войдите снова, чтобы выбрать персонажа.");
+      },
+      { className: "gold" },
+    );
+    action(menu, "Выйти", logout);
+  });
+
+$("#game").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-tab]");
+  if (button && !button.disabled)
     open(button.dataset.tab).catch((error) => toast(error.message));
-  }
 });
 
-async function start() {
+async function enter(selected) {
+  app.token = selected.token;
+  app.owner = selected.playerId;
+  sessionStorage.setItem("ancient-token", app.token);
+  sessionStorage.setItem("ancient-owner", app.owner);
+  closePanel();
   $("#login").hidden = true;
   $("#game").hidden = false;
   try {
-    await open("map");
+    await open("estate");
   } catch (error) {
     toast(error.message);
   }
 }
-
-$("#auth").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const submitter =
-    event.submitter ?? form.querySelector('button[value="login"]');
-  const formData = new FormData(form);
-  const buttons = [...form.querySelectorAll("button")];
-  buttons.forEach((button) => (button.disabled = true));
-  try {
-    const session = await request("auth/" + submitter.value, {
-      method: "POST",
-      body: {
-        username: formData.get("username"),
-        password: formData.get("password"),
-      },
-    });
-    app.token = session.token;
-    app.owner = session.playerId;
-    sessionStorage.setItem("ancient-token", app.token);
-    sessionStorage.setItem("ancient-owner", app.owner);
-    form.reset();
-    await start();
-  } catch (error) {
-    toast(error.message);
-  } finally {
-    buttons.forEach((button) => (button.disabled = false));
-  }
-});
 
 let polling = false;
 setInterval(async () => {
@@ -317,7 +365,10 @@ setInterval(async () => {
     polling = false;
   }
 }, 1000);
-if (app.token) start();
+if (app.token) enter({ token: app.token, playerId: app.owner });
+else if (app.accountToken)
+  session.characters().catch((error) => toast(error.message));
+else session.credentials();
 
 const marchNames = {
   camp: "Лагерь",
@@ -380,6 +431,7 @@ async function marches(game, root) {
           "Смотреть бой",
           async () => {
             game.battleId = march.battleId;
+            game.battleFrom = "marches";
             await open("battle");
           },
           { className: "gold" },
@@ -397,104 +449,4 @@ async function marches(game, root) {
     nextPoll = Date.now() + 2500;
     return update();
   };
-}
-
-async function guild(game, root) {
-  heading(root, "Гильдия");
-  const list = el("div", null, "journal");
-  root.append(list);
-  const own = game.estate?.guild;
-  const renew = async (commandName, target = "", value = "") => {
-    await command(commandName, target, value);
-    await open("guild", { keepScroll: true });
-  };
-  if (!own) {
-    const input = el("input");
-    input.placeholder = "Название гильдии";
-    input.maxLength = 40;
-    input.setAttribute("aria-label", "Название гильдии");
-    const create = block(
-      list,
-      "Основать гильдию",
-      "Требуется дом гильдии · " +
-        count(game.estateCatalog.provisional.guildCreationPlatinum) +
-        " платины",
-    );
-    create.append(input);
-    action(create, "Создать", () => renew("guild-create", "", input.value), {
-      className: "gold",
-    });
-    for (const item of await request("guilds")) {
-      const entry = block(list, item.name, "Участники " + item.members);
-      action(entry, "Вступить", () => renew("guild-join", item.id));
-    }
-    return;
-  }
-  const info = await request("guilds/my");
-  const role = { leader: "Лидер", officer: "Офицер", member: "Участник" }[
-    info.role
-  ];
-  heading(list, own.name, role + " · " + info.members.length + " в гильдии");
-  for (const help of info.helpRequests.filter(
-    (entry) => entry.ownerId !== game.owner,
-  )) {
-    const entry = block(
-      list,
-      "Помощь со стройкой или производством",
-      names[help.kind],
-    );
-    action(entry, "Помочь", async () => {
-      await request("guilds/help/" + help.id, { method: "POST" });
-      toast("Помощь засчитана");
-      await open("guild", { keepScroll: true });
-    });
-  }
-  const states = info.research?.progress || [];
-  const activeId = info.research?.activeNodeId;
-  heading(list, "Исследования");
-  for (const research of game.estateCatalog.extras.research) {
-    const state = states.find((item) => item.nodeId === research.id);
-    const level = state?.level || 0;
-    const active = activeId === research.id;
-    const entry = block(
-      list,
-      research.name || research.id,
-      "Уровень " + level + " / 5",
-    );
-    if (active)
-      entry.append(
-        el(
-          "p",
-          (state?.points || 0) +
-            " / " +
-            research.pointsPerLevel[level] +
-            " очков",
-          "accent",
-        ),
-      );
-    if (!research.enabled) {
-      entry.append(el("p", "Пока закрыто", "muted"));
-      continue;
-    }
-    if (active) {
-      const row = el("div", null, "actions");
-      entry.append(row);
-      action(
-        row,
-        "Взнос · 250 платины",
-        () => renew("research-contribute", research.id, "platinum"),
-        { className: "gold" },
-      );
-      action(row, "Взнос · 10 златников", () =>
-        renew("research-contribute", research.id, "donation"),
-      );
-    } else if (info.role !== "member" && level < 5) {
-      const prerequisite =
-        research.predecessorId &&
-        states.find((item) => item.nodeId === research.predecessorId);
-      action(entry, "Изучать", () => renew("research-select", research.id), {
-        disabled: !!research.predecessorId && (prerequisite?.level || 0) < 3,
-      });
-    }
-  }
 }

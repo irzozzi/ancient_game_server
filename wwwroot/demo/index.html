@@ -7,34 +7,11 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>Древние</title>
-    <link rel="stylesheet" href="demo.css?v=6" />
+    <link rel="stylesheet" href="demo.css?v=7" />
+    <link rel="stylesheet" href="adventure.css?v=7" />
   </head>
   <body>
-    <section id="login" class="login">
-      <form id="auth" class="ornate-panel">
-        <h1>Древние</h1>
-        <label
-          >Имя игрока<input
-            name="username"
-            minlength="3"
-            maxlength="20"
-            autocomplete="username"
-            required
-        /></label>
-        <label
-          >Пароль<input
-            name="password"
-            type="password"
-            minlength="6"
-            autocomplete="current-password"
-            required
-        /></label>
-        <div class="actions">
-          <button name="mode" value="login" class="gold">Войти</button>
-          <button name="mode" value="register">Создать игрока</button>
-        </div>
-      </form>
-    </section>
+    <section id="login" class="login" aria-label="Аккаунт"></section>
     <div id="game" hidden>
       <header class="hud">
         <div class="identity">
@@ -44,14 +21,24 @@
           </div>
         </div>
         <ul id="wallet" aria-label="Ресурсы"></ul>
-        <button
-          id="logout"
-          type="button"
-          aria-label="Выйти из игры"
-          title="Выйти из игры"
-        >
-          Выйти
-        </button>
+        <div class="hud-controls">
+          <button
+            type="button"
+            data-tab="stash"
+            aria-label="Схрон"
+            title="Схрон"
+          >
+            <span class="game-icon icon-chest" aria-hidden="true"></span>
+          </button>
+          <button
+            type="button"
+            id="profile-menu"
+            aria-label="Меню персонажа"
+            title="Меню персонажа"
+          >
+            ☰
+          </button>
+        </div>
       </header>
       <main id="scene" data-screen="map" aria-label="Игровая сцена"></main>
       <nav id="nav" aria-label="Разделы игры">
@@ -70,26 +57,26 @@
             ><img src="assets/22c9b.png" alt="" /></span
           >Герои
         </button>
-        <button data-tab="marches">
-          <span class="nav-icon passage"
-            ><img src="assets/1cefa.png" alt="" /></span
-          >Походы
+        <button data-tab="market">
+          <span class="nav-icon game-icon icon-shop" aria-hidden="true"></span
+          >Магазин
         </button>
         <button data-tab="guild">
           <span class="nav-icon framed"
             ><img src="assets/c5e48.png" alt="" /></span
           >Гильдия
         </button>
-        <button data-tab="battle">
-          <span class="nav-icon battle-symbol" aria-hidden="true">⚔</span>Бой
+        <button data-tab="campaign">
+          <span class="nav-icon game-icon icon-flag" aria-hidden="true"></span
+          >Кампания
         </button>
       </nav>
-      <dialog id="drawer" aria-labelledby="drawer-title">
-        <div id="drawer-content"></div>
-      </dialog>
       <output id="connection" role="status" hidden></output>
     </div>
+    <dialog id="drawer" aria-labelledby="drawer-title">
+      <div id="drawer-content"></div>
+    </dialog>
     <div id="toast" role="alert" hidden></div>
-    <script type="module" src="demo.js?v=6"></script>
+    <script type="module" src="demo.js?v=7"></script>
   </body>
 </html>

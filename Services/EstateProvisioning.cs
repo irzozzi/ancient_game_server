@@ -103,7 +103,8 @@ namespace AncientServer.Services
             if (prior is not null)
                 return FromReceipt(prior, fingerprint);
 
-            await using var tx = await db.Database.BeginTransactionAsync(ct);
+            await using var tx = db.Database.CurrentTransaction is null
+                ? await db.Database.BeginTransactionAsync(ct) : null;
 
             // Канонический порядок §10.1: сначала игрок. Блокировка сериализует выдачу
             // одному владельцу между процессами, поэтому два разных commandId не создадут
@@ -197,9 +198,9 @@ namespace AncientServer.Services
                 // Один SaveChanges: поместье, комната, слот, отряд, баланс и квитанция
                 // фиксируются вместе (§7). Любая ошибка откатывает всё.
                 await db.SaveChangesAsync(ct);
-                await tx.CommitAsync(ct);
+                if (tx is not null) await tx.CommitAsync(ct);
             }
-            catch (DbUpdateException error)
+            catch (DbUpdateException error) when (tx is not null)
             {
                 await tx.RollbackAsync(CancellationToken.None);
                 db.ChangeTracker.Clear();

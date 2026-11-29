@@ -2,7 +2,7 @@ using System.Text.Json;
 namespace AncientServer.Services;
 
 // Incomplete game-design values are isolated from workbook-derived catalogs.
-internal sealed record CompletionBalanceDocument(string Version, int SummonPlatinum, int DuplicateFragments,
+internal sealed record CompletionBalanceDocument(string Version, int DuplicateFragments,
     int StarFragmentsPerCurrentStar, int MarchCarry, int GatherUnitsPerSecond, int GuildHelpSeconds, int GuildHelpLimit,
     int BadgePlatinum, decimal MarchUnitsPerSecond, int ShardTierLevelStep, decimal SkillDamageMultiplier,
     decimal NpcAttackPerLevel, decimal NpcHealthPerLevel, decimal NpcDefensePerLevel, decimal NpcAttackSpeed, decimal NpcDungeonMultiplier,
@@ -16,7 +16,7 @@ internal static class CompletionBalance
     {
         using var stream = typeof(CompletionBalance).Assembly.GetManifestResourceStream("AncientServer.Content.completion-provisional.v1.json")!;
         var data = JsonSerializer.Deserialize<CompletionBalanceDocument>(stream, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
-        if (data.SummonPlatinum < 1 || data.DuplicateFragments < 1 || data.StarFragmentsPerCurrentStar < 1 ||
+        if (data.DuplicateFragments < 1 || data.StarFragmentsPerCurrentStar < 1 ||
             data.MarchCarry < 1 || data.GatherUnitsPerSecond < 1 || data.GuildHelpSeconds < 1 || data.GuildHelpLimit < 1 || data.BadgePlatinum < 1 || data.MarchUnitsPerSecond <= 0 || data.ShardTierLevelStep < 1 ||
             data.SkillDamageMultiplier <= 0 || data.NpcAttackPerLevel < 0 || data.NpcHealthPerLevel <= 0 || data.NpcDefensePerLevel < 0 ||
             data.NpcAttackSpeed < 0 || data.NpcDungeonMultiplier <= 0 || data.ForgePlatinumPerLevel < 0 || data.ForgeSpiritPerLevel < 0 ||

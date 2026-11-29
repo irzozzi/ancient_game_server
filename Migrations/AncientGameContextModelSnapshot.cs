@@ -107,7 +107,7 @@ namespace AncientServer.Migrations
 
                     b.ToTable("Battles", null, t =>
                         {
-                            t.HasCheckConstraint("CK_Battles_State", "\"Kind\" IN ('camp','dungeon','city') AND \"ReadyAtUtc\" >= \"StartedAtUtc\" AND ((\"Active\" AND \"FinishedAtUtc\" IS NULL AND \"FinalResultJson\" IS NULL AND NOT \"Cancelled\") OR (NOT \"Active\" AND \"FinishedAtUtc\" IS NOT NULL AND \"FinalResultJson\" IS NOT NULL))");
+                            t.HasCheckConstraint("CK_Battles_State", "\"Kind\" IN ('camp','dungeon','city','campaign') AND \"ReadyAtUtc\" >= \"StartedAtUtc\" AND ((\"Active\" AND \"FinishedAtUtc\" IS NULL AND \"FinalResultJson\" IS NULL AND NOT \"Cancelled\") OR (NOT \"Active\" AND \"FinishedAtUtc\" IS NOT NULL AND \"FinalResultJson\" IS NOT NULL))");
                         });
                 });
 
@@ -131,6 +131,28 @@ namespace AncientServer.Migrations
                     b.HasIndex("OwnerId");
 
                     b.ToTable("BattleReservation");
+                });
+
+            modelBuilder.Entity("AncientServer.Models.CampaignClear", b =>
+                {
+                    b.Property<string>("PlayerId")
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("StageId")
+                        .HasMaxLength(24)
+                        .HasColumnType("character varying(24)");
+
+                    b.Property<string>("BattleId")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTime>("ClearedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("PlayerId", "StageId");
+
+                    b.ToTable("CampaignClears", (string)null);
                 });
 
             modelBuilder.Entity("AncientServer.Models.City", b =>
@@ -583,11 +605,44 @@ namespace AncientServer.Migrations
                         });
                 });
 
+            modelBuilder.Entity("AncientServer.Models.GameAccount", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("Login")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("LoginKey")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LoginKey")
+                        .IsUnique();
+
+                    b.ToTable("GameAccounts", (string)null);
+                });
+
             modelBuilder.Entity("AncientServer.Models.Guild", b =>
                 {
                     b.Property<string>("Id")
                         .HasMaxLength(32)
                         .HasColumnType("character varying(32)");
+
+                    b.Property<string>("Announcement")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("timestamp with time zone");
@@ -606,6 +661,38 @@ namespace AncientServer.Migrations
                     b.ToTable("Guilds", (string)null);
                 });
 
+            modelBuilder.Entity("AncientServer.Models.GuildEvent", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("GuildId")
+                        .IsRequired()
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTime>("OccurredAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(350)
+                        .HasColumnType("character varying(350)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GuildId", "OccurredAtUtc");
+
+                    b.ToTable("GuildEvents", (string)null);
+                });
+
             modelBuilder.Entity("AncientServer.Models.GuildMembership", b =>
                 {
                     b.Property<string>("PlayerId")
@@ -614,6 +701,9 @@ namespace AncientServer.Migrations
                     b.Property<string>("GuildId")
                         .IsRequired()
                         .HasColumnType("character varying(32)");
+
+                    b.Property<DateTime?>("JoinedAtUtc")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Role")
                         .IsRequired()
@@ -749,6 +839,9 @@ namespace AncientServer.Migrations
                         .HasMaxLength(32)
                         .HasColumnType("character varying(32)");
 
+                    b.Property<string>("AccountId")
+                        .HasColumnType("character varying(32)");
+
                     b.Property<string>("AvatarUrl")
                         .IsRequired()
                         .HasMaxLength(500)
@@ -762,6 +855,10 @@ namespace AncientServer.Migrations
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreationCommand")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
 
                     b.Property<float>("CurrentX")
                         .HasColumnType("real");
@@ -860,6 +957,9 @@ namespace AncientServer.Migrations
                         .HasFilter("\"Email\" IS NOT NULL");
 
                     b.HasIndex("Username")
+                        .IsUnique();
+
+                    b.HasIndex("AccountId", "CreationCommand")
                         .IsUnique();
 
                     b.ToTable("Players", null, t =>
@@ -1231,6 +1331,15 @@ namespace AncientServer.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("AncientServer.Models.CampaignClear", b =>
+                {
+                    b.HasOne("AncientServer.Models.Player", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("AncientServer.Models.City", b =>
                 {
                     b.HasOne("AncientServer.Models.Continent", null)
@@ -1356,6 +1465,15 @@ namespace AncientServer.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("AncientServer.Models.GuildEvent", b =>
+                {
+                    b.HasOne("AncientServer.Models.Guild", null)
+                        .WithMany()
+                        .HasForeignKey("GuildId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("AncientServer.Models.GuildMembership", b =>
                 {
                     b.HasOne("AncientServer.Models.Guild", null)
@@ -1393,6 +1511,14 @@ namespace AncientServer.Migrations
                         .HasForeignKey("SquadId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("AncientServer.Models.Player", b =>
+                {
+                    b.HasOne("AncientServer.Models.GameAccount", null)
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("AncientServer.Models.PlayerHero", b =>

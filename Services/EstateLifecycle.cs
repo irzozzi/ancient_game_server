@@ -6,10 +6,8 @@ namespace AncientServer.Services;
 
 internal static partial class EstateCommands
 {
-    private static readonly IReadOnlyDictionary<string, (int Seconds, int Coins)> Boosters =
-        new Dictionary<string, (int, int)> { ["1m"] = (60, 5), ["5m"] = (300, 10), ["15m"] = (900, 25),
-            ["30m"] = (1800, 40), ["1h"] = (3600, 75), ["2h"] = (7200, 120), ["8h"] = (28800, 400),
-            ["1d"] = (86400, 1200), ["3d"] = (259200, 3600), ["7d"] = (604800, 7000) };
+    private static readonly IReadOnlyDictionary<string, BoosterOffer> Boosters =
+        AdventureContent.Data.Boosters.ToDictionary(booster => booster.Id, StringComparer.Ordinal);
 
     private static async Task MaterializeAsync(AncientGameContext db, Player player, Estate estate, DateTime now, CancellationToken ct)
     {
@@ -106,11 +104,11 @@ internal static partial class EstateCommands
     private static async Task<object> BuyBoosterAsync(AncientGameContext db, Player player, string duration, CancellationToken ct)
     {
         Require(Boosters.TryGetValue(duration, out var definition), "INVALID_BOOSTER");
-        Require(player.DonationCoins >= definition.Coins, "INSUFFICIENT_RESOURCES");
+        Require(player.DonationCoins >= definition!.Donation, "INSUFFICIENT_RESOURCES");
         var inventory = await InventoryAsync(db, player.Id, "booster-" + duration, ct);
-        player.DonationCoins -= definition.Coins;
+        player.DonationCoins -= definition!.Donation;
         inventory.Amount = checked(inventory.Amount + 1);
-        return new { inventory.Item, inventory.Amount, paidCoins = definition.Coins };
+        return new { inventory.Item, inventory.Amount, paidCoins = definition!.Donation };
     }
 
     private static async Task<object> BoostAsync(AncientGameContext db, Player player, Estate estate, EstateCommand request, DateTime now, CancellationToken ct)
@@ -123,7 +121,7 @@ internal static partial class EstateCommands
         Require(inventory.Amount > 0, "ITEM_REQUIRED");
         inventory.Amount--;
         var remaining = operation.ReadyAtUtc - now;
-        operation.ReadyAtUtc = remaining.TotalSeconds <= definition.Seconds ? now : operation.ReadyAtUtc.AddSeconds(-definition.Seconds);
+        operation.ReadyAtUtc = remaining.TotalSeconds <= definition!.Seconds ? now : operation.ReadyAtUtc.AddSeconds(-definition!.Seconds);
         await MaterializeAsync(db, player, estate, now, ct);
         return View(operation);
     }

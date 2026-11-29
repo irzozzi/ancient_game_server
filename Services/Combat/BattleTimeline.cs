@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 namespace AncientServer.Services.Combat;
 
 internal sealed record TimelineFighter(CombatSide Side, int Position, string FighterId, string Name,
-    string? TemplateId, decimal Health, decimal MaxHealth, int Wave);
+    string? TemplateId, decimal Health, decimal MaxHealth, int Wave, string? HeroClass);
 internal sealed record BattleTimeline(string Id, DateTime ServerTimeUtc, decimal ElapsedSeconds, decimal DurationSeconds,
     bool Complete, int Cursor, IReadOnlyList<TimelineFighter> Fighters, IReadOnlyList<CombatEvent> Events);
 internal sealed record TimelineReply(string Code, BattleTimeline? Data = null);
@@ -32,8 +32,11 @@ internal static class BattleTimelineReader
         {
             var hero = heroes.SingleOrDefault(x => x.Id == f.FighterId);
             var template = hero is null ? null : HeroContent.Find(hero.TemplateId, hero.TemplateVersion);
-            return new TimelineFighter(f.Side, f.Position, f.FighterId, template?.Name ?? $"Страж {f.Position}", template?.Id,
-                f.Stats.CurrentHealth, f.Stats.MaxHealth, f.Wave);
+            var heroClass = template?.HeroClass;
+            if (f.OwnerId is null && battle.Kind == "campaign")
+                heroClass = CampaignCombatProfile.ClassName(f.FighterId, f.Position);
+            return new TimelineFighter(f.Side, f.Position, f.FighterId, template?.Name ?? $"{heroClass ?? "Страж"} {f.Position}", template?.Id,
+                f.Stats.CurrentHealth, f.Stats.MaxHealth, f.Wave, heroClass);
         }).ToArray();
         // Deliberately exclude seed, future events, planned outcome and final states.
         return new("OK", new(battle.Id, now, elapsed, result.DurationSeconds, !battle.Active, due.Length, views, due.Skip(start).ToArray()));

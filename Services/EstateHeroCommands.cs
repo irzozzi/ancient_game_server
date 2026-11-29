@@ -52,34 +52,11 @@ internal static partial class EstateCommands
             }
             db.CommandReceipts.Add(new() { OwnerId = player.Id, Scope = "hero.starter.v1",
                 CommandId = "once", Fingerprint = new string('0', 64), ResponseJson = Serialize(granted), CreatedAtUtc = now });
-            return new { heroIds = granted, provisional = "hero-acquisition.v1" };
+            var starterBook = await InventoryAsync(db, player.Id, "summon-book:ordinary", ct);
+            starterBook.Amount = RewardBalance.Add(starterBook.Amount, 1);
+            return new { heroIds = granted, ordinaryBooks = 1 };
         }
-        if (action == "hero-summon")
-        {
-            Require(request.TargetId == "" && request.Value == "", "INVALID_REQUEST");
-            Require(player.Platinum >= CompletionBalance.Data.SummonPlatinum, "INSUFFICIENT_RESOURCES");
-            bool secondSeason = await db.Continents.AnyAsync(x => x.IsCentral && x.IsAvailable, ct);
-            var templates = HeroContent.Templates.Where(x => x.Season <= (secondSeason ? 2 : 1)).OrderBy(x => x.Id, StringComparer.Ordinal).ToArray();
-            Require(templates.Length > 0, "CONTENT_UNAVAILABLE");
-            // Temporary equal chance per template. Selected only by the server and saved in
-            // the command receipt; a retry never rolls or charges a second time.
-            var template = templates[System.Security.Cryptography.RandomNumberGenerator.GetInt32(templates.Length)];
-            var hero = await db.PlayerHeroes.SingleOrDefaultAsync(x => x.PlayerId == player.Id && x.TemplateId == template.Id, ct);
-            bool duplicate = hero is not null;
-            if (hero is null)
-                hero = PlayerHeroOwnership.Create(db, player.Id, template.Id, template.Version, template.Rarity, now).Hero!;
-            else
-            {
-                var fragments = await db.PlayerHeroFragments.SingleOrDefaultAsync(x => x.HeroId == hero.Id, ct);
-                if (fragments is null) db.PlayerHeroFragments.Add(new() { HeroId = hero.Id, Amount = CompletionBalance.Data.DuplicateFragments });
-                else fragments.Amount = checked(fragments.Amount + CompletionBalance.Data.DuplicateFragments);
-            }
-            Require(hero is not null, "CONTENT_UNAVAILABLE");
-            player.Platinum -= CompletionBalance.Data.SummonPlatinum;
-            return new { heroId = hero!.Id, templateId = template.Id, duplicate,
-                fragments = duplicate ? CompletionBalance.Data.DuplicateFragments : 0,
-                paidPlatinum = CompletionBalance.Data.SummonPlatinum, provisional = CompletionBalance.Data.Version };
-        }
+        if (action == "hero-summon") return await SummonAsync(db, player, request, now, ct);
         var owned = await db.PlayerHeroes.SingleOrDefaultAsync(x => x.Id == request.TargetId && x.PlayerId == player.Id, ct);
         Require(owned is not null, "NOT_FOUND");
         Require(owned!.Stars < PlayerHero.MaxStars, "MAX_STARS_REACHED");

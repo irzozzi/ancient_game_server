@@ -11,8 +11,8 @@ internal sealed record FighterSnapshot(CombatSide Side, int Position, string Fig
     public static FighterSnapshot Of(CombatFighter f) => new(f.Side, f.Position, f.FighterId, f.Stats, f.DamageType);
     public CombatFighter Fighter() => new(Side, Position, FighterId, Stats, DamageType);
 }
-internal sealed record BattleSnapshot(FighterSnapshot[] Attackers, FighterSnapshot[] Defenders, int WinTestTokens, int Platinum = 0, int Spirit = 0, int Experience = 0, string? CaptureGuildId = null);
-internal sealed record BattleReward(int Platinum, int Spirit, int Experience);
+internal sealed record BattleSnapshot(FighterSnapshot[] Attackers, FighterSnapshot[] Defenders, int WinTestTokens, int Platinum = 0, int Spirit = 0, int Experience = 0, string? CaptureGuildId = null, int Badges = 0);
+internal sealed record BattleReward(int Platinum, int Spirit, int Experience, int Badges);
 internal sealed record BattleView(string Id, string Kind, string TargetId, string SquadId, string ProfileId,
     bool IsTest, bool Active, bool Cancelled, DateTime StartedAtUtc, DateTime ReadyAtUtc, DateTime? FinishedAtUtc,
     CombatResult? Result, int AwardedTestTokens, BattleReward? Reward = null);
@@ -29,14 +29,20 @@ internal static class BattleSession
     public static async Task<BattleReply> StartAsync(AncientGameContext db, string owner, string kind,
         string targetId, string squadId, string commandId, TimeProvider clock, CancellationToken ct = default, string? marchId = null, bool worldProfile = false)
     {
-        if (kind is not ("camp" or "dungeon" or "city") || !Valid(targetId) || !Valid(squadId) || !Valid(commandId))
+        if (kind is not ("camp" or "dungeon" or "city" or "campaign") || !Valid(targetId) || !Valid(squadId) || !Valid(commandId))
             return BattleReply.Error("INVALID_REQUEST");
+        int stageIndex = kind == "campaign" ? Array.FindIndex(AdventureContent.Data.Stages, x => x.Id == targetId) : -1;
+        var stage = stageIndex < 0 ? null : AdventureContent.Data.Stages[stageIndex];
+        if (kind == "campaign" && stage is null) return BattleReply.Error("NOT_FOUND");
+        worldProfile |= stage is not null;
         // Replay uses the recorded city even if the player has since moved or the world changed.
         var prior = await db.Set<Battle>().AsNoTracking().SingleOrDefaultAsync(b => b.PlayerId == owner && b.CommandId == commandId, ct);
         int? cityId = prior?.CityId ?? (kind == "city" ? (int.TryParse(targetId, out var captureCityId) ? captureCityId : null) : kind == "camp"
             ? await MobAttackLock.FindCityIdByMobAsync(db, targetId)
-            : await DungeonCooldown.FindCityIdByDungeonAsync(db, targetId));
-        if (cityId is null) return BattleReply.Error("NOT_FOUND");
+            : kind == "campaign"
+                ? await db.Players.AsNoTracking().Where(x => x.Id == owner).Select(x => (int?)x.CityId).SingleOrDefaultAsync(ct)
+                : await DungeonCooldown.FindCityIdByDungeonAsync(db, targetId));
+        if (cityId is null or <= 0) return BattleReply.Error("NOT_FOUND");
         await using var tx = await db.Database.BeginTransactionAsync(ct);
         await GatheringLock.LockCityAsync(db, cityId.Value);
         var garrisonHint = kind == "city" ? await db.Set<CityGarrison>().AsNoTracking().SingleOrDefaultAsync(x => x.CityId == cityId, ct) : null;
@@ -63,6 +69,16 @@ internal static class BattleSession
             return BattleReply.Error("PLAYER_BUSY");
         if (!await db.Squads.AnyAsync(s => s.Id == squadId && s.PlayerId == owner, ct)) return BattleReply.Error("NOT_FOUND");
         if (await db.Set<Battle>().AnyAsync(b => b.Active && b.PlayerId == owner && b.SquadId == squadId, ct)) return BattleReply.Error("PLAYER_BUSY");
+        bool firstClear = false;
+        if (stage is not null)
+        {
+            var stages = db.Set<CampaignClear>().AsNoTracking().Where(x => x.PlayerId == owner);
+            if (stageIndex > 0 && !await stages.AnyAsync(x => x.StageId == AdventureContent.Data.Stages[stageIndex - 1].Id, ct))
+                return BattleReply.Error("STAGE_LOCKED");
+            if (await db.Set<Battle>().AnyAsync(b => b.Active && b.PlayerId == owner && b.Kind == "campaign", ct))
+                return BattleReply.Error("CAMPAIGN_ACTIVE");
+            firstClear = !await stages.AnyAsync(x => x.StageId == targetId, ct);
+        }
         var now = clock.GetUtcNow().UtcDateTime;
         var continent = await db.Continents.AsNoTracking().SingleOrDefaultAsync(x => x.Id == city.ContinentId, ct);
         if (continent is null || !WorldAccess.CanEnter(continent, player.Level)) return BattleReply.Error("CONTINENT_LOCKED");
@@ -85,7 +101,7 @@ internal static class BattleSession
             if (await db.Set<Battle>().AnyAsync(b => b.Active && b.Kind == "camp" && b.TargetId == targetId, ct))
                 return BattleReply.Error("TARGET_BUSY");
         }
-        else
+        else if (kind == "dungeon")
         {
             var dungeon = city.Dungeons.SingleOrDefault(d => d.Id == targetId);
             if (dungeon is null) return BattleReply.Error("NOT_FOUND");
@@ -115,8 +131,11 @@ internal static class BattleSession
                 var home = await db.Cities.AsNoTracking().SingleOrDefaultAsync(x => x.Id == player.CityId, ct);
                 full = await HeroEquipmentBonuses.ApplyAsync(db, owner, hero.Id, full, ct);
                 full = CityHeroBonuses.Apply(full, template, home?.Buff);
-                var energyBonus = await EstateCommands.ResearchBonusAsync(db, owner, kind == "camp" ? "camp-energy-rate" : "dungeon-energy-rate", ct);
-                full = full with { EnergyRegen = full.EnergyRegen * (1 + energyBonus) };
+                if (kind is "camp" or "dungeon")
+                {
+                    var energyBonus = await EstateCommands.ResearchBonusAsync(db, owner, kind == "camp" ? "camp-energy-rate" : "dungeon-energy-rate", ct);
+                    full = full with { EnergyRegen = full.EnergyRegen * (1 + energyBonus) };
+                }
             }
             var health = await db.Set<HeroCombatHealth>().AsNoTracking().SingleOrDefaultAsync(h => h.HeroId == hero.Id, ct);
             decimal hp = health is null ? full.Health : full.Health * (health.Health / health.MaxHealthAtSave);
@@ -124,8 +143,14 @@ internal static class BattleSession
             attackers.Add(new(CombatSide.Attacker, member.Position, hero.Id, CombatantStats.FromHero(full, hp), DevCombatProfile.AttackType(heroClass)));
         }
         worldProfile |= marchId is not null;
-        int targetLevel = kind == "city" ? city.Level : kind == "camp" ? city.MobCamps.Single(x => x.Id == targetId).Level : city.Dungeons.Single(x => x.Id == targetId).Level;
-        var defenders = worldProfile ? WorldCombatProfile.Defenders(targetLevel, kind is "dungeon" or "city") : DevCombatProfile.Defenders();
+        int targetLevel = kind switch
+        {
+            "camp" => city.MobCamps.Single(x => x.Id == targetId).Level,
+            "dungeon" => city.Dungeons.Single(x => x.Id == targetId).Level,
+            _ => city.Level
+        };
+        var defenders = stage is not null ? CampaignCombatProfile.Defenders(stage)
+            : worldProfile ? WorldCombatProfile.Defenders(targetLevel, kind is "dungeon" or "city") : DevCombatProfile.Defenders();
         var defendingWaves = new List<CombatFighter[]> { defenders };
         string? defendingOwner = null;
         if (kind == "city" && garrisonHint is not null)
@@ -179,8 +204,10 @@ internal static class BattleSession
         }
         var seed = BitConverter.ToUInt64(RandomNumberGenerator.GetBytes(sizeof(ulong)));
         var rewardRandom = new CombatRandom(seed ^ 0x7A8B991011UL);
-        int platinum = 0, spirit = 0, experience = 0;
-        if (worldProfile && kind != "city")
+        int platinum = 0, spirit = 0, experience = 0, badges = 0;
+        if (stage is not null && firstClear)
+            (platinum, spirit, badges) = (stage.Platinum, stage.Spirit, stage.Badges);
+        else if (worldProfile && kind is "camp" or "dungeon")
         {
             if (kind == "camp")
             {
@@ -203,8 +230,9 @@ internal static class BattleSession
         var battle = new Battle { PlayerId = owner, DefendingPlayerId = defendingOwner, Kind = kind, TargetId = targetId, CityId = city.Id,
             SquadId = squadId, CommandId = commandId, StartedAtUtc = now,
             ReadyAtUtc = now.AddTicks((long)decimal.Ceiling(result.DurationSeconds * TimeSpan.TicksPerSecond)),
-            SnapshotJson = JsonSerializer.Serialize(new BattleSnapshot(attackers.Select(x => FighterSnapshot.Of(x) with { OwnerId = owner }).ToArray(), defendingWaves.SelectMany((wave, index) => wave.Select(x => FighterSnapshot.Of(x) with { OwnerId = defendingOwner, Wave = index + 1 })).ToArray(), worldProfile ? 0 : DevCombatProfile.WinTokens, platinum, spirit, experience, captureGuildId)),
-            PlannedResultJson = JsonSerializer.Serialize(result), ProfileId = worldProfile ? WorldCombatProfile.Id : DevCombatProfile.Id };
+            SnapshotJson = JsonSerializer.Serialize(new BattleSnapshot(attackers.Select(x => FighterSnapshot.Of(x) with { OwnerId = owner }).ToArray(), defendingWaves.SelectMany((wave, index) => wave.Select(x => FighterSnapshot.Of(x) with { OwnerId = defendingOwner, Wave = index + 1 })).ToArray(), worldProfile ? 0 : DevCombatProfile.WinTokens, platinum, spirit, experience, captureGuildId, badges)),
+            PlannedResultJson = JsonSerializer.Serialize(result),
+            ProfileId = stage is not null ? CampaignCombatProfile.Id : worldProfile ? WorldCombatProfile.Id : DevCombatProfile.Id };
         if (march is not null) { march.Status = "battling"; march.BattleId = battle.Id; }
         db.Add(battle);
         foreach (var hero in attackers) db.Add(new BattleReservation { HeroId = hero.FighterId, OwnerId = owner, BattleId = battle.Id });
@@ -248,16 +276,29 @@ internal static class BattleSession
         string? completionCode = null;
         if (!cancelled && result.Outcome == CombatOutcome.AttackerWin)
         {
-            var wallet = await db.Set<CombatTestWallet>().SingleOrDefaultAsync(w => w.PlayerId == owner, ct);
-            if (wallet is null) { wallet = new CombatTestWallet { PlayerId = owner }; db.Add(wallet); }
-            wallet.Tokens = checked(wallet.Tokens + snapshot.WinTestTokens);
-            if (battle.ProfileId == WorldCombatProfile.Id)
+            if (battle.ProfileId == DevCombatProfile.Id)
+            {
+                var wallet = await db.Set<CombatTestWallet>().SingleOrDefaultAsync(w => w.PlayerId == owner, ct);
+                if (wallet is null) { wallet = new CombatTestWallet { PlayerId = owner }; db.Add(wallet); }
+                wallet.Tokens = checked(wallet.Tokens + snapshot.WinTestTokens);
+            }
+            bool firstClear = battle.Kind == "campaign" && !await db.Set<CampaignClear>()
+                .AnyAsync(x => x.PlayerId == owner && x.StageId == battle.TargetId, ct);
+            if (battle.ProfileId == WorldCombatProfile.Id || firstClear)
             {
                 var player = await db.Players.SingleAsync(x => x.Id == owner, ct);
                 player.Platinum = RewardBalance.Add(player.Platinum, snapshot.Platinum);
                 player.SpiritEnergy = RewardBalance.Add(player.SpiritEnergy, snapshot.Spirit);
                 var xp = ExperienceProgression.GrantExperience(player.Level, player.Experience, snapshot.Experience);
-                player.Level = xp.Level; player.Experience = xp.Experience;
+                player.Level = xp.Level;
+                player.Experience = xp.Experience;
+            }
+            if (firstClear)
+            {
+                db.Add(new CampaignClear { PlayerId = owner, StageId = battle.TargetId, BattleId = battle.Id, ClearedAtUtc = now });
+                var advancement = await db.PlayerHeroLevelResources.SingleOrDefaultAsync(x => x.PlayerId == owner, ct);
+                if (advancement is null) { advancement = new() { PlayerId = owner }; db.Add(advancement); }
+                advancement.Badges = RewardBalance.Add(advancement.Badges, snapshot.Badges);
             }
             if (battle.Kind == "city")
             {
@@ -270,6 +311,8 @@ internal static class BattleSession
                     {
                         var city = await db.Cities.SingleAsync(x => x.Id == battle.CityId, ct);
                         city.CastleOwnerGuildId = membership.GuildId;
+                        var name = string.IsNullOrWhiteSpace(city.Name) ? $"Город {city.Id}" : city.Name;
+                        GuildActivity.Log(db, membership.GuildId, "battle", $"Гильдия захватывает «{name}»", now);
                         await db.SaveChangesAsync(ct);
                         await WorldAccess.OpenCentralIfReadyAsync(db, ct);
                         completionCode = "CITY_CAPTURED";
@@ -290,11 +333,23 @@ internal static class BattleSession
                     db.Entry(city).Property(c => c.MobCamps).IsModified = true;
                 }
             }
-            else
+            else if (battle.Kind == "dungeon")
             {
                 // Reserve the date of entry: a battle crossing midnight belongs to its start day.
                 db.DungeonCompletions.Add(new DungeonCompletion { PlayerId = owner, DungeonId = battle.TargetId,
                     CompletedOn = DateOnly.FromDateTime(battle.StartedAtUtc), CompletedAtUtc = now });
+            }
+        }
+        if (!cancelled && battle.ProfileId == WorldCombatProfile.Id && battle.Kind is "camp" or "dungeon")
+        {
+            var member = await db.Set<GuildMembership>().AsNoTracking().SingleOrDefaultAsync(x => x.PlayerId == owner, ct);
+            if (member is not null && battle.StartedAtUtc >= (member.JoinedAtUtc ?? DateTime.UnixEpoch))
+            {
+                await EstateCommands.LockGuildAsync(db, member.GuildId, ct);
+                var name = await db.Players.Where(x => x.Id == owner).Select(x => x.Username).SingleAsync(ct);
+                var location = battle.Kind == "camp" ? "лагере" : "подземелье";
+                var outcome = result.Outcome == CombatOutcome.AttackerWin ? "побеждает" : result.Outcome == CombatOutcome.Draw ? "играет вничью" : "терпит поражение";
+                GuildActivity.Log(db, member.GuildId, "battle", $"{name} {outcome} в {location}", now);
             }
         }
         var journey = await db.Set<March>().SingleOrDefaultAsync(x => x.BattleId == battle.Id && x.OwnerId == owner && x.Active, ct);
@@ -328,10 +383,10 @@ internal static class BattleSession
         return new(b.Id, b.Kind, b.TargetId, b.SquadId, b.ProfileId, b.ProfileId == DevCombatProfile.Id, b.Active, b.Cancelled,
             b.StartedAtUtc, b.ReadyAtUtc, b.FinishedAtUtc, result,
             !b.Active && !b.Cancelled && result?.Outcome == CombatOutcome.AttackerWin ? JsonSerializer.Deserialize<BattleSnapshot>(b.SnapshotJson)!.WinTestTokens : 0,
-            !b.Active && !b.Cancelled && b.ProfileId == WorldCombatProfile.Id && result?.Outcome == CombatOutcome.AttackerWin
+            !b.Active && !b.Cancelled && b.ProfileId is WorldCombatProfile.Id or CampaignCombatProfile.Id && result?.Outcome == CombatOutcome.AttackerWin
                 ? Reward(JsonSerializer.Deserialize<BattleSnapshot>(b.SnapshotJson)!) : null);
     }
-    private static BattleReward Reward(BattleSnapshot snapshot) => new(snapshot.Platinum, snapshot.Spirit, snapshot.Experience);
+    private static BattleReward Reward(BattleSnapshot snapshot) => new(snapshot.Platinum, snapshot.Spirit, snapshot.Experience, snapshot.Badges);
     private static CombatResult CancelAt(BattleSnapshot snapshot, CombatResult planned, TimeSpan elapsed)
     {
         decimal seconds = Math.Max(0m, elapsed.Ticks / (decimal)TimeSpan.TicksPerSecond);

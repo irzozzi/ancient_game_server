@@ -17,7 +17,7 @@ namespace AncientServer.Controllers
     public class GameController : ControllerBase
     {
         private readonly AncientGameContext _context;
-        private static readonly Random _rand = new Random();
+        private static readonly Random _rand = Random.Shared;
 
         private const float CENTER_RADIUS = 0.15f;
         private const float MIN_DISTANCE = 0.1f;
@@ -215,8 +215,11 @@ namespace AncientServer.Controllers
             if (request == null || string.IsNullOrWhiteSpace(request.Username) || request.Username.Length < 3 || request.Username.Length > 20)
                 return BadRequest(new { error = "Имя должно быть 3-20 символов" });
 
-            var existing = await _context.Players.FirstOrDefaultAsync(p => p.Username.ToLower() == request.Username.ToLower());
-            if (existing != null)
+            var key = AccountNames.Key(request.Username);
+            await using var tx = await _context.Database.BeginTransactionAsync();
+            await AccountNames.LockAsync(_context, key);
+            if (await _context.Players.AnyAsync(p => p.Username.ToLower() == key) ||
+                await _context.Set<GameAccount>().AnyAsync(a => a.LoginKey == key))
                 return BadRequest(new { error = "Имя уже занято" });
 
             var player = new Player
@@ -233,6 +236,7 @@ namespace AncientServer.Controllers
 
             _context.Players.Add(player);
             await _context.SaveChangesAsync();
+            await tx.CommitAsync();
 
             return Ok(new { success = true, playerId = player.Id, username = player.Username, message = "Зарегистрирован" });
         }
@@ -274,53 +278,14 @@ namespace AncientServer.Controllers
             if (city.Level != 1) return BadRequest(new { error = "Вы можете заселяться только в город первого уровня (внешний круг)" });
             if (city.Settlements.Count >= City.SettlementCapacity) return BadRequest(new { error = "В этом городе нет свободных мест" });
 
-            float localX, localZ;
-            int attempts = 0;
-            bool found = false;
-            do
-            {
-                localX = (float)_rand.NextDouble();
-                localZ = (float)_rand.NextDouble();
-                attempts++;
-                if (attempts > 1000) break;
-                if (IsTooCloseToCenter(localX, localZ, CENTER_RADIUS)) continue;
-                if (IsOverlappingWithAll(localX, localZ, city, 0.04f)) continue;
-                found = true;
-                break;
-            } while (true);
-
-            if (!found) return BadRequest(new { error = "Не удалось найти свободное место в городе" });
-
-            var settlement = new PlayerSettlement
-            {
-                PlayerId = player.Id,
-                LocalX = localX,
-                LocalZ = localZ,
-                Level = 1
-            };
-            city.Settlements.Add(settlement);
-
-            float worldX = city.CenterX + (localX - 0.5f) * 20f;
-            float worldZ = city.CenterZ + (localZ - 0.5f) * 20f;
-
             int? oldContinentId = player.ContinentId;
-            player.CityId = city.Id;
-            player.SettlementLocalX = localX;
-            player.SettlementLocalZ = localZ;
-            player.ContinentId = continent.Id;
-            player.SpawnX = worldX;
-            player.SpawnZ = worldZ;
-            player.CurrentX = worldX;
-            player.CurrentZ = worldZ;
-            player.LastLogin = DateTime.UtcNow;
-
+            if (!SettlementPlacement.Place(player, city, continent, DateTime.UtcNow))
+                return BadRequest(new { error = "Не удалось найти свободное место в городе" });
             if (oldContinentId.HasValue && oldContinentId.Value != continent.Id)
             {
                 var oldContinent = await _context.Continents.FindAsync(oldContinentId.Value);
                 if (oldContinent != null && oldContinent.CurrentPlayers > 0) oldContinent.CurrentPlayers--;
             }
-            continent.CurrentPlayers++;
-
             _context.Entry(city).Property(c => c.Settlements).IsModified = true;
 
             await _context.SaveChangesAsync();
@@ -345,8 +310,8 @@ namespace AncientServer.Controllers
                     Continent = continent.Name,
                     CityId = city.Id,
                     CityLevel = city.Level,
-                    SettlementLocal = new { localX, localZ },
-                    SpawnPosition = new { worldX, worldZ }
+                    SettlementLocal = new { localX = player.SettlementLocalX, localZ = player.SettlementLocalZ },
+                    SpawnPosition = new { worldX = player.SpawnX, worldZ = player.SpawnZ }
                 }
             });
         }

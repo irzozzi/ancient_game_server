@@ -5,11 +5,12 @@ import {
   clock,
   count,
   el,
+  gameIcon,
   heading,
   meter,
+  figures,
   portrait,
-  toast,
-} from "./ui.js?v=6";
+} from "./ui.js?v=7";
 
 const outcomes = {
   1: "Победа атакующих",
@@ -18,6 +19,18 @@ const outcomes = {
   4: "Обе стороны выбыли",
 };
 const npcArt = ["cd387", "e5b87", "cd387", "1920c", "e5b87"];
+const classArt = {
+  Воитель: "warrior",
+  Охотник: "hunter",
+  Чародей: "mage",
+  Целитель: "healer",
+};
+const specificArt = {
+  "heroes.hero.dubynya": "warrior",
+  "heroes.hero.rusen": "guardian",
+  "heroes.hero.usynya": "spear",
+  "heroes.hero.sviatorus": "spear",
+};
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const deathThreshold = 0.000001;
 const eventAmount = (amount) => (amount < 0.5 ? "<1" : count(amount));
@@ -41,10 +54,15 @@ export async function battle(game, root) {
   }
 
   const endpoint = "combat/battles/" + id;
+  const initial = await game.request(endpoint);
+  const campaign = initial.kind === "campaign";
+  game.battleFrom = campaign ? "campaign" : "marches";
   const top = el("header", null, "battle-heading");
   const status = el("div", "Бой", "battle-status");
   const timer = el("output", "0:00", "battle-timer");
   top.append(status, timer);
+  if (campaign)
+    top.prepend(el("span", "Этап " + initial.targetId, "battle-stage-label"));
   const arena = el("div", null, "arena");
   const defense = el("div", null, "battle-side defenders");
   const attack = el("div", null, "battle-side attackers");
@@ -91,8 +109,34 @@ export async function battle(game, root) {
       const unit = el("div", null, "fighter");
       const skin = el("div", null, "fighter-skin");
       const sprite = fighter.templateId
-        ? portrait(fighter.templateId, fighter.name, true)
-        : art("assets/" + npcArt[fighter.position - 1] + ".png", "figure");
+        ? figures[fighter.templateId]
+          ? portrait(fighter.templateId, fighter.name, true)
+          : el(
+              "span",
+              null,
+              "figure fallback-figure skin-" +
+                (specificArt[fighter.templateId] ??
+                  classArt[fighter.heroClass] ??
+                  "warrior"),
+            )
+        : campaign
+          ? el(
+              "span",
+              null,
+              "figure fallback-figure skin-" +
+                (fighter.heroClass === "Чародей"
+                  ? "enemy-mage"
+                  : fighter.heroClass === "Воитель"
+                    ? fighter.position === 2
+                      ? "raider"
+                      : "spear"
+                    : (classArt[fighter.heroClass] ?? "warrior")),
+            )
+          : art("assets/" + npcArt[fighter.position - 1] + ".png", "figure");
+      sprite.classList.toggle(
+        "roughly-left",
+        sprite.classList.contains("fallback-figure") && fighter.side === 1,
+      );
       sprite.setAttribute("aria-hidden", "true");
       if (sprite.classList.contains("figure")) unit.classList.add("has-figure");
       skin.append(sprite);
@@ -262,15 +306,11 @@ export async function battle(game, root) {
     const details = await game.request(endpoint);
     if (!stillCurrent()) return;
     finalHealth(details);
+    const outcome = details.cancelled
+      ? "Бой прерван"
+      : outcomes[details.result?.outcome] || "Бой завершён";
     result.hidden = false;
-    result.replaceChildren(
-      el(
-        "h3",
-        details.cancelled
-          ? "Бой прерван"
-          : outcomes[details.result?.outcome] || "Бой завершён",
-      ),
-    );
+    result.replaceChildren(el("h3", outcome));
     const reward = details.reward;
     if (reward) {
       const spoils = el("div", null, "battle-reward");
@@ -287,55 +327,67 @@ export async function battle(game, root) {
           spoils.append(item);
         }
       }
+      if (reward.badges) {
+        const item = el("span");
+        item.append(
+          gameIcon("flag"),
+          el("span", "+" + count(reward.badges) + " значков"),
+        );
+        spoils.append(item);
+      }
       if (reward.experience)
         spoils.append(el("span", "+" + count(reward.experience) + " опыта"));
       result.append(spoils);
     }
     const controls = el("div", null, "actions");
-    action(
-      controls,
-      "Повтор боя",
-      async () => {
-        const timeline = await game.request(endpoint + "/timeline?cursor=0");
-        if (!timeline.complete || !stillCurrent()) return;
-        replay = true;
-        result.hidden = true;
-        status.textContent = "Повтор";
-        cancelAnimationFrame(playbackFrame);
-        reset(timeline);
-        const started = performance.now();
-        let position = 0;
-        function frame(now) {
-          if (!stillCurrent() || !root.isConnected) return;
-          const seconds = Math.min(
-            timeline.durationSeconds,
-            (now - started) / 1000,
-          );
-          timer.textContent = clock(Math.floor(seconds));
-          const start = position;
-          while (
-            position < timeline.events.length &&
-            timeline.events[position].timeSeconds <= seconds
-          )
-            position++;
-          apply(timeline.events.slice(start, position), true);
-          if (seconds < timeline.durationSeconds)
-            playbackFrame = requestAnimationFrame(frame);
-          else {
-            replay = false;
-            finalHealth(details);
-            result.hidden = false;
-            status.textContent = "Бой завершён";
-          }
+    const play = async (speed) => {
+      const timeline = await game.request(endpoint + "/timeline?cursor=0");
+      if (!timeline.complete || !stillCurrent()) return;
+      replay = true;
+      result.hidden = true;
+      status.textContent = "Повтор";
+      cancelAnimationFrame(playbackFrame);
+      reset(timeline);
+      const started = performance.now();
+      let position = 0;
+      function frame(now) {
+        if (!stillCurrent() || !root.isConnected) return;
+        const seconds = Math.min(
+          timeline.durationSeconds,
+          ((now - started) / 1000) * speed,
+        );
+        timer.textContent = clock(Math.floor(seconds));
+        const start = position;
+        while (
+          position < timeline.events.length &&
+          timeline.events[position].timeSeconds <= seconds
+        )
+          position++;
+        apply(timeline.events.slice(start, position), true);
+        if (seconds < timeline.durationSeconds)
+          playbackFrame = requestAnimationFrame(frame);
+        else {
+          replay = false;
+          finalHealth(details);
+          result.hidden = false;
+          status.textContent = outcome;
         }
-        playbackFrame = requestAnimationFrame(frame);
-      },
-      { className: "gold" },
+      }
+      playbackFrame = requestAnimationFrame(frame);
+    };
+    action(controls, "Повтор боя", () => play(1), { className: "gold" });
+    action(controls, "Повтор ×2", () => play(2));
+    action(controls, "Повтор ×0,5", () => play(0.5));
+    action(controls, campaign ? "К кампании" : "Походы", () =>
+      game.open(campaign ? "campaign" : "marches"),
     );
-    action(controls, "Походы", () => game.open("marches"));
     result.append(controls);
-    status.textContent = "Бой завершён";
+    status.textContent = outcome;
     done = true;
+    if (game.replayRequested === id) {
+      game.replayRequested = null;
+      await play(1);
+    }
   }
 
   async function read() {

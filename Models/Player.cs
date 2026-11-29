@@ -6,6 +6,8 @@ namespace AncientServer.Models
     {
         public string Id { get; set; } = Guid.NewGuid().ToString("N");
         public string Username { get; set; } = string.Empty;
+        public string? AccountId { get; set; }
+        public string? CreationCommand { get; set; }
         public string PasswordHash { get; set; } = string.Empty;
         public int? ContinentId { get; set; }
         public float SpawnX { get; set; }

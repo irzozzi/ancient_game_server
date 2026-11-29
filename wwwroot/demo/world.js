@@ -1,30 +1,15 @@
 import {
   action,
-  art,
   block,
   count,
   el,
+  gameIcon,
   heading,
   selectOptions,
   toast,
-} from "./ui.js?v=6";
+} from "./ui.js?v=7";
+import { atlas, cityName } from "./atlas.js?v=7";
 
-const themes = {
-  earth: "Земля",
-  wind: "Ветер",
-  fire: "Огонь",
-  water: "Вода",
-  void: "Центр мира",
-};
-const cityTargets = {
-  camp: { label: "Лагеря", icon: "⚔", action: "Напасть" },
-  dungeon: {
-    label: "Подземелья",
-    icon: "assets/1cefa.png",
-    action: "Отправить в подземелье",
-  },
-  mine: { label: "Шахты", icon: "assets/97f1c.png", action: "Начать добычу" },
-};
 const camps = {
   goblin: "Гоблины",
   wolf: "Волки",
@@ -36,373 +21,425 @@ const dungeons = {
   cursed_crypt: "Проклятый склеп",
   dragon_lair: "Логово дракона",
 };
-const angle = (x, z) => (Math.atan2(z, x) + 2 * Math.PI) % (2 * Math.PI);
-const hexWidth = Math.sqrt(3);
+const placement = (city, localX, localZ) => [
+  city.centerX + (localX - 0.5) * 18,
+  city.centerZ + (localZ - 0.5) * 18,
+];
+const types = {
+  city: "Города",
+  mine: "Шахты",
+  camp: "Лагеря",
+  dungeon: "Подземелья",
+};
 
-function ring(radius) {
-  const result = [];
-  for (let q = -radius; q <= radius; q++) {
-    for (let r = -radius; r <= radius; r++) {
-      if (Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) !== radius)
-        continue;
-      result.push({ x: hexWidth * (q + r / 2), y: 1.5 * r });
-    }
-  }
-  return result.sort((a, b) => angle(a.x, a.y) - angle(b.x, b.y));
+export async function worldAtlas(game, root) {
+  const settling = !game.player.cityId;
+  const continents = await game.request(
+    "game/continents?playerId=" + encodeURIComponent(game.owner),
+  );
+  return atlas(
+    root,
+    continents.sort((a, b) => a.id - b.id),
+    game.request,
+    {
+      settling,
+      initialId: game.atlasContinentId ?? game.player.continentId,
+      homeId: game.player.cityId,
+      back: settling ? null : () => game.open("map", { reload: false }),
+      choose: (continent, city) => {
+        game.atlasContinentId = continent.id;
+        if (!settling) return travelView(game, city.id);
+        game.showPanel(
+          cityName(city),
+          (panel) => {
+            action(
+              panel,
+              "Основать поселение",
+              async () => {
+                await game.request("game/spawn", {
+                  method: "POST",
+                  body: { cityId: city.id, continentId: continent.id },
+                });
+                await game.open("estate");
+              },
+              { className: "gold primary" },
+            );
+          },
+          "I уровень · " +
+            (city.capacity - city.settlementsCount) +
+            " свободных мест",
+        );
+      },
+    },
+  );
+}
+
+export function travelView(game, cityId) {
+  game.worldCityId = cityId;
+  game.worldCamera = null;
+  return game.open("map", { reload: false });
 }
 
 export async function world(game, root) {
-  const continents = (
-    await game.request(
-      "game/continents?playerId=" + encodeURIComponent(game.owner),
-    )
-  ).sort((a, b) => a.id - b.id);
-  const continent =
-    continents.find(
-      (c) => c.id === (game.continentId ?? game.player.continentId),
-    ) ??
-    continents.find((c) => c.canSpawn) ??
-    continents[0];
-  if (!continent) {
-    heading(root, "Карта недоступна");
-    return;
-  }
-  game.continentId = continent.id;
-  const settling = !game.player.cityId;
-  const cities = await game.request("game/cities?continentId=" + continent.id);
-  root.classList.add("world-scene");
-  root.dataset.element = continent.element;
-  const toolbar = el("div", null, "world-toolbar");
-  const title = heading(
-    toolbar,
-    continent.name,
-    settling
-      ? "Выберите свободную соту I уровня"
-      : "Выберите город, чтобы открыть его земли",
-  );
-  const choose = action(
-    title,
-    "Континенты",
-    () => showContinents(game, continents, continent),
-    { className: "ornate-button" },
-  );
-  choose.prepend(art("assets/18686.png", "button-icon"));
-  root.append(toolbar);
-
-  const scroll = el("div", null, "map-scroll");
-  scroll.tabIndex = 0;
-  scroll.setAttribute("aria-label", "Карта городов");
-  const board = el("div", null, "hex-board");
-  board.classList.toggle("makosh", continent.id === 1);
-  scroll.append(board);
-  root.append(scroll);
-
-  // The five server rings (36 / 30 / 24 / 18 / 12) match axial hex radii 6 to 2.
-  // Within a ring use the server azimuth, so cities retain their neighbors.
-  const width = hexWidth * 13 + 0.65,
-    height = 20.65;
-  const levels = ["", "I", "II", "III", "IV", "V"];
-  const canSettle = (city) => continent.canSpawn && city.canSettle;
-  for (const level of [1, 2, 3, 4, 5]) {
-    const tiles = ring(7 - level);
-    const citiesAtLevel = cities
-      .filter((c) => c.level === level)
-      .sort(
-        (a, b) =>
-          angle(a.centerX, a.centerZ) - angle(b.centerX, b.centerZ) ||
-          a.id - b.id,
-      );
-    citiesAtLevel.forEach((city, index) => {
-      const tile = tiles[index];
-      if (!tile) return;
-      const home = city.id === game.player.cityId;
-      const enabled = settling ? canSettle(city) : !continent.isLocked;
-      const tooltip =
-        (city.name || "Город " + city.id) +
-        " · " +
-        levels[city.level] +
-        " уровень" +
-        (home ? " · Ваше поселение" : "") +
-        (settling
-          ? enabled
-            ? " · " +
-              (city.capacity - city.settlementsCount) +
-              " свободных мест"
-            : " · Заселение закрыто"
-          : "");
-      const cell = action(board, "", () => cityPanel(game, continent, city), {
-        className: "hex-city",
-        disabled: !enabled,
-      });
-      cell.setAttribute("aria-label", tooltip);
-      cell.title = tooltip;
-      cell.dataset.level = city.level;
-      cell.classList.toggle("settle", settling && enabled);
-      cell.classList.toggle("home-city", home);
-      cell.style.setProperty("--x", 50 + (tile.x / width) * 100 + "%");
-      cell.style.setProperty("--y", 50 + (tile.y / height) * 100 + "%");
-      if (home) cell.append(art("assets/626e7.png", "home-marker"));
-      else cell.append(el("span", levels[city.level]));
-    });
-  }
-
-  const center = el("div", null, "map-center");
-  center.append(
-    art("assets/18686.png"),
-    el("span", themes[continent.element] || continent.name),
-  );
-  board.append(center);
-
-  const tools = el("div", null, "map-tools");
-  const scale = (expanded) => {
-    const centerX =
-      (scroll.scrollLeft + scroll.clientWidth / 2) / scroll.scrollWidth;
-    board.classList.toggle("zoomed", expanded);
-    scroll.scrollLeft = centerX * scroll.scrollWidth - scroll.clientWidth / 2;
-    zoom.setAttribute("aria-pressed", String(expanded));
-  };
-  const zoom = action(tools, "Увеличить", () => {
-    const expanded = !board.classList.contains("zoomed");
-    scale(expanded);
-    zoom.textContent = expanded ? "Уменьшить" : "Увеличить";
-  });
-  zoom.setAttribute("aria-pressed", "false");
-
-  if (settling) {
-    const places = cities
-      .filter(canSettle)
-      .sort((a, b) => (a.name || "").localeCompare(b.name || "", "ru"));
-    const choices = selectOptions(
-      [
-        ["", "Свободные города I уровня"],
-        ...places.map((c) => [String(c.id), c.name || "Город " + c.id]),
-      ],
-      "Свободные города первого уровня",
-    );
-    choices.disabled = !places.length;
-    choices.onchange = () => {
-      const city = places.find((c) => String(c.id) === choices.value);
-      if (city)
-        cityPanel(game, continent, city).catch((error) => toast(error.message));
-      choices.value = "";
-    };
-    tools.append(choices);
-    root.append(
-      el(
-        "p",
-        places.length
-          ? places.length + " городов для заселения"
-          : "Здесь пока нет свободных городов",
-        "map-availability",
-      ),
-    );
-  }
-  root.append(tools);
-}
-
-function showContinents(game, continents, current) {
-  game.showPanel("Континенты", (panel) => {
-    const list = el("div", null, "continents");
-    panel.append(list);
-    for (const continent of continents) {
-      const locked = continent.isLocked;
-      const full = !continent.canSpawn && !locked;
-      const unavailable = locked || (!game.player.cityId && full);
-      const button = action(
-        list,
-        "",
-        async () => {
-          game.continentId = continent.id;
-          game.closePanel();
-          await game.open("map", { reload: false });
-        },
-        { className: "continent-choice", disabled: unavailable },
-      );
-      button.dataset.element = continent.element;
-      button.classList.toggle("current", continent.id === current.id);
-      if (unavailable) button.append(art("assets/cd164.png", "continent-lock"));
-      button.append(
-        el("strong", continent.name),
-        el("span", themes[continent.element] || continent.description),
-      );
-      button.append(
-        el(
-          "small",
-          locked
-            ? "Закрыт" +
-                (continent.levelRequirement > 1
-                  ? " · от ур. " + continent.levelRequirement
-                  : "")
-            : full
-              ? "Заполнен"
-              : continent.players + " жителей",
-        ),
-      );
-    }
-  });
-}
-
-async function cityPanel(game, continent, city) {
-  if (!game.player.cityId && (!city.canSettle || !continent.canSpawn)) return;
+  if (!game.player.cityId) return worldAtlas(game, root);
+  const id = game.worldCityId ?? game.player.cityId;
+  const terrain = await game.request("terrain/" + id);
   const version = game.version;
-  const data = await game.request("game/cities/" + city.id);
-  if (game.version !== version) return;
-  const vacant = data.capacity - data.settlements.length;
-  if (!game.player.cityId) {
-    game.showPanel(
-      data.name || "Город " + data.id,
-      (panel) => {
-        panel.append(art("assets/18686.png", "city-emblem"));
-        if (data.buff) panel.append(el("p", data.buff, "city-bonus"));
-        action(
-          panel,
-          "Основать поселение",
-          async () => {
-            await game.request("game/spawn", {
-              method: "POST",
-              body: { continentId: continent.id, cityId: data.id },
-            });
-            await game.open("estate");
-          },
-          {
-            className: "gold primary",
-            disabled: data.level !== 1 || vacant <= 0 || !continent.canSpawn,
-          },
-        );
+  const home = terrain.cities.find((entry) => entry.id === game.player.cityId);
+  const center = terrain.cities.find((entry) => entry.id === terrain.centerId);
+  const ratio = 40;
+  root.classList.add("overworld");
+  root.dataset.element = terrain.continent.element;
+  const field = el("div", null, "overworld-field");
+  field.setAttribute("aria-label", "Открытый мир " + terrain.continent.name);
+  const sky = el("div", null, "overworld-paint elemental-land");
+  sky.dataset.element = terrain.continent.element;
+  const plane = el("div", null, "world-plane");
+  const plateau = el("div", null, "world-ground elemental-land");
+  plateau.dataset.element = terrain.continent.element;
+  plane.append(plateau);
+  field.append(sky, plane);
+  const top = el("header", null, "world-hud");
+  const where = el("div", null, "world-location");
+  const coords = el("output");
+  where.append(
+    el("small", terrain.continent.name),
+    el("strong", cityName(center)),
+    coords,
+  );
+  top.append(where);
+  const routes = el("div", null, "world-routes");
+  action(routes, "Континенты", () => game.open("atlas", { reload: false }), {
+    className: "world-control",
+  });
+  action(routes, "Походы", () => game.open("marches"), {
+    className: "world-control",
+  });
+  top.append(routes);
+  const bottom = el("div", null, "world-bottom");
+  const filters = el("div", null, "world-filters");
+  const kinds = new Set(Object.keys(types));
+  for (const [kind, label] of Object.entries(types)) {
+    const button = action(
+      filters,
+      label,
+      () => {
+        if (kinds.has(kind)) kinds.delete(kind);
+        else kinds.add(kind);
+        button.setAttribute("aria-pressed", String(kinds.has(kind)));
+        for (const icon of plane.querySelectorAll("[data-kind=" + kind + "]"))
+          icon.hidden = !kinds.has(kind);
       },
-      "I уровень · " + Math.max(0, vacant) + " свободных мест",
+      { className: "world-control" },
     );
-    return;
+    button.setAttribute("aria-pressed", "true");
+  }
+  const tools = el("div", null, "world-controls");
+  const zoomIn = action(tools, "+", () => zoom(1.25), {
+    className: "world-control",
+  });
+  zoomIn.setAttribute("aria-label", "Приблизить карту");
+  const zoomOut = action(tools, "−", () => zoom(0.8), {
+    className: "world-control",
+  });
+  zoomOut.setAttribute("aria-label", "Отдалить карту");
+  action(tools, "Домой", () => travelView(game, game.player.cityId), {
+    className: "world-control",
+  });
+  bottom.append(filters, tools);
+  root.append(field, top, bottom);
+
+  const own =
+    id === game.player.cityId && home?.settlements.find((entry) => entry.own);
+  const focus = own
+    ? placement(home, own.localX, own.localZ)
+    : [center.centerX, center.centerZ];
+  const camera =
+    game.worldCamera?.id === id
+      ? game.worldCamera
+      : {
+          id,
+          scale: matchMedia("(max-width: 660px)").matches ? 0.9 : 0.98,
+        };
+  if (!Number.isFinite(camera.x)) {
+    camera.x = (terrain.centerX - focus[0]) * ratio * camera.scale;
+    camera.y = (terrain.centerZ - focus[1]) * ratio * camera.scale;
+  }
+  game.worldCamera = camera;
+  function paint() {
+    plane.style.transform =
+      "translate(" +
+      camera.x +
+      "px," +
+      camera.y +
+      "px) scale(" +
+      camera.scale +
+      ")";
+    coords.value =
+      "X:" +
+      Math.round(terrain.centerX - camera.x / camera.scale / ratio) +
+      "  Y:" +
+      Math.round(terrain.centerZ - camera.y / camera.scale / ratio);
+  }
+  function zoom(factor, x = 0, y = 0) {
+    const next = Math.min(1.75, Math.max(0.46, camera.scale * factor));
+    camera.x = x - ((x - camera.x) * next) / camera.scale;
+    camera.y = y - ((y - camera.y) * next) / camera.scale;
+    camera.scale = next;
+    paint();
+  }
+  paint();
+
+  const pointers = new Map();
+  let pressed = null;
+  let movedAt = -Infinity;
+  let distance = 0;
+  const gap = () => {
+    const [a, b] = pointers.values();
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  };
+  field.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size === 1)
+      pressed = {
+        x: event.clientX,
+        y: event.clientY,
+        cameraX: camera.x,
+        cameraY: camera.y,
+        moving: false,
+      };
+    if (pointers.size === 2) distance = gap();
+  });
+  field.addEventListener("pointermove", (event) => {
+    const touch = pointers.get(event.pointerId);
+    if (!touch || !pressed) return;
+    touch.x = event.clientX;
+    touch.y = event.clientY;
+    if (pointers.size === 2) {
+      pressed.moving = true;
+      if (!field.hasPointerCapture(event.pointerId))
+        field.setPointerCapture(event.pointerId);
+      const current = gap();
+      if (distance > 0) zoom(current / distance);
+      distance = current;
+    } else {
+      const dx = event.clientX - pressed.x;
+      const dy = event.clientY - pressed.y;
+      if (!pressed.moving && Math.hypot(dx, dy) < 6) return;
+      if (!field.hasPointerCapture(event.pointerId))
+        field.setPointerCapture(event.pointerId);
+      pressed.moving = true;
+      const bound = 1560 * camera.scale;
+      camera.x = Math.max(-bound, Math.min(bound, pressed.cameraX + dx));
+      camera.y = Math.max(-bound, Math.min(bound, pressed.cameraY + dy));
+      paint();
+    }
+    field.classList.add("panning");
+    movedAt = performance.now();
+  });
+  function release(event) {
+    if (!pointers.delete(event.pointerId)) return;
+    if (pressed?.moving) movedAt = performance.now();
+    const [remaining] = pointers.values();
+    pressed = remaining
+      ? { ...remaining, cameraX: camera.x, cameraY: camera.y, moving: true }
+      : null;
+    if (!pressed) field.classList.remove("panning");
+  }
+  for (const name of ["pointerup", "pointercancel", "lostpointercapture"])
+    field.addEventListener(name, release);
+  field.addEventListener("pointerleave", (event) => {
+    if (!field.hasPointerCapture(event.pointerId)) release(event);
+  });
+  field.addEventListener(
+    "wheel",
+    (event) => {
+      event.preventDefault();
+      const rect = field.getBoundingClientRect();
+      zoom(
+        event.deltaY < 0 ? 1.15 : 0.87,
+        event.clientX - rect.left - rect.width / 2,
+        event.clientY - rect.top - rect.height / 2,
+      );
+    },
+    { passive: false },
+  );
+  field.tabIndex = 0;
+  field.addEventListener("keydown", (event) => {
+    const offset = {
+      ArrowLeft: [80, 0],
+      ArrowRight: [-80, 0],
+      ArrowUp: [0, 80],
+      ArrowDown: [0, -80],
+    }[event.key];
+    if (!offset || event.target !== field) return;
+    event.preventDefault();
+    camera.x += offset[0];
+    camera.y += offset[1];
+    paint();
+  });
+
+  function marker(type, icon, label, x, z, choose, available = true) {
+    const button = action(
+      plane,
+      "",
+      () => {
+        if (game.version === version && performance.now() - movedAt > 230)
+          return choose();
+      },
+      { className: "world-marker marker-" + type },
+    );
+    button.dataset.kind = type === "estate" ? "city" : type;
+    button.style.left = (x - terrain.centerX) * ratio + "px";
+    button.style.top = (z - terrain.centerZ) * ratio + "px";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    button.classList.toggle("unavailable", !available);
+    button.append(gameIcon(icon));
+    if (type === "city" || type === "estate")
+      button.append(el("strong", label));
   }
 
-  game.showPanel(
-    data.name || "Город " + data.id,
-    (panel) => {
-      if (data.buff) panel.append(el("p", data.buff, "city-bonus"));
-      const squads = game.squads.map((squad, i) => [
-        squad.id,
-        "Отряд " + (i + 1) + " · " + squad.members.length + "/5",
-      ]);
-      const squad = selectOptions(squads, "Отряд");
-      const eligible = () =>
-        game.squads.find((entry) => entry.id === squad.value)?.members.length >
-        0;
-      const send = async (kind, targetId) => {
-        if (!eligible()) throw new Error("EMPTY_SQUAD");
-        await game.march(squad.value, data.id, kind, String(targetId));
-        await game.open("marches");
-      };
+  for (const city of terrain.cities) {
+    marker("city", "city", cityName(city), city.centerX, city.centerZ, () =>
+      locationPanel(game, city, "city", city, id),
+    );
+    for (const place of city.settlements) {
+      const [x, z] = placement(city, place.localX, place.localZ);
+      if (place.own)
+        marker("estate", "manor", "Ваше поселение", x, z, () =>
+          game.open("estate"),
+        );
+      else
+        marker("estate", "manor", "Поселение", x, z, () =>
+          locationPanel(game, city, "estate", place, id),
+        );
+    }
+    for (const [kind, points, summary] of [
+      [
+        "mine",
+        city.mines,
+        (item) =>
+          item.type === "spirit"
+            ? ["spirit-mine", "Шахта духа", item.amount > 0]
+            : ["mine", "Платиновая шахта", item.amount > 0],
+      ],
+      [
+        "camp",
+        city.camps,
+        (item) => [
+          "camp",
+          (camps[item.mobType] ?? "Лагерь") + " · ур. " + item.level,
+          item.available,
+        ],
+      ],
+      [
+        "dungeon",
+        city.dungeons,
+        (item) => [
+          "dungeon",
+          dungeons[item.dungeonType] ?? "Подземелье",
+          item.available,
+        ],
+      ],
+    ]) {
+      for (const item of points) {
+        const [icon, label, available] = summary(item);
+        const [x, z] = placement(city, item.localX, item.localZ);
+        marker(
+          kind,
+          icon,
+          label,
+          x,
+          z,
+          () => locationPanel(game, city, kind, item, id, label, icon),
+          available,
+        );
+      }
+    }
+  }
+}
 
-      panel.append(squad);
-      const filters = el("div", null, "actions city-filters");
-      const site = el("div", null, "city-terrain");
-      const selected = el("div", null, "target-picked");
-      panel.append(filters, site, selected);
-      const byKind = {
-        camp: data.mobCamps,
-        dungeon: data.dungeons,
-        mine: data.mines,
-      };
-      function target(kind, item) {
-        const name =
-          kind === "camp"
-            ? (camps[item.mobType] || item.mobType) + " · ур. " + item.level
-            : kind === "dungeon"
-              ? dungeons[item.dungeonType] || item.dungeonType
-              : item.type === "spirit"
-                ? "Шахта духа"
-                : "Шахта платины";
-        const available =
-          kind === "camp"
-            ? item.isAlive
-            : kind === "dungeon"
-              ? item.isAvailable
-              : item.amount > 0;
-        return { name, available };
+function locationPanel(
+  game,
+  city,
+  kind,
+  item,
+  viewId,
+  label = cityName(city),
+  icon = "city",
+) {
+  game.showPanel(label, (panel) => {
+    const detail =
+      kind === "mine"
+        ? count(item.amount) + " / " + count(item.maxAmount) + " в шахте"
+        : kind === "dungeon"
+          ? "Уровень " +
+            item.level +
+            " · доступ с уровня " +
+            item.minPlayerLevel +
+            (item.completedToday ? " · сегодня пройдено" : "")
+          : kind === "camp" && !item.available
+            ? "Лагерь восстанавливается"
+            : ["Уровень " + city.level, city.buff].filter(Boolean).join(" · ");
+    const info = block(panel, cityName(city), detail);
+    info.prepend(gameIcon(icon));
+    if (city.id !== viewId)
+      action(info, "Исследовать окрестности", () => travelView(game, city.id));
+    if (kind === "estate") return;
+    const choices = game.squads.map((entry, i) => [
+      entry.id,
+      "Отряд " + (i + 1) + " · " + entry.members.length + "/5",
+    ]);
+    const squad = selectOptions(choices, "Отряд");
+    const owned = game.squads.some((entry) => entry.members.length);
+    const send = async () => {
+      if (
+        !game.squads.find((entry) => entry.id === squad.value)?.members.length
+      )
+        throw new Error("EMPTY_SQUAD");
+      await game.march(squad.value, city.id, kind, String(item.id));
+      await game.open("marches");
+    };
+    if (kind !== "city") {
+      if (!owned) {
+        action(info, "Собрать отряд", () => game.open("heroes"));
+        return;
       }
-      function pick(kind, item) {
-        const { name, available } = target(kind, item);
-        selected.replaceChildren();
-        const info = block(
-          selected,
-          name,
-          kind === "mine"
-            ? count(item.amount) + " / " + count(item.maxAmount)
-            : !available
-              ? "Цель восстанавливается"
-              : "",
-        );
-        action(info, cityTargets[kind].action, () => send(kind, item.id), {
+      info.append(squad);
+      action(
+        info,
+        {
+          mine: "Начать добычу",
+          camp: "Напасть",
+          dungeon: "Отправить в подземелье",
+        }[kind],
+        send,
+        {
           className: "gold",
-          disabled: !available,
+          disabled: kind === "mine" ? item.amount <= 0 : !item.available,
+        },
+      );
+      return;
+    }
+    const guild = game.estate?.guild;
+    if (!guild || !owned) return;
+    const own = city.castleOwnerGuildId === guild.id;
+    if (own || guild.role !== "member") info.append(squad);
+    if (own)
+      action(info, "Подкрепление · назначить гарнизон", async () => {
+        if (
+          !game.squads.find((entry) => entry.id === squad.value)?.members.length
+        )
+          throw new Error("EMPTY_SQUAD");
+        await game.request("cities/" + city.id + "/garrison", {
+          method: "PUT",
+          body: { squadId: squad.value },
         });
-      }
-      function show(kind) {
-        for (const button of filters.children)
-          button.setAttribute(
-            "aria-pressed",
-            String(button.dataset.kind === kind),
-          );
-        site.replaceChildren();
-        selected.replaceChildren(
-          el("p", "Выберите цель на местности.", "muted"),
-        );
-        const descriptor = cityTargets[kind];
-        for (const item of byKind[kind]) {
-          const { name, available } = target(kind, item);
-          const marker = action(site, "", () => pick(kind, item), {
-            className: "site-marker",
-          });
-          marker.setAttribute(
-            "aria-label",
-            name + (available ? "" : " · недоступно"),
-          );
-          marker.title = name;
-          marker.classList.toggle("site-inactive", !available);
-          marker.style.left = 5 + item.localX * 90 + "%";
-          marker.style.top = 5 + item.localZ * 90 + "%";
-          if (descriptor.icon.startsWith("assets/"))
-            marker.append(
-              art(
-                kind === "mine" && item.type === "spirit"
-                  ? "assets/74275.png"
-                  : descriptor.icon,
-              ),
-            );
-          else marker.textContent = descriptor.icon;
-        }
-      }
-      for (const [kind, descriptor] of Object.entries(cityTargets)) {
-        const button = action(
-          filters,
-          descriptor.label + " · " + byKind[kind].length,
-          () => show(kind),
-        );
-        button.dataset.kind = kind;
-      }
-      show("camp");
-      if (game.estate?.guild) {
-        const territory = el("div", null, "actions");
-        if (data.castleOwnerGuildId === game.estate.guild.id)
-          action(territory, "Назначить гарнизон", async () => {
-            if (!eligible()) throw new Error("EMPTY_SQUAD");
-            await game.request("cities/" + data.id + "/garrison", {
-              method: "PUT",
-              body: { squadId: squad.value },
-            });
-            toast("Гарнизон назначен");
-          });
-        else if (["leader", "officer"].includes(game.estate.guild.role))
-          action(territory, "Начать осаду", () => send("city", data.id));
-        panel.append(territory);
-      }
-    },
-    "Уровень " +
-      data.level +
-      " · " +
-      data.settlements.length +
-      " / " +
-      data.capacity +
-      " поселений",
-  );
+        toast("Гарнизон назначен");
+      });
+    else if (guild.role !== "member")
+      action(info, "Начать осаду", send, { className: "gold" });
+  });
 }

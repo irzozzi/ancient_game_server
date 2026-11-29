@@ -68,6 +68,37 @@ public sealed class BattleSessionTests(PostgresFixture fixture) : IAsyncLifetime
         Assert.Equal(kind == "dungeon" ? 1 : 0, await db.DungeonCompletions.CountAsync());
         Assert.Equal(kind == "camp", !(await db.Cities.SingleAsync()).MobCamps.Single().IsAlive);
     }
+    [PostgresFact]
+    public async Task Campaign_RequiresPreviousClear_AndNeverPaysTwice()
+    {
+        var stage = AdventureContent.Data.Stages[0];
+        var next = AdventureContent.Data.Stages[1];
+        Assert.Equal("STAGE_LOCKED", (await Start("campaign", "early", target: next.Id)).Code);
+        var battles = await Task.WhenAll(Start("campaign", "campaign-start", target: stage.Id), Start("campaign", "campaign-start", target: stage.Id));
+        Assert.All(battles, b => Assert.Equal("OK", b.Code));
+        var battle = battles[0].Battle!;
+        Assert.Equal(battle.Id, battles[1].Battle!.Id);
+        Assert.Equal(CampaignCombatProfile.Id, battle.ProfileId);
+        Assert.Null(battle.Reward);
+        Assert.Equal("NOT_READY", (await Finish(battle.Id)).Code);
+        _clock.Advance(TimeSpan.FromSeconds(121));
+        var win = await Finish(battle.Id);
+        Assert.Equal(CombatOutcome.AttackerWin, win.Battle!.Result!.Outcome);
+        Assert.Equal(stage.Badges, win.Battle.Reward!.Badges);
+        Assert.Equal(stage.Platinum, win.Battle.Reward.Platinum);
+        Assert.Equal(JsonSerializer.Serialize(win.Battle), JsonSerializer.Serialize((await Finish(battle.Id)).Battle));
+        var replay = (await Start("campaign", "campaign-replay", target: stage.Id)).Battle!;
+        _clock.Advance(TimeSpan.FromSeconds(121));
+        Assert.Equal(0, (await Finish(replay.Id)).Battle!.Reward!.Platinum);
+        Assert.Equal("OK", (await Start("campaign", "next", target: next.Id)).Code);
+        await using var db = fixture.CreateContext();
+        Assert.Equal(battle.Id, (await db.Set<CampaignClear>().SingleAsync()).BattleId);
+        Assert.Equal(TestSeed.PlayerPlatinum + stage.Platinum, (await db.Players.SingleAsync()).Platinum);
+        Assert.Equal(stage.Badges, (await db.PlayerHeroLevelResources.SingleAsync()).Badges);
+        Assert.Empty(await db.DungeonCompletions.ToListAsync());
+        Assert.Empty(await db.Set<CombatTestWallet>().ToListAsync());
+    }
+
     [Fact]
     public async Task SameCommandConcurrentStart_ProducesOneBattle_AndOtherCommandConflicts()
     {

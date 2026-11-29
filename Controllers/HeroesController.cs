@@ -58,7 +58,7 @@ namespace AncientServer.Controllers
         [HttpGet("catalog")]
         public IActionResult Catalog() => Ok(new { templates = HeroContent.Templates,
             provisional = CompletionBalance.Data, maxLevel = 250, maxStars = 12,
-            summonDistribution = "Equal probability per template (provisional)" });
+            summons = AdventureContent.Data.Summons });
 
         [HttpGet("development-wallet")]
         public async Task<IActionResult> Wallet(CancellationToken ct)

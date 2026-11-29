@@ -21,6 +21,8 @@ const errors = {
   HOSPITAL_REQUIRED: "Сначала постройте госпиталь.",
   GUILD_HALL_REQUIRED: "Сначала постройте дом гильдии.",
   MEMBERSHIP_REQUIRED: "Сначала вступите в гильдию.",
+  TRANSFER_LEADERSHIP_FIRST:
+    "Перед выходом передайте лидерство другому участнику.",
   FORBIDDEN: "Для действия недостаточно прав.",
   CONTENT_UNAVAILABLE: "Этот контент пока недоступен.",
   GATHERING_ACTIVE: "Добыча ещё идёт.",
@@ -32,6 +34,22 @@ const errors = {
   HERO_WOUNDED: "Герою из этого отряда требуется лечение.",
   FORGE_REQUIRED: "Сначала постройте кузницу.",
   NOT_FOUND: "Объект больше недоступен. Обновите экран.",
+  BAD_CREDENTIALS: "Проверьте логин и пароль.",
+  INVALID_CREDENTIALS:
+    "Логин: 3–20 букв, цифр или знаков «. _ -». Пароль: от 6 символов и до 72 байт.",
+  LOGIN_TAKEN: "Этот логин занят.",
+  CHARACTER_NAME_TAKEN: "Это имя персонажа занято.",
+  CHARACTER_LIMIT: "Достигнут лимит персонажей.",
+  CITY_UNAVAILABLE: "В этом городе больше нельзя основать поселение.",
+  CONTINENT_LOCKED: "Доступ на континент пока закрыт.",
+  STAGE_LOCKED: "Сначала пройдите предыдущий этап.",
+  CAMPAIGN_ACTIVE: "Завершите текущий бой кампании.",
+  PLAYER_BUSY: "Этот отряд уже занят.",
+  SUMMON_TYPE_REQUIRED: "Выберите тип призыва.",
+  BOOK_REQUIRED: "Нужна книга этого типа.",
+  DAILY_LIMIT: "Дневной лимит уже достигнут.",
+  TASK_CLAIMED: "Награда уже получена.",
+  TASK_INCOMPLETE: "Задание ещё не выполнено.",
   "Failed to fetch": "Связь с сервером прервалась.",
 };
 let toastTimer;
@@ -157,3 +175,5 @@ export function portrait(templateId, name, full = false) {
     ? art(source, full && figures[templateId] ? "figure" : "portrait")
     : el("span", name?.slice(0, 1) || "•", "portrait monogram");
 }
+
+export const gameIcon = (name) => el("span", null, "game-icon icon-" + name);

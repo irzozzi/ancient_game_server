@@ -21,6 +21,12 @@ namespace AncientServer.Services
             _expireHours = int.Parse(configuration["Jwt:ExpireHours"] ?? "24");
         }
 
+        internal const string AccountScheme = "GameAccount";
+        internal static string AccountAudience(string audience) => audience + ".account";
+
+        public string GenerateAccountToken(GameAccount account) =>
+            Sign(new[] { new Claim("accountId", account.Id) }, AccountAudience(_audience), DateTime.UtcNow.AddHours(_expireHours));
+
         public string GenerateToken(Player player)
         {
             var claims = new List<Claim>
@@ -30,14 +36,19 @@ namespace AncientServer.Services
                 new Claim("level", player.Level.ToString())
             };
 
+            return Sign(claims, _audience, DateTime.UtcNow.AddHours(_expireHours));
+        }
+
+        private string Sign(IEnumerable<Claim> claims, string audience, DateTime expires)
+        {
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_key));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
             var token = new JwtSecurityToken(
                 issuer: _issuer,
-                audience: _audience,
+                audience: audience,
                 claims: claims,
-                expires: DateTime.UtcNow.AddHours(_expireHours),
+                expires: expires,
                 signingCredentials: creds
             );
 

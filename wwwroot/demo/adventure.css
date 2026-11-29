@@ -1,0 +1,1097 @@
+/* Shared graphics for the world, shop, character selection and guild screens. */
+.game-icon {
+  --icon-size: 44px;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  aspect-ratio: 1;
+  background: url("assets/world-objects.webp") var(--ix, 0%) var(--iy, 0%) /
+    400% 400% no-repeat;
+  filter: drop-shadow(0 3px 4px #070704aa);
+}
+.icon-manor {
+  --ix: 33.3333%;
+}
+.icon-mine {
+  --ix: 66.6667%;
+}
+.icon-spirit-mine {
+  --ix: 100%;
+}
+.icon-camp {
+  --iy: 33.3333%;
+}
+.icon-dungeon {
+  --ix: 33.3333%;
+  --iy: 33.3333%;
+}
+.icon-book-ordinary {
+  --ix: 66.6667%;
+  --iy: 33.3333%;
+}
+.icon-book-myth {
+  --ix: 100%;
+  --iy: 33.3333%;
+}
+.icon-book-divine {
+  --iy: 66.6667%;
+}
+.icon-chest {
+  --ix: 33.3333%;
+  --iy: 66.6667%;
+}
+.icon-shop {
+  --ix: 66.6667%;
+  --iy: 66.6667%;
+}
+.icon-guild {
+  --ix: 100%;
+  --iy: 66.6667%;
+}
+.icon-map {
+  --iy: 100%;
+}
+.icon-helmets {
+  --ix: 33.3333%;
+  --iy: 100%;
+}
+.icon-ledger {
+  --ix: 66.6667%;
+  --iy: 100%;
+}
+.icon-flag {
+  --ix: 100%;
+  --iy: 100%;
+}
+.elemental-land {
+  background-image: url("assets/terrain-elements.webp");
+  background-position: var(--land-x, 0%) var(--land-y, 0%);
+  background-size: 200% 200%;
+}
+.elemental-land[data-element="earth"] {
+  background: url("assets/terrain-earth.webp") center / cover;
+}
+.elemental-land[data-element="fire"] {
+  --land-x: 100%;
+}
+.elemental-land[data-element="water"] {
+  --land-y: 100%;
+}
+.elemental-land[data-element="void"] {
+  --land-x: 100%;
+  --land-y: 100%;
+}
+
+.login {
+  padding: max(16px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  background:
+    radial-gradient(ellipse at center, #1420182b, #0c110be6),
+    url("assets/terrain-earth.webp") center / cover;
+}
+.session-card {
+  padding: clamp(17px, 5vw, 36px);
+  width: min(100%, 430px);
+  box-shadow: 0 20px 74px #000b;
+}
+.session-card form {
+  width: auto;
+  padding: 0;
+  box-shadow: none;
+}
+.session-card h1 {
+  font-size: clamp(30px, 6.7vw, 47px);
+  margin: 0;
+}
+.session-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+.sign-in-screen .session-title,
+.register-screen .session-title {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.session-emblem {
+  width: 82px;
+  height: 68px;
+  object-fit: contain;
+}
+.session-switch {
+  margin-top: 10px;
+  width: 100%;
+}
+.session-error:empty {
+  display: none;
+}
+.session-error {
+  color: #f8aa8c;
+  margin: 0 0 8px;
+}
+.characters-screen {
+  width: min(100%, 660px);
+}
+.characters-screen .session-title button,
+.creation-screen .session-title button {
+  margin-left: auto;
+}
+.character-list {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+.character-choice {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 0 10px;
+  text-align: left;
+}
+.character-choice img {
+  grid-row: span 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 10%;
+  border: 1px solid #b48a59;
+}
+.character-choice strong {
+  color: #eed6a3;
+  font: 600 22px var(--serif);
+  overflow-wrap: anywhere;
+}
+.character-choice small {
+  color: var(--paper);
+}
+.creation-screen {
+  width: min(100%, 970px);
+}
+.atlas {
+  --tile-outer: #80915d;
+  --terrain: #283c2a;
+}
+.atlas > .scene-heading {
+  padding-inline: clamp(5px, 2vw, 20px);
+}
+.atlas-cities[data-element="wind"] {
+  --tile-outer: #6697a1;
+  --terrain: #284651;
+}
+.atlas-cities[data-element="fire"] {
+  --tile-outer: #a46148;
+  --terrain: #59342a;
+}
+.atlas-cities[data-element="water"] {
+  --tile-outer: #5489aa;
+  --terrain: #243f52;
+}
+.atlas-cities[data-element="void"] {
+  --tile-outer: #9379ab;
+  --terrain: #3d3052;
+}
+.continent-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 5px auto 18px;
+  width: min(100%, 1000px);
+  padding: 0 5px;
+}
+.continent-card {
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  display: grid;
+  align-content: start;
+  background: #231a14;
+}
+.continent-card:disabled {
+  opacity: 0.65;
+}
+.continent-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.96;
+  border-bottom: 1px solid #99734c;
+}
+.continent-details {
+  padding: 9px 11px;
+  display: grid;
+  gap: 5px;
+}
+.continent-details strong {
+  font: 600 clamp(19px, 4vw, 29px) var(--serif);
+  color: #f5d49e;
+}
+.continent-details span {
+  font-size: 14px;
+}
+.hex-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.74;
+  mask-image: radial-gradient(ellipse, #000 52%, #0000 78%);
+}
+.atlas .map-tools {
+  padding: 7px;
+}
+.atlas .map-tools select {
+  max-width: min(100%, 380px);
+}
+
+.hud-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.hud-controls button {
+  display: grid;
+  place-content: center;
+  min-width: 44px;
+  padding: 2px;
+}
+.hud-controls .game-icon {
+  --icon-size: 34px;
+}
+#profile-menu {
+  font-size: 20px;
+}
+.overworld {
+  height: 100%;
+  min-height: 0;
+  background: #1b291b;
+  isolation: isolate;
+  overflow: hidden;
+}
+.overworld-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.overworld-field.panning {
+  cursor: grabbing;
+}
+.overworld-paint {
+  position: absolute;
+  inset: -8%;
+  opacity: 0.75;
+  filter: brightness(0.63) saturate(0.73);
+}
+.world-plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.world-ground {
+  position: absolute;
+  width: 2980px;
+  height: 2550px;
+  left: -1490px;
+  top: -1275px;
+  mask-image: radial-gradient(ellipse closest-side, #000 76%, #0000 100%);
+  pointer-events: none;
+}
+.world-hud,
+.world-bottom {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding: clamp(8px, 2vw, 20px);
+  pointer-events: none;
+}
+.world-hud {
+  top: 0;
+  background: linear-gradient(#0c1310dd, #0c131000);
+}
+.world-bottom {
+  bottom: 0;
+  align-items: flex-end;
+  background: linear-gradient(0deg, #0c1310db, #0c131000);
+}
+.world-hud button,
+.world-bottom button {
+  pointer-events: auto;
+}
+.world-location {
+  display: grid;
+  line-height: 1.12;
+  gap: 2px;
+  color: #f9e3b5;
+  text-shadow: 0 1px 5px #000;
+}
+.world-location strong {
+  font: 600 clamp(18px, 4vw, 29px) var(--serif);
+}
+.world-location output {
+  font: 12px var(--body);
+  color: #f3edd6;
+}
+.world-routes,
+.world-filters,
+.world-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.world-legend {
+  grid-column: 1/-1;
+}
+.world-control {
+  padding: 5px 9px;
+  min-height: 42px;
+  background: linear-gradient(#222e25ef, #111912ef);
+  border-color: #95866b;
+}
+.world-control[aria-pressed="true"] {
+  background: linear-gradient(#425438ed, #253221ef);
+  color: #f4dfab;
+}
+.world-control[aria-pressed="false"] {
+  opacity: 0.77;
+}
+.world-marker {
+  z-index: 1;
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  width: 51px;
+  min-height: 0;
+  height: 51px;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translate(-50%, -58%);
+}
+.world-marker .game-icon {
+  --icon-size: 100%;
+}
+.world-marker:hover:not(:disabled),
+.world-marker:focus-visible {
+  z-index: 4;
+  filter: brightness(1.25);
+}
+.world-marker.unavailable .game-icon {
+  filter: grayscale(0.65) brightness(0.79) drop-shadow(0 2px 3px #000b);
+}
+.world-marker strong {
+  width: max-content;
+  max-width: 180px;
+  padding: 2px 5px;
+  background: #182218ed;
+  border: 1px solid #d4bd86;
+  border-radius: 3px;
+  font: 600 14px var(--serif);
+  color: #f9edcc;
+  text-shadow: 0 1px 2px #000;
+}
+.world-marker.marker-city {
+  z-index: 2;
+  width: 132px;
+  height: 102px;
+}
+.world-marker.marker-estate {
+  z-index: 3;
+  width: 76px;
+  height: 67px;
+}
+.world-marker.marker-city .game-icon {
+  --icon-size: 105px;
+}
+.world-marker.marker-estate .game-icon {
+  --icon-size: 66px;
+}
+.world-marker.marker-dungeon .game-icon {
+  --icon-size: 57px;
+}
+
+.market-scene,
+.stash-scene {
+  background:
+    linear-gradient(155deg, #21251ad1, #18120df5),
+    url("assets/settlement.webp") center / cover fixed;
+  padding-bottom: 16px;
+}
+.market-scene .scene-heading,
+.stash-scene .scene-heading {
+  max-width: 1140px;
+  margin: 0 auto;
+  justify-content: space-between;
+}
+.subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 5px 0 11px;
+}
+.market-scene > .subnav,
+.stash-scene > .subnav {
+  width: min(calc(100% - 24px), 1036px);
+  margin: 0 auto;
+}
+.subnav button {
+  flex: 0 1 auto;
+  border-radius: 2px;
+  border-color: #877352;
+  min-height: 43px;
+}
+.subnav button[aria-current] {
+  background: linear-gradient(#514637, #252316);
+  color: #ffdfa0;
+  border-color: #dbb97e;
+}
+.market-grid {
+  width: min(calc(100% - 24px), 1036px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
+  gap: 9px;
+}
+.market-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 4px;
+  text-align: center;
+  padding: 6px 7px 9px;
+  background: #242219ec;
+  border: 1px solid #8a724d;
+  border-radius: 5px;
+  min-width: 0;
+}
+.market-card p {
+  margin: 0 0 5px;
+}
+.market-card h3 {
+  font-size: clamp(17px, 4vw, 23px);
+  overflow-wrap: anywhere;
+}
+.market-picture {
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+  background: radial-gradient(ellipse, #a8823b51, transparent 70%);
+}
+.market-picture img {
+  max-width: 76px;
+  max-height: 75px;
+  object-fit: contain;
+}
+.market-picture .game-icon {
+  --icon-size: 92px;
+}
+.stash-list {
+  display: grid;
+  gap: 5px;
+  width: min(calc(100% - 24px), 750px);
+  margin: 0 auto;
+}
+.stash-row {
+  display: grid;
+  grid-template-columns: 47px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid #8b7455;
+  border-radius: 4px;
+  padding: 5px 9px;
+  background: #211b15ec;
+}
+.stash-row img,
+.stash-row .portrait {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+}
+.stash-action {
+  display: block;
+  margin: 10px auto;
+}
+.summon-list {
+  display: grid;
+  gap: 8px;
+}
+.summon-card {
+  position: relative;
+  padding-left: 88px;
+}
+.summon-card .game-icon {
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  --icon-size: 72px;
+}
+.summon-card button {
+  margin: 3px 4px 0 0;
+}
+.summon-reveal {
+  text-align: center;
+  animation: reveal 0.45s ease-out both;
+}
+.summon-reveal img {
+  height: min(36dvh, 260px);
+  margin: auto;
+  object-fit: contain;
+}
+@keyframes reveal {
+  from {
+    opacity: 0.35;
+    transform: scale(0.97);
+  }
+}
+
+.campaign-scene {
+  padding: 5px 0 23px;
+  background:
+    linear-gradient(#0c1714b3, #0e1714eb),
+    url("assets/terrain-earth.webp") center / cover fixed;
+}
+.campaign-scene .scene-heading {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  justify-content: space-between;
+}
+.campaign-scene .scene-heading select {
+  width: auto;
+  min-width: 120px;
+}
+.campaign-trail {
+  width: min(calc(100% - 20px), 720px);
+  padding: 18px 0 30px;
+  margin: 0 auto;
+  display: grid;
+  justify-items: center;
+  position: relative;
+  isolation: isolate;
+  gap: 13px;
+}
+.campaign-trail::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 61%;
+  inset: 0 20%;
+  border-radius: 48%;
+  background: #4d67414d;
+  mask-image: linear-gradient(transparent, #000 13%, #000 86%, transparent);
+}
+.campaign-step {
+  --turn: 1;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  position: relative;
+}
+.campaign-step:nth-child(4n + 2) {
+  --turn: 0.3;
+}
+.campaign-step:nth-child(4n + 3) {
+  --turn: -0.67;
+}
+.campaign-step:nth-child(4n + 4) {
+  --turn: -0.15;
+}
+.campaign-step::after {
+  content: "";
+  height: 52px;
+  width: clamp(45px, 11vw, 100px);
+  position: absolute;
+  top: 65px;
+  left: 50%;
+  z-index: -1;
+  border-top: 2px dashed #dfc98aa6;
+  border-radius: 50%;
+  transform: translateX(calc(var(--turn) * 52%))
+    rotate(calc(19deg * var(--turn)));
+}
+.campaign-step:last-child::after {
+  display: none;
+}
+.campaign-stage {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 2px 8px;
+  align-items: center;
+  text-align: left;
+  transform: translateX(calc(var(--turn) * clamp(39px, 12vw, 113px)));
+  background: #192218eb;
+  min-width: 145px;
+}
+.stage-token {
+  grid-row: span 2;
+  width: 49px;
+  height: 49px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #bf9e5b;
+  border-radius: 50%;
+  position: relative;
+  background: radial-gradient(#72552d, #272015);
+  font: 600 22px var(--serif);
+  color: #f6e4be;
+}
+.stage-token img {
+  position: absolute;
+  width: 24px;
+  right: -4px;
+  bottom: -6px;
+}
+[data-state="ready"] .stage-token {
+  box-shadow: 0 0 15px #d3a84691;
+}
+[data-state="cleared"] .stage-token {
+  border-color: #89b77a;
+  color: #d0f3a2;
+  background: #344836;
+}
+.reward-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.reward-line img {
+  width: 32px;
+}
+.reward-line .game-icon {
+  --icon-size: 33px;
+}
+.battle-stage-label {
+  color: #fae2a6;
+  font-size: 14px;
+}
+.fighter-skin .fallback-figure {
+  aspect-ratio: 1;
+  width: auto;
+  max-width: 116%;
+  background: url("assets/combat-sprites.webp") var(--sx, 0%) var(--sy, 0%) /
+    400% 200% no-repeat;
+  display: block;
+}
+.fallback-figure.roughly-left {
+  transform: scaleX(-1);
+}
+.skin-mage {
+  --sx: 33.3333%;
+}
+.skin-hunter {
+  --sx: 66.6667%;
+}
+.skin-healer {
+  --sx: 100%;
+}
+.skin-guardian {
+  --sy: 100%;
+}
+.skin-spear {
+  --sx: 33.3333%;
+  --sy: 100%;
+}
+.skin-raider {
+  --sx: 66.6667%;
+  --sy: 100%;
+}
+.skin-enemy-mage {
+  --sx: 100%;
+  --sy: 100%;
+}
+.battle-reward .game-icon {
+  --icon-size: 30px;
+}
+
+.guild-scene {
+  color: #edede6;
+  padding-bottom: 18px;
+  background:
+    radial-gradient(ellipse at 76% 4%, #728d9e69, transparent 50%),
+    radial-gradient(ellipse at 12% 98%, #653822a3, transparent 42%),
+    linear-gradient(160deg, #152330, #0c121c 75%);
+}
+.guild-scene .scene-heading {
+  padding: 13px clamp(11px, 4vw, 36px);
+  color: #f2dcb2;
+  background: linear-gradient(90deg, #181b1ef0, #242925c9);
+  border-bottom: 1px solid #c3ae7c79;
+  justify-content: space-between;
+}
+.guild-scene
+  :is(.guild-banner, .guild-announcement, .guild-links, .guild-list) {
+  width: min(calc(100% - 22px), 740px);
+  margin: 11px auto;
+}
+.guild-banner {
+  min-height: 142px;
+  display: grid;
+  grid-template-columns: minmax(85px, 31%) 1fr;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  padding: 10px 16px;
+  border: 1px solid #c9a46b;
+  border-radius: 4px 4px 38% 14%;
+  background:
+    radial-gradient(ellipse at 40% 3%, #902943cc, #310f22ee 75%),
+    repeating-linear-gradient(130deg, transparent 0 10px, #230b1483 12px 18px);
+  box-shadow: inset 0 -18px 37px #0a050aaf;
+}
+.guild-banner .game-icon {
+  --icon-size: min(100%, 150px);
+}
+.guild-banner h3 {
+  font-size: clamp(25px, 5.8vw, 42px);
+  color: #f2dcae;
+}
+.guild-banner p {
+  margin: 3px 0;
+}
+.guild-banner small {
+  color: #f0bc85;
+}
+.guild-announcement {
+  padding: 11px;
+  background: #807b6d36;
+  border: 1px solid #bfbbb46e;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.guild-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.guild-tile {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  align-content: center;
+  min-width: 0;
+  padding: 5px 0;
+  border-color: #bbbbad2c;
+  background: linear-gradient(#73849320, #0c162343);
+  text-align: center;
+  color: #f1e9d6;
+  font-size: clamp(12px, 3.35vw, 17px);
+}
+.guild-tile .game-icon {
+  --icon-size: clamp(60px, 13vw, 105px);
+}
+.guild-list {
+  display: grid;
+  gap: 8px;
+}
+.guild-list .info-block,
+.guild-blue {
+  border-color: #a6adaf88;
+  background: linear-gradient(145deg, #3d505cba, #18252fde);
+}
+.guild-list .info-block {
+  margin: 0;
+}
+.guild-list .info-block > .game-icon {
+  --icon-size: 65px;
+}
+.guild-list .subnav {
+  padding-bottom: 5px;
+  border-bottom: 1px solid #bfbfb57d;
+}
+.guild-list .subnav button {
+  flex: 1;
+  border: 0;
+  background: #222e3900;
+  border-bottom: 2px solid transparent;
+}
+.guild-list .subnav button[aria-current] {
+  border-bottom-color: #f6d696;
+  color: #f9e6b7;
+}
+.territory-card,
+.guild-task {
+  display: grid;
+  grid-template-columns: minmax(75px, 26%) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #abb1b3a3;
+  border-radius: 4px;
+  padding: 9px;
+  background: linear-gradient(120deg, #454e56a6, #263039ef);
+}
+.territory-card > .game-icon {
+  --icon-size: min(100%, 154px);
+}
+.territory-card h3,
+.guild-task h3,
+.guild-member strong {
+  color: #f2dfb7;
+  overflow-wrap: anywhere;
+}
+.territory-card p,
+.guild-task p {
+  margin: 5px 0;
+}
+.guild-empty {
+  text-align: center;
+  color: #cfcec7;
+}
+.guild-leader {
+  display: grid;
+  justify-items: center;
+  margin: 2px 0 12px;
+}
+.guild-leader .game-icon {
+  --icon-size: 122px;
+}
+.guild-leader p {
+  margin: 4px 0;
+}
+.guild-band {
+  color: #f1deb3;
+  background: linear-gradient(90deg, #77726391, #16212d94);
+  border-bottom: 1px solid #bcbaa359;
+  padding: 5px 8px;
+  font-size: clamp(15px, 3.7vw, 20px);
+}
+.guild-member-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.guild-member {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 2px 4px;
+  align-items: center;
+  border: 1px solid #70767a9c;
+  background: #45515a85;
+  padding: 4px 5px;
+  min-width: 0;
+}
+.guild-member img {
+  width: 41px;
+  height: 41px;
+  object-fit: cover;
+  object-position: center 14%;
+  border: 1px solid #d8b480;
+  grid-row: span 3;
+}
+.guild-member small {
+  font-size: 11px;
+  color: #d6d6cd;
+}
+.guild-member .role-edit {
+  grid-column: 2;
+  min-height: 36px;
+  padding: 3px 5px;
+  font-size: 12px;
+}
+.guild-event {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 55px minmax(0, 1fr);
+  gap: 2px 6px;
+  border-bottom: 1px solid #b1a88c40;
+  padding: 4px 7px 7px;
+}
+.guild-event .game-icon {
+  grid-row: span 2;
+  --icon-size: 53px;
+}
+.guild-event p {
+  margin: 0;
+}
+.guild-event time {
+  color: #c8cbc7;
+  font-size: 13px;
+}
+.guild-task {
+  grid-template-columns: minmax(0, 1fr) 72px;
+}
+.guild-task.claimable {
+  background: linear-gradient(120deg, #70572cbf, #382b19f0);
+}
+.guild-tasks-header {
+  display: grid;
+  place-items: end center;
+  min-height: 110px;
+  border-bottom: 1px solid #c0a66c94;
+  background:
+    linear-gradient(#13192233, #131922d9),
+    url("assets/arena.webp") center 63% / cover;
+}
+.task-reward {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font-size: 14px;
+  color: #ffdb96;
+}
+.task-reward img {
+  width: 44px;
+  height: 44px;
+  padding: 2px;
+  background: #211d18;
+  border: 1px solid #ae916b;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+@media (max-width: 660px) {
+  #game .hud {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 5px max(7px, env(safe-area-inset-right)) 5px
+      max(7px, env(safe-area-inset-left));
+    gap: 3px 6px;
+  }
+  .hud-controls {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .hud-controls button {
+    min-width: 42px;
+    min-height: 37px;
+  }
+  #wallet {
+    grid-column: span 2;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  #wallet li {
+    padding: 1px 6px;
+  }
+  .identity strong {
+    max-width: unset;
+  }
+  #nav {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding-inline: max(
+      3px,
+      env(safe-area-inset-left),
+      env(safe-area-inset-right)
+    );
+  }
+  #nav button {
+    font-size: clamp(9px, 2.37vw, 11px);
+  }
+  .world-hud,
+  .world-bottom {
+    padding: 8px 7px;
+    gap: 4px;
+  }
+  .world-bottom {
+    align-items: flex-end;
+    flex-direction: column-reverse;
+  }
+  .world-filters {
+    justify-content: center;
+    width: 100%;
+  }
+  .world-control {
+    font-size: clamp(11px, 3.1vw, 14px);
+    padding-inline: 6px;
+  }
+  .world-location small {
+    font-size: 11px;
+  }
+  .continent-cards {
+    grid-template-columns: 1fr;
+  }
+  .continent-art {
+    aspect-ratio: 2.55;
+  }
+  .continent-details span {
+    font-size: 13px;
+  }
+  .market-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .market-grid button {
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+  .subnav {
+    gap: 4px;
+  }
+  .subnav button {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+  .battle-scene .arena {
+    min-height: 0;
+    gap: 1px;
+  }
+  .battle-scene .formation-row {
+    min-height: clamp(63px, 11.1dvh, 105px);
+  }
+  .battle-scene .fighter-skin {
+    height: clamp(58px, 10.8dvh, 98px);
+  }
+  .battle-scene .battle-divider {
+    min-height: 7px;
+  }
+  .guild-task h3 {
+    font-size: 20px;
+  }
+}
+
+#scene[data-screen="battle"] {
+  container-type: size;
+}
+.battle-scene {
+  --arena-row: clamp(56px, calc((100dvh - 281px) / 4), 147px);
+  --arena-row: clamp(56px, calc((100cqh - 122px) / 4), 147px);
+}
+.battle-scene .arena {
+  min-height: 0;
+}
+.battle-scene .formation-row {
+  min-height: var(--arena-row);
+  align-items: end;
+}
+.battle-scene .fighter-skin {
+  height: max(38px, calc(var(--arena-row) - 29px));
+}
+.fighter:not(.fallen) .figure {
+  animation: stance 2.6s ease-in-out infinite;
+}
+.fighter:nth-child(even) .figure {
+  animation-delay: -0.8s;
+}
+@keyframes stance {
+  50% {
+    translate: 0 -2px;
+  }
+}
+
+@media (min-width: 661px) and (max-height: 545px) {
+  .battle-scene {
+    --arena-row: clamp(53px, calc((100cqh - 70px) / 2), 118px);
+  }
+  .battle-scene .arena {
+    width: min(100%, 980px);
+    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+    align-content: start;
+  }
+  .battle-scene .attackers {
+    grid-area: 1 / 1;
+  }
+  .battle-scene .defenders {
+    grid-area: 1 / 3;
+  }
+  .battle-scene .battle-divider {
+    grid-area: 1 / 2;
+  }
+}

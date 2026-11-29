@@ -1,6 +1,5 @@
 {
   "version": "completion.provisional.v1",
-  "summonPlatinum": 100,
   "duplicateFragments": 10,
   "starFragmentsPerCurrentStar": 10,
   "marchCarry": 100,

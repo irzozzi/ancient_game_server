@@ -43,9 +43,11 @@ namespace AncientServer.Controllers
 
             request.Username = request.Username.Trim();
             if (request.Username.Length < 3) return BadRequest(new { error = "Имя слишком короткое" });
-            var existing = await _context.Players
-                .FirstOrDefaultAsync(p => p.Username.ToLower() == request.Username.ToLower());
-            if (existing != null)
+            var key = AccountNames.Key(request.Username);
+            await using var tx = await _context.Database.BeginTransactionAsync();
+            await AccountNames.LockAsync(_context, key);
+            if (await _context.Players.AnyAsync(p => p.Username.ToLower() == key) ||
+                await _context.Set<GameAccount>().AnyAsync(a => a.LoginKey == key))
                 return BadRequest(new { error = "Имя уже занято" });
 
             var player = new Player
@@ -63,6 +65,7 @@ namespace AncientServer.Controllers
 
             _context.Players.Add(player);
             await _context.SaveChangesAsync();
+            await tx.CommitAsync();
 
             var token = _jwtService.GenerateToken(player);
 

@@ -1,0 +1,887 @@
+{
+  "version": "adventure.v1",
+  "source": "стройка_ресурсы_производство_05_июля_26.xlsx",
+  "sha256": "afa58bdde79a6e2dd3ef589bb2aa145313a1cf1a9c2f9d3d60a66d2991c2b37e",
+  "summonVariant": 2,
+  "stages": [
+    {
+      "id": "1-1",
+      "chapter": 1,
+      "number": 1,
+      "power": 778,
+      "minLevel": 3,
+      "maxLevel": 4,
+      "formation": "",
+      "platinum": 1000,
+      "spirit": 1000,
+      "badges": 5,
+      "source": "Кампания!A2:E2"
+    },
+    {
+      "id": "1-2",
+      "chapter": 1,
+      "number": 2,
+      "power": 671,
+      "minLevel": 4,
+      "maxLevel": 5,
+      "formation": "",
+      "platinum": 1000,
+      "spirit": 1000,
+      "badges": 5,
+      "source": "Кампания!A3:E3"
+    },
+    {
+      "id": "1-3",
+      "chapter": 1,
+      "number": 3,
+      "power": 1048,
+      "minLevel": 5,
+      "maxLevel": 6,
+      "formation": "",
+      "platinum": 1000,
+      "spirit": 1000,
+      "badges": 5,
+      "source": "Кампания!A4:E4"
+    },
+    {
+      "id": "1-4",
+      "chapter": 1,
+      "number": 4,
+      "power": 1485,
+      "minLevel": 7,
+      "maxLevel": 8,
+      "formation": "",
+      "platinum": 1000,
+      "spirit": 1000,
+      "badges": 5,
+      "source": "Кампания!A5:E5"
+    },
+    {
+      "id": "1-5",
+      "chapter": 1,
+      "number": 5,
+      "power": 1091,
+      "minLevel": 7,
+      "maxLevel": 9,
+      "formation": "воит",
+      "platinum": 1000,
+      "spirit": 1000,
+      "badges": 5,
+      "source": "Кампания!A6:E6"
+    },
+    {
+      "id": "1-6",
+      "chapter": 1,
+      "number": 6,
+      "power": 1711,
+      "minLevel": 8,
+      "maxLevel": 9,
+      "formation": "охот",
+      "platinum": 1000,
+      "spirit": 1000,
+      "badges": 5,
+      "source": "Кампания!A7:E7"
+    },
+    {
+      "id": "1-7",
+      "chapter": 1,
+      "number": 7,
+      "power": 1599,
+      "minLevel": 8,
+      "maxLevel": 9,
+      "formation": "воит и охот",
+      "platinum": 1000,
+      "spirit": 1000,
+      "badges": 5,
+      "source": "Кампания!A8:E8"
+    },
+    {
+      "id": "1-8",
+      "chapter": 1,
+      "number": 8,
+      "power": 1802,
+      "minLevel": 10,
+      "maxLevel": 11,
+      "formation": "воит и чар",
+      "platinum": 1000,
+      "spirit": 1000,
+      "badges": 5,
+      "source": "Кампания!A9:E9"
+    },
+    {
+      "id": "2-1",
+      "chapter": 2,
+      "number": 1,
+      "power": 1697,
+      "minLevel": 10,
+      "maxLevel": 11,
+      "formation": "все",
+      "platinum": 2000,
+      "spirit": 2000,
+      "badges": 10,
+      "source": "Кампания!A10:E10"
+    },
+    {
+      "id": "2-2",
+      "chapter": 2,
+      "number": 2,
+      "power": 1791,
+      "minLevel": 10,
+      "maxLevel": 11,
+      "formation": "все",
+      "platinum": 2000,
+      "spirit": 2000,
+      "badges": 10,
+      "source": "Кампания!A11:E11"
+    },
+    {
+      "id": "2-3",
+      "chapter": 2,
+      "number": 3,
+      "power": 2527,
+      "minLevel": 12,
+      "maxLevel": 13,
+      "formation": "все",
+      "platinum": 2000,
+      "spirit": 2000,
+      "badges": 10,
+      "source": "Кампания!A12:E12"
+    },
+    {
+      "id": "2-4",
+      "chapter": 2,
+      "number": 4,
+      "power": 2030,
+      "minLevel": 12,
+      "maxLevel": 13,
+      "formation": "все",
+      "platinum": 2000,
+      "spirit": 2000,
+      "badges": 10,
+      "source": "Кампания!A13:E13"
+    },
+    {
+      "id": "2-5",
+      "chapter": 2,
+      "number": 5,
+      "power": 2531,
+      "minLevel": 13,
+      "maxLevel": 14,
+      "formation": "все",
+      "platinum": 2000,
+      "spirit": 2000,
+      "badges": 10,
+      "source": "Кампания!A14:E14"
+    },
+    {
+      "id": "2-6",
+      "chapter": 2,
+      "number": 6,
+      "power": 3054,
+      "minLevel": 13,
+      "maxLevel": 14,
+      "formation": "все",
+      "platinum": 2000,
+      "spirit": 2000,
+      "badges": 10,
+      "source": "Кампания!A15:E15"
+    },
+    {
+      "id": "2-7",
+      "chapter": 2,
+      "number": 7,
+      "power": 3173,
+      "minLevel": 14,
+      "maxLevel": 15,
+      "formation": "все",
+      "platinum": 2000,
+      "spirit": 2000,
+      "badges": 10,
+      "source": "Кампания!A16:E16"
+    },
+    {
+      "id": "2-8",
+      "chapter": 2,
+      "number": 8,
+      "power": 3444,
+      "minLevel": 14,
+      "maxLevel": 15,
+      "formation": "все",
+      "platinum": 2000,
+      "spirit": 2000,
+      "badges": 10,
+      "source": "Кампания!A17:E17"
+    },
+    {
+      "id": "2-9",
+      "chapter": 2,
+      "number": 9,
+      "power": 4934,
+      "minLevel": 16,
+      "maxLevel": 18,
+      "formation": "все",
+      "platinum": 2000,
+      "spirit": 2000,
+      "badges": 10,
+      "source": "Кампания!A18:E18"
+    },
+    {
+      "id": "2-10",
+      "chapter": 2,
+      "number": 10,
+      "power": 6170,
+      "minLevel": 16,
+      "maxLevel": 19,
+      "formation": "все",
+      "platinum": 2000,
+      "spirit": 2000,
+      "badges": 10,
+      "source": "Кампания!A19:E19"
+    },
+    {
+      "id": "3-1",
+      "chapter": 3,
+      "number": 1,
+      "power": 4969,
+      "minLevel": 19,
+      "maxLevel": 20,
+      "formation": "все",
+      "platinum": 4000,
+      "spirit": 4000,
+      "badges": 20,
+      "source": "Кампания!A20:E20"
+    },
+    {
+      "id": "3-2",
+      "chapter": 3,
+      "number": 2,
+      "power": 5729,
+      "minLevel": 20,
+      "maxLevel": 21,
+      "formation": "все",
+      "platinum": 4000,
+      "spirit": 4000,
+      "badges": 20,
+      "source": "Кампания!A21:E21"
+    },
+    {
+      "id": "3-3",
+      "chapter": 3,
+      "number": 3,
+      "power": 7661,
+      "minLevel": 21,
+      "maxLevel": 23,
+      "formation": "все",
+      "platinum": 4000,
+      "spirit": 4000,
+      "badges": 20,
+      "source": "Кампания!A22:E22"
+    },
+    {
+      "id": "3-4",
+      "chapter": 3,
+      "number": 4,
+      "power": 9348,
+      "minLevel": 22,
+      "maxLevel": 23,
+      "formation": "все",
+      "platinum": 4000,
+      "spirit": 4000,
+      "badges": 20,
+      "source": "Кампания!A23:E23"
+    },
+    {
+      "id": "3-5",
+      "chapter": 3,
+      "number": 5,
+      "power": 5705,
+      "minLevel": 22,
+      "maxLevel": 24,
+      "formation": "все",
+      "platinum": 4000,
+      "spirit": 4000,
+      "badges": 20,
+      "source": "Кампания!A24:E24"
+    },
+    {
+      "id": "3-6",
+      "chapter": 3,
+      "number": 6,
+      "power": 8194,
+      "minLevel": 24,
+      "maxLevel": 26,
+      "formation": "все",
+      "platinum": 4000,
+      "spirit": 4000,
+      "badges": 20,
+      "source": "Кампания!A25:E25"
+    },
+    {
+      "id": "3-7",
+      "chapter": 3,
+      "number": 7,
+      "power": 12680,
+      "minLevel": 26,
+      "maxLevel": 27,
+      "formation": "все",
+      "platinum": 4000,
+      "spirit": 4000,
+      "badges": 20,
+      "source": "Кампания!A26:E26"
+    },
+    {
+      "id": "3-8",
+      "chapter": 3,
+      "number": 8,
+      "power": 7184,
+      "minLevel": 27,
+      "maxLevel": 28,
+      "formation": "все",
+      "platinum": 4000,
+      "spirit": 4000,
+      "badges": 20,
+      "source": "Кампания!A27:E27"
+    },
+    {
+      "id": "3-9",
+      "chapter": 3,
+      "number": 9,
+      "power": 10410,
+      "minLevel": 27,
+      "maxLevel": 29,
+      "formation": "все",
+      "platinum": 4000,
+      "spirit": 4000,
+      "badges": 20,
+      "source": "Кампания!A28:E28"
+    },
+    {
+      "id": "3-10",
+      "chapter": 3,
+      "number": 10,
+      "power": 10250,
+      "minLevel": 28,
+      "maxLevel": 30,
+      "formation": "все",
+      "platinum": 4000,
+      "spirit": 4000,
+      "badges": 20,
+      "source": "Кампания!A29:E29"
+    },
+    {
+      "id": "3-11",
+      "chapter": 3,
+      "number": 11,
+      "power": 11630,
+      "minLevel": 29,
+      "maxLevel": 30,
+      "formation": "все",
+      "platinum": 4000,
+      "spirit": 4000,
+      "badges": 20,
+      "source": "Кампания!A30:E30"
+    },
+    {
+      "id": "3-12",
+      "chapter": 3,
+      "number": 12,
+      "power": 17880,
+      "minLevel": 31,
+      "maxLevel": 33,
+      "formation": "все",
+      "platinum": 4000,
+      "spirit": 4000,
+      "badges": 20,
+      "source": "Кампания!A31:E31"
+    },
+    {
+      "id": "4-1",
+      "chapter": 4,
+      "number": 1,
+      "power": 9931,
+      "minLevel": 30,
+      "maxLevel": 31,
+      "formation": "все",
+      "platinum": 10000,
+      "spirit": 10000,
+      "badges": 30,
+      "source": "Кампания!A32:E32"
+    },
+    {
+      "id": "4-2",
+      "chapter": 4,
+      "number": 2,
+      "power": 13700,
+      "minLevel": 30,
+      "maxLevel": 33,
+      "formation": "все",
+      "platinum": 10000,
+      "spirit": 10000,
+      "badges": 30,
+      "source": "Кампания!A33:E33"
+    },
+    {
+      "id": "4-3",
+      "chapter": 4,
+      "number": 3,
+      "power": 12460,
+      "minLevel": 32,
+      "maxLevel": 34,
+      "formation": "все",
+      "platinum": 10000,
+      "spirit": 10000,
+      "badges": 30,
+      "source": "Кампания!A34:E34"
+    },
+    {
+      "id": "4-4",
+      "chapter": 4,
+      "number": 4,
+      "power": 19540,
+      "minLevel": 33,
+      "maxLevel": 34,
+      "formation": "все",
+      "platinum": 10000,
+      "spirit": 10000,
+      "badges": 30,
+      "source": "Кампания!A35:E35"
+    },
+    {
+      "id": "4-5",
+      "chapter": 4,
+      "number": 5,
+      "power": 22760,
+      "minLevel": 34,
+      "maxLevel": 36,
+      "formation": "все",
+      "platinum": 10000,
+      "spirit": 10000,
+      "badges": 30,
+      "source": "Кампания!A36:E36"
+    },
+    {
+      "id": "4-6",
+      "chapter": 4,
+      "number": 6,
+      "power": 15870,
+      "minLevel": 35,
+      "maxLevel": 36,
+      "formation": "все",
+      "platinum": 10000,
+      "spirit": 10000,
+      "badges": 30,
+      "source": "Кампания!A37:E37"
+    },
+    {
+      "id": "4-7",
+      "chapter": 4,
+      "number": 7,
+      "power": 16900,
+      "minLevel": 36,
+      "maxLevel": 38,
+      "formation": "все",
+      "platinum": 10000,
+      "spirit": 10000,
+      "badges": 30,
+      "source": "Кампания!A38:E38"
+    },
+    {
+      "id": "4-8",
+      "chapter": 4,
+      "number": 8,
+      "power": 16460,
+      "minLevel": 37,
+      "maxLevel": 39,
+      "formation": "все",
+      "platinum": 10000,
+      "spirit": 10000,
+      "badges": 30,
+      "source": "Кампания!A39:E39"
+    },
+    {
+      "id": "4-9",
+      "chapter": 4,
+      "number": 9,
+      "power": 23220,
+      "minLevel": 38,
+      "maxLevel": 41,
+      "formation": "все",
+      "platinum": 10000,
+      "spirit": 10000,
+      "badges": 30,
+      "source": "Кампания!A40:E40"
+    },
+    {
+      "id": "4-10",
+      "chapter": 4,
+      "number": 10,
+      "power": 19840,
+      "minLevel": 39,
+      "maxLevel": 41,
+      "formation": "все",
+      "platinum": 10000,
+      "spirit": 10000,
+      "badges": 30,
+      "source": "Кампания!A41:E41"
+    },
+    {
+      "id": "4-11",
+      "chapter": 4,
+      "number": 11,
+      "power": 29550,
+      "minLevel": 41,
+      "maxLevel": 42,
+      "formation": "все",
+      "platinum": 10000,
+      "spirit": 10000,
+      "badges": 30,
+      "source": "Кампания!A42:E42"
+    },
+    {
+      "id": "4-12",
+      "chapter": 4,
+      "number": 12,
+      "power": 32330,
+      "minLevel": 41,
+      "maxLevel": 45,
+      "formation": "все",
+      "platinum": 10000,
+      "spirit": 10000,
+      "badges": 30,
+      "source": "Кампания!A43:E43"
+    },
+    {
+      "id": "5-1",
+      "chapter": 5,
+      "number": 1,
+      "power": 16270,
+      "minLevel": 45,
+      "maxLevel": 46,
+      "formation": "все",
+      "platinum": 20000,
+      "spirit": 20000,
+      "badges": 40,
+      "source": "Кампания!A44:E44"
+    },
+    {
+      "id": "5-2",
+      "chapter": 5,
+      "number": 2,
+      "power": 28080,
+      "minLevel": 46,
+      "maxLevel": 47,
+      "formation": "все",
+      "platinum": 20000,
+      "spirit": 20000,
+      "badges": 40,
+      "source": "Кампания!A45:E45"
+    },
+    {
+      "id": "5-3",
+      "chapter": 5,
+      "number": 3,
+      "power": 40310,
+      "minLevel": 48,
+      "maxLevel": 49,
+      "formation": "все",
+      "platinum": 20000,
+      "spirit": 20000,
+      "badges": 40,
+      "source": "Кампания!A46:E46"
+    },
+    {
+      "id": "5-4",
+      "chapter": 5,
+      "number": 4,
+      "power": 38880,
+      "minLevel": 49,
+      "maxLevel": 51,
+      "formation": "все",
+      "platinum": 20000,
+      "spirit": 20000,
+      "badges": 40,
+      "source": "Кампания!A47:E47"
+    },
+    {
+      "id": "5-5",
+      "chapter": 5,
+      "number": 5,
+      "power": 33220,
+      "minLevel": 50,
+      "maxLevel": 52,
+      "formation": "все",
+      "platinum": 20000,
+      "spirit": 20000,
+      "badges": 40,
+      "source": "Кампания!A48:E48"
+    },
+    {
+      "id": "5-6",
+      "chapter": 5,
+      "number": 6,
+      "power": 38540,
+      "minLevel": 51,
+      "maxLevel": 53,
+      "formation": "все",
+      "platinum": 20000,
+      "spirit": 20000,
+      "badges": 40,
+      "source": "Кампания!A49:E49"
+    },
+    {
+      "id": "5-7",
+      "chapter": 5,
+      "number": 7,
+      "power": 47710,
+      "minLevel": 51,
+      "maxLevel": 55,
+      "formation": "все",
+      "platinum": 20000,
+      "spirit": 20000,
+      "badges": 40,
+      "source": "Кампания!A50:E50"
+    },
+    {
+      "id": "5-8",
+      "chapter": 5,
+      "number": 8,
+      "power": 38880,
+      "minLevel": 52,
+      "maxLevel": 56,
+      "formation": "все",
+      "platinum": 20000,
+      "spirit": 20000,
+      "badges": 40,
+      "source": "Кампания!A51:E51"
+    },
+    {
+      "id": "5-9",
+      "chapter": 5,
+      "number": 9,
+      "power": 50200,
+      "minLevel": 54,
+      "maxLevel": 57,
+      "formation": "все",
+      "platinum": 20000,
+      "spirit": 20000,
+      "badges": 40,
+      "source": "Кампания!A52:E52"
+    },
+    {
+      "id": "5-10",
+      "chapter": 5,
+      "number": 10,
+      "power": 42660,
+      "minLevel": 55,
+      "maxLevel": 58,
+      "formation": "все",
+      "platinum": 20000,
+      "spirit": 20000,
+      "badges": 40,
+      "source": "Кампания!A53:E53"
+    },
+    {
+      "id": "5-11",
+      "chapter": 5,
+      "number": 11,
+      "power": 40420,
+      "minLevel": 56,
+      "maxLevel": 58,
+      "formation": "все",
+      "platinum": 20000,
+      "spirit": 20000,
+      "badges": 40,
+      "source": "Кампания!A54:E54"
+    },
+    {
+      "id": "5-12",
+      "chapter": 5,
+      "number": 12,
+      "power": 61350,
+      "minLevel": 57,
+      "maxLevel": 60,
+      "formation": "все",
+      "platinum": 20000,
+      "spirit": 20000,
+      "badges": 40,
+      "source": "Кампания!A55:E55"
+    },
+    {
+      "id": "6-1",
+      "chapter": 6,
+      "number": 1,
+      "power": 47850,
+      "minLevel": 61,
+      "maxLevel": 62,
+      "formation": "все",
+      "platinum": 30000,
+      "spirit": 30000,
+      "badges": 50,
+      "source": "Кампания!A56:E56"
+    }
+  ],
+  "summons": [
+    {
+      "id": "ordinary",
+      "name": "Обычная книга призыва",
+      "donation": 100,
+      "odds": [
+        {
+          "rarity": 2,
+          "weight": 1000
+        },
+        {
+          "rarity": 1,
+          "weight": 9000
+        }
+      ],
+      "source": "призывы!G6:K7"
+    },
+    {
+      "id": "myth",
+      "name": "Мифическая книга призыва",
+      "donation": 500,
+      "odds": [
+        {
+          "rarity": 3,
+          "weight": 1000
+        },
+        {
+          "rarity": 2,
+          "weight": 9000
+        }
+      ],
+      "source": "призывы!G10:K11"
+    },
+    {
+      "id": "divine",
+      "name": "Божественная книга призыва",
+      "donation": 1000,
+      "odds": [
+        {
+          "rarity": 4,
+          "weight": 1000
+        },
+        {
+          "rarity": 3,
+          "weight": 9000
+        }
+      ],
+      "source": "призывы!G15:K16"
+    }
+  ],
+  "boosters": [
+    {
+      "id": "1m",
+      "name": "1 мин",
+      "seconds": 60,
+      "donation": 5,
+      "source": "стоимость ускорителей донат!B2"
+    },
+    {
+      "id": "5m",
+      "name": "5 мин",
+      "seconds": 300,
+      "donation": 10,
+      "source": "стоимость ускорителей донат!C2"
+    },
+    {
+      "id": "15m",
+      "name": "15 мин",
+      "seconds": 900,
+      "donation": 25,
+      "source": "стоимость ускорителей донат!D2"
+    },
+    {
+      "id": "30m",
+      "name": "30 мин",
+      "seconds": 1800,
+      "donation": 40,
+      "source": "стоимость ускорителей донат!E2"
+    },
+    {
+      "id": "1h",
+      "name": "1 ч",
+      "seconds": 3600,
+      "donation": 75,
+      "source": "стоимость ускорителей донат!F2"
+    },
+    {
+      "id": "2h",
+      "name": "2 ч",
+      "seconds": 7200,
+      "donation": 120,
+      "source": "стоимость ускорителей донат!G2"
+    },
+    {
+      "id": "8h",
+      "name": "8 ч",
+      "seconds": 28800,
+      "donation": 400,
+      "source": "стоимость ускорителей донат!H2"
+    },
+    {
+      "id": "1d",
+      "name": "1 день",
+      "seconds": 86400,
+      "donation": 1200,
+      "source": "стоимость ускорителей донат!I2"
+    },
+    {
+      "id": "3d",
+      "name": "3 дня",
+      "seconds": 259200,
+      "donation": 3600,
+      "source": "стоимость ускорителей донат!J2"
+    },
+    {
+      "id": "7d",
+      "name": "7 дней",
+      "seconds": 604800,
+      "donation": 7000,
+      "source": "стоимость ускорителей донат!K2"
+    }
+  ],
+  "resourcePacks": [
+    {
+      "amount": 1000,
+      "donation": 10
+    },
+    {
+      "amount": 5000,
+      "donation": 45
+    },
+    {
+      "amount": 10000,
+      "donation": 85
+    },
+    {
+      "amount": 25000,
+      "donation": 200
+    },
+    {
+      "amount": 50000,
+      "donation": 375
+    },
+    {
+      "amount": 100000,
+      "donation": 700
+    },
+    {
+      "amount": 250000,
+      "donation": 1600
+    },
+    {
+      "amount": 500000,
+      "donation": 3000
+    },
+    {
+      "amount": 1000000,
+      "donation": 5600
+    },
+    {
+      "amount": 3000000,
+      "donation": 15000
+    }
+  ]
+}

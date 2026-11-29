@@ -162,7 +162,7 @@ namespace AncientServer.Data
                 e.HasIndex(b => b.TargetId).IsUnique().HasFilter("\"Active\" AND \"Kind\" = 'camp'");
                 e.HasOne<Player>().WithMany().HasForeignKey(b => b.PlayerId).OnDelete(DeleteBehavior.Cascade);
                 e.ToTable("Battles", t => t.HasCheckConstraint("CK_Battles_State",
-                    "\"Kind\" IN ('camp','dungeon','city') AND \"ReadyAtUtc\" >= \"StartedAtUtc\" AND " +
+                    "\"Kind\" IN ('camp','dungeon','city','campaign') AND \"ReadyAtUtc\" >= \"StartedAtUtc\" AND " +
                     "((\"Active\" AND \"FinishedAtUtc\" IS NULL AND \"FinalResultJson\" IS NULL AND NOT \"Cancelled\") OR " +
                     "(NOT \"Active\" AND \"FinishedAtUtc\" IS NOT NULL AND \"FinalResultJson\" IS NOT NULL))"));
             });
@@ -228,6 +228,32 @@ namespace AncientServer.Data
                     .OnDelete(DeleteBehavior.Cascade);
             });
 
+            modelBuilder.Entity<GameAccount>(e =>
+            {
+                e.ToTable("GameAccounts");
+                e.Property(a => a.Id).HasMaxLength(32);
+                e.Property(a => a.Login).HasMaxLength(20);
+                e.Property(a => a.LoginKey).HasMaxLength(60);
+                e.Property(a => a.PasswordHash).HasMaxLength(100);
+                e.HasIndex(a => a.LoginKey).IsUnique();
+            });
+            modelBuilder.Entity<CampaignClear>(e =>
+            {
+                e.ToTable("CampaignClears");
+                e.HasKey(c => new { c.PlayerId, c.StageId });
+                e.Property(c => c.StageId).HasMaxLength(24);
+                e.Property(c => c.BattleId).HasMaxLength(32);
+                e.HasOne<Player>().WithMany().HasForeignKey(c => c.PlayerId).OnDelete(DeleteBehavior.Cascade);
+            });
+            modelBuilder.Entity<GuildEvent>(e =>
+            {
+                e.ToTable("GuildEvents");
+                e.Property(g => g.Category).HasMaxLength(20);
+                e.Property(g => g.Text).HasMaxLength(350);
+                e.HasIndex(g => new { g.GuildId, g.OccurredAtUtc });
+                e.HasOne<Guild>().WithMany().HasForeignKey(g => g.GuildId).OnDelete(DeleteBehavior.Cascade);
+            });
+
             // Игрок
             modelBuilder.Entity<Player>(entity =>
             {
@@ -242,6 +268,9 @@ namespace AncientServer.Data
                 entity.Property(e => e.Id).HasMaxLength(32);
                 entity.Property(e => e.Username).HasMaxLength(20).IsRequired();
                 entity.HasIndex(e => e.Username).IsUnique();
+                entity.Property(p => p.CreationCommand).HasMaxLength(64);
+                entity.HasOne<GameAccount>().WithMany().HasForeignKey(p => p.AccountId).OnDelete(DeleteBehavior.Restrict);
+                entity.HasIndex(p => new { p.AccountId, p.CreationCommand }).IsUnique();
                 entity.Property(e => e.GuildId).HasMaxLength(32);
                 entity.Property(e => e.PasswordHash).HasMaxLength(100);
                 entity.Property(e => e.AvatarUrl).HasMaxLength(500);

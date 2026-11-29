@@ -55,9 +55,10 @@ internal static partial class EstateCommands
                 "shards" => await StartShardsAsync(db, player!, estate!, request, now, ct),
                 "badge-buy" => await BuyBadgeAsync(db, player!, request.Value, ct),
                 "heal" => await StartHealAsync(db, player!, estate!, request.TargetId, now, ct),
+                "market-buy" => await PurchaseAsync(db, player!, request, ct),
                 "booster-buy" => await BuyBoosterAsync(db, player!, request.Value, ct),
                 "boost" => await BoostAsync(db, player!, estate!, request, now, ct),
-                "guild-create" or "guild-join" or "guild-leave" or "guild-role" or "guild-transfer" or "research-select" or "research-contribute"
+                "guild-create" or "guild-join" or "guild-leave" or "guild-role" or "guild-transfer" or "guild-announcement" or "guild-task-claim" or "research-select" or "research-contribute"
                     => await GuildCommandAsync(db, player!, estate!, action, request, now, ct),
                 _ => throw new Rejected("INVALID_ACTION")
             };

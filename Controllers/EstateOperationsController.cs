@@ -39,6 +39,9 @@ public sealed class EstateOperationsController(AncientGameContext db, TimeProvid
     [HttpGet("catalog")]
     public IActionResult Catalog() => Ok(new { content = EstateContent.Data, extras = EstateExtraContent.Data, provisional = EstateContent.Provisional });
 
+    [HttpGet("market")]
+    public IActionResult Market() => Ok(new { offers = MarketCatalog.Offers, summons = AdventureContent.Data.Summons });
+
     private IActionResult Reply(EstateReply result) => result.Code switch
     {
         "OK" => Ok(new { code = result.Code, data = result.Data, replayed = result.Replayed }),

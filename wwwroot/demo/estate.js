@@ -10,7 +10,7 @@ import {
   names,
   selectOptions,
   toast,
-} from "./ui.js?v=6";
+} from "./ui.js?v=7";
 
 const rooms = [
   { kind: "kapishche", x: 608, y: 49 },
@@ -103,9 +103,9 @@ export function estate(game, root) {
     "Капище · ур. " + roomFor(game, "kapishche").level,
   );
   const shortcuts = el("div", null, "estate-shortcuts");
-  const store = action(shortcuts, "Лавка", () => showStore(game));
+  const store = action(shortcuts, "Магазин", () => showStore(game));
   store.prepend(art("assets/2e37a.png", "button-icon"));
-  const bag = action(shortcuts, "Запасы", () => showInventory(game));
+  const bag = action(shortcuts, "Схрон", () => showInventory(game));
   bag.prepend(art("assets/635b5.png", "button-icon"));
   head.append(shortcuts);
 
@@ -541,7 +541,7 @@ function showBooster(game, operation, spec) {
       );
       if (!owned.length) {
         block(panel, "Ускорителей нет");
-        action(panel, "Открыть лавку", () => showStore(game), {
+        action(panel, "Открыть магазин", () => showStore(game), {
           className: "gold",
         });
         return;
@@ -561,73 +561,10 @@ function showBooster(game, operation, spec) {
 
 function showStore(game) {
   game.roomPanel = game.operationPanel = null;
-  game.showPanel("Лавка", (panel) => {
-    const supply = block(panel, "Игровые запасы");
-    action(
-      supply,
-      "Значок · " +
-        count(game.heroCatalog.provisional.badgePlatinum) +
-        " платины",
-      async () => {
-        await game.command("badge-buy", "", "1");
-        await game.refresh();
-        toast("Значок добавлен в запасы");
-      },
-      { className: "gold" },
-    );
-    const boost = block(panel, "Ускорители");
-    for (const [duration, label, price] of boosterDurations.map(
-      ([key, label], index) => [
-        key,
-        label,
-        [5, 10, 25, 40, 75, 150, 400, 1200, 3600, 7000][index],
-      ],
-    )) {
-      const row = el("div", null, "store-item");
-      row.append(el("span", label));
-      action(row, count(price) + " златников", async () => {
-        await game.command("booster-buy", "", duration);
-        await game.refresh();
-        toast("Ускоритель добавлен в запасы");
-      });
-      boost.append(row);
-    }
-  });
+  return game.open("market");
 }
 
-async function showInventory(game) {
+function showInventory(game) {
   game.roomPanel = game.operationPanel = null;
-  const development = await game.request("heroes/development-wallet");
-  game.showPanel("Запасы", (panel) => {
-    const resources = block(panel, "Развитие героев");
-    resources.append(el("p", count(development.wallet?.badges) + " значков"));
-    for (let tier = 1; tier <= 6; tier++) {
-      resources.append(
-        el(
-          "p",
-          "Осколки · " +
-            tier +
-            " ступень — " +
-            count(development.wallet?.["shardsTier" + tier]),
-        ),
-      );
-    }
-    const boosts = game.estate.inventory.filter(
-      (entry) => entry.item.startsWith("booster-") && entry.amount > 0,
-    );
-    if (boosts.length) {
-      const bag = block(panel, "Ускорители");
-      for (const boost of boosts)
-        bag.append(
-          el(
-            "p",
-            (boosterDurations.find(
-              ([key]) => "booster-" + key === boost.item,
-            )?.[1] || boost.item) +
-              " · " +
-              count(boost.amount),
-          ),
-        );
-    }
-  });
+  return game.open("stash");
 }

@@ -96,6 +96,37 @@ public sealed class EstateGuildTests(PostgresFixture fixture) : IAsyncLifetime
     }
 
     [PostgresFact]
+    public async Task DailyGuildTask_CountsWinsAndPaysOnlyOnce()
+    {
+        var guild = await Create();
+        Assert.Equal("TASK_INCOMPLETE", (await Cmd("guild-task-claim", "camp")).Code);
+        await using (var db = fixture.CreateContext())
+        {
+            var now = _clock.Now;
+            db.AddRange(
+                new Battle { PlayerId = Owner, CityId = 1, SquadId = "fixture", CommandId = "won1", Kind = "camp",
+                    Active = false, ProfileId = "world.combat.provisional.v1", StartedAtUtc = now, ReadyAtUtc = now, FinishedAtUtc = now, SnapshotJson = "{}", PlannedResultJson = "{}", FinalResultJson = "{\"Outcome\":1}" },
+                new Battle { PlayerId = Owner, CityId = 1, SquadId = "fixture", CommandId = "lost", Kind = "camp",
+                    Active = false, ProfileId = "world.combat.provisional.v1", StartedAtUtc = now, ReadyAtUtc = now, FinishedAtUtc = now, SnapshotJson = "{}", PlannedResultJson = "{}", FinalResultJson = "{\"Outcome\":2}" });
+            await db.SaveChangesAsync();
+        }
+        Assert.Equal("TASK_INCOMPLETE", (await Cmd("guild-task-claim", "camp")).Code);
+        await using (var db = fixture.CreateContext())
+        {
+            var now = _clock.Now;
+            db.Add(new Battle { PlayerId = Owner, CityId = 1, SquadId = "fixture", CommandId = "won2", Kind = "camp",
+                Active = false, ProfileId = "world.combat.provisional.v1", StartedAtUtc = now, ReadyAtUtc = now, FinishedAtUtc = now, SnapshotJson = "{}", PlannedResultJson = "{}", FinalResultJson = "{\"Outcome\":1}" });
+            await db.SaveChangesAsync();
+        }
+        var replies = await Task.WhenAll(Cmd("guild-task-claim", "camp"), Cmd("guild-task-claim", "camp"));
+        Assert.Single(replies, r => r.Code == "OK");
+        Assert.Single(replies, r => r.Code == "TASK_CLAIMED");
+        await using var check = fixture.CreateContext();
+        Assert.Equal(200, (await check.Players.SingleAsync(x => x.Id == Owner)).DonationCoins);
+        Assert.Single(await check.Set<GuildEvent>().Where(x => x.GuildId == guild).ToListAsync());
+    }
+
+    [PostgresFact]
     public async Task TwoMembersAtLastPoint_AdvanceOnce_ThenStartNextLevelFromZero()
     {
         var guild = await Create();

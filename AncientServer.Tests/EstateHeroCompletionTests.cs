@@ -64,11 +64,28 @@ public sealed class EstateHeroCompletionTests(PostgresFixture fixture) : IAsyncL
             await db.SaveChangesAsync();
             platinum = (await db.Players.SingleAsync()).Platinum;
         }
-        Assert.Equal("OK", (await Cmd("hero-summon", "summon")).Code);
-        Assert.True((await Cmd("hero-summon", "summon")).Replayed);
+        Assert.Equal("SUMMON_TYPE_REQUIRED", (await Cmd("hero-summon", "missing")).Code);
+        Assert.Equal("BOOK_REQUIRED", (await Cmd("hero-summon", "myth", value: "myth")).Code);
+        Assert.Equal("OK", (await Cmd("hero-summon", "summon", value: "ordinary")).Code);
+        Assert.True((await Cmd("hero-summon", "summon", value: "ordinary")).Replayed);
+        Assert.Equal("BOOK_REQUIRED", (await Cmd("hero-summon", "extra", value: "ordinary")).Code);
         await using var check = fixture.CreateContext();
-        Assert.Equal(platinum - CompletionBalance.Data.SummonPlatinum, (await check.Players.SingleAsync()).Platinum);
+        Assert.Equal(platinum, (await check.Players.SingleAsync()).Platinum);
         Assert.Equal(CompletionBalance.Data.DuplicateFragments, await check.PlayerHeroFragments.SumAsync(x => x.Amount));
+    }
+
+    [PostgresFact]
+    public async Task MarketBuy_ValidatesOfferAndChargesExactlyOnce()
+    {
+        Assert.Equal("OFFER_UNAVAILABLE", (await Cmd("market-buy", "unknown", "missing", "1")).Code);
+        Assert.Equal("INVALID_REQUEST", (await Cmd("market-buy", "negative", "book-ordinary", "-1")).Code);
+        Assert.Equal("INSUFFICIENT_RESOURCES", (await Cmd("market-buy", "large", "book-divine", "1")).Code);
+        Assert.Equal("OK", (await Cmd("market-buy", "market", "book-ordinary", "1")).Code);
+        Assert.True((await Cmd("market-buy", "market", "book-ordinary", "1")).Replayed);
+        Assert.Equal("COMMAND_REUSED", (await Cmd("market-buy", "market", "book-ordinary", "2")).Code);
+        await using var db = fixture.CreateContext();
+        Assert.Equal(0, (await db.Players.SingleAsync()).DonationCoins);
+        Assert.Equal(1, (await db.Set<EstateInventory>().SingleAsync(e => e.Item == "summon-book:ordinary")).Amount);
     }
 
 }
