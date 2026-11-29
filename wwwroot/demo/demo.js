@@ -1,13 +1,16 @@
-import { $, action, art, block, count, el, heading, toast } from "./ui.js?v=7";
-import { world, worldAtlas } from "./world.js?v=7";
-import { estate } from "./estate.js?v=7";
-import { heroes } from "./heroes.js?v=7";
-import { battle } from "./battle.js?v=7";
+import { $, action, art, block, count, el, heading, toast } from "./ui.js?v=8";
+import { world, worldAtlas } from "./world.js?v=8";
+import { estate } from "./estate.js?v=8";
+import { heroes } from "./heroes.js?v=8";
+import { battle } from "./battle.js?v=8";
 
-import { sessionScreens } from "./session.js?v=7";
-import { market, stash } from "./market.js?v=7";
-import { campaign } from "./campaign.js?v=7";
-import { guild } from "./guild.js?v=7";
+import { sessionScreens } from "./session.js?v=8";
+import { exchange, market, stash } from "./market.js?v=8";
+import { campaign } from "./campaign.js?v=8";
+import { guild } from "./guild.js?v=8";
+
+import { profile, avatar } from "./profile.js?v=8";
+import { guide } from "./guide.js?v=8";
 
 const scenes = {
   map: world,
@@ -19,7 +22,10 @@ const scenes = {
   guild,
   campaign,
   market,
+  exchange,
   stash,
+  profile,
+  guide,
 };
 const scene = $("#scene");
 const drawer = $("#drawer");
@@ -45,6 +51,8 @@ const app = {
   command,
   march,
   logout,
+  resume,
+  characters: () => session.characters(true),
   registeredCommand,
 };
 const session = sessionScreens(app, enter, leaveCharacter);
@@ -55,7 +63,11 @@ function commandId() {
   ).join("");
 }
 
-async function request(path, { method = "GET", body, auth = "game" } = {}) {
+let restoring;
+async function request(
+  path,
+  { method = "GET", body, auth = "game", retry = true } = {},
+) {
   const token = auth === "account" ? app.accountToken : auth && app.token;
   const response = await fetch("/api/" + path, {
     method,
@@ -79,11 +91,36 @@ async function request(path, { method = "GET", body, auth = "game" } = {}) {
     }
   }
   if (!response.ok) {
-    if (response.status === 401 && token) {
-      if (auth === "account" && app.accountToken === token) logout();
-      else if (auth === "game" && app.token === token) {
+    if (
+      response.status === 401 &&
+      token &&
+      retry &&
+      (auth === "account" ? app.accountToken : app.token) === token
+    ) {
+      try {
+        restoring ??= request("session/web", { auth: false }).finally(() => {
+          restoring = null;
+        });
+        const saved = await restoring;
+        const same =
+          auth === "account"
+            ? app.accountLogin === saved.login
+            : saved.game?.playerId === app.owner;
+        if (
+          same &&
+          (auth === "account" ? saved.accountToken : saved.game?.token)
+        ) {
+          if (auth === "account") app.accountToken = saved.accountToken;
+          else app.token = saved.game.token;
+          return request(path, { method, body, auth, retry: false });
+        }
+      } catch (error) {
+        if (error.status !== 401) throw error;
+      }
+      if ((auth === "account" ? app.accountToken : app.token) === token) {
+        app.accountToken = null;
         leaveCharacter();
-        session.characters().catch((error) => toast(error.message));
+        session.credentials("login");
       }
     }
     const error = new Error(
@@ -162,6 +199,7 @@ async function refresh() {
   });
   $("#player").textContent = player.username;
   $("#player-level").textContent = "Уровень " + player.level;
+  $(".identity img").src = avatar(player.avatarUrl);
   const balances = app.estate?.wallet || player;
   const wallet = $("#wallet");
   wallet.replaceChildren();
@@ -234,7 +272,9 @@ function updateNav() {
           : app.tab;
     const active = button.dataset.tab === visibleTab;
     button.disabled =
-      !!app.player && !app.player.cityId && button.dataset.tab !== "map";
+      !!app.player &&
+      !app.player.cityId &&
+      !["map", "profile"].includes(button.dataset.tab);
     if (active) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
   }
@@ -307,7 +347,8 @@ function leaveCharacter() {
   $("#game").hidden = true;
 }
 
-function logout() {
+async function logout() {
+  await request("session/web/logout", { method: "POST", auth: false });
   sessionStorage.removeItem("ancient-account");
   app.accountToken = null;
   app.accountLogin = "";
@@ -315,20 +356,13 @@ function logout() {
   session.credentials();
 }
 
-$("#profile-menu").onclick = () =>
-  showPanel(app.player?.username || "Персонаж", (menu) => {
-    action(
-      menu,
-      "Персонажи",
-      () => {
-        if (app.accountToken) return session.characters();
-        logout();
-        toast("Войдите снова, чтобы выбрать персонажа.");
-      },
-      { className: "gold" },
-    );
-    action(menu, "Выйти", logout);
-  });
+async function resume(data) {
+  app.accountToken = data.accountToken ?? null;
+  app.accountLogin = data.login ?? "";
+  sessionStorage.removeItem("ancient-account");
+  if (data.game) return enter(data.game);
+  return session.characters();
+}
 
 $("#game").addEventListener("click", (event) => {
   const button = event.target.closest("button[data-tab]");
@@ -339,8 +373,8 @@ $("#game").addEventListener("click", (event) => {
 async function enter(selected) {
   app.token = selected.token;
   app.owner = selected.playerId;
-  sessionStorage.setItem("ancient-token", app.token);
-  sessionStorage.setItem("ancient-owner", app.owner);
+  sessionStorage.removeItem("ancient-token");
+  sessionStorage.removeItem("ancient-owner");
   closePanel();
   $("#login").hidden = true;
   $("#game").hidden = false;
@@ -365,10 +399,49 @@ setInterval(async () => {
     polling = false;
   }
 }, 1000);
-if (app.token) enter({ token: app.token, playerId: app.owner });
-else if (app.accountToken)
-  session.characters().catch((error) => toast(error.message));
-else session.credentials();
+async function boot() {
+  const gate = $("#login");
+  gate.replaceChildren(el("span", "Загружаю персонажа…", "scene-loading"));
+  try {
+    const durable = await request("session/web", { auth: false }).catch(
+      allowExpired,
+    );
+    if (durable) return resume(durable);
+    if (app.accountToken) {
+      const saved = await request("session/web/remember-account", {
+        method: "POST",
+        auth: "account",
+        body: { playerId: app.owner },
+        retry: false,
+      }).catch(allowExpired);
+      if (saved && (!app.owner || saved.game?.playerId === app.owner))
+        return resume(saved);
+    }
+    if (app.token) {
+      const saved = await request("session/web/remember-player", {
+        method: "POST",
+        retry: false,
+      }).catch(allowExpired);
+      if (saved) return resume(saved);
+    }
+    app.accountToken = null;
+    leaveCharacter();
+    session.credentials();
+  } catch (error) {
+    gate.replaceChildren();
+    const message = block(
+      gate,
+      "Сервер пока недоступен",
+      "Подключитесь снова, чтобы открыть сохранённого персонажа.",
+    );
+    action(message, "Повторить", boot, { className: "gold" });
+  }
+}
+function allowExpired(error) {
+  if (error.status === 401) return null;
+  throw error;
+}
+boot();
 
 const marchNames = {
   camp: "Лагерь",

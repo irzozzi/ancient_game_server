@@ -1301,6 +1301,32 @@ namespace AncientServer.Migrations
                     b.ToTable("SupportTickets");
                 });
 
+            modelBuilder.Entity("AncientServer.Models.WebSession", b =>
+                {
+                    b.Property<string>("TokenHash")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<string>("AccountId")
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTime>("ExpiresAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("PlayerId")
+                        .HasColumnType("character varying(32)");
+
+                    b.HasKey("TokenHash");
+
+                    b.HasIndex("AccountId");
+
+                    b.HasIndex("ExpiresAtUtc");
+
+                    b.HasIndex("PlayerId");
+
+                    b.ToTable("WebSessions", (string)null);
+                });
+
             modelBuilder.Entity("AncientServer.Models.Battle", b =>
                 {
                     b.HasOne("AncientServer.Models.Player", null)
@@ -1598,6 +1624,19 @@ namespace AncientServer.Migrations
                         .HasPrincipalKey("Id", "PlayerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("AncientServer.Models.WebSession", b =>
+                {
+                    b.HasOne("AncientServer.Models.GameAccount", null)
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("AncientServer.Models.Player", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.SetNull);
                 });
 
             modelBuilder.Entity("AncientServer.Models.Estate", b =>

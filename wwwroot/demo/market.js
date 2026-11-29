@@ -8,8 +8,9 @@ import {
   heading,
   portrait,
   selectOptions,
+  supplyTiles,
   toast,
-} from "./ui.js?v=7";
+} from "./ui.js?v=8";
 
 const currencies = {
   platinum: "Платина",
@@ -54,8 +55,85 @@ function tabs(root, options, current, change) {
 }
 
 export async function market(game, root) {
-  root.classList.add("market-scene");
+  const data = await game.request("estate/storefront");
+  root.classList.add("storefront-scene");
   const title = heading(root, "Магазин");
+  action(title, "Схрон", () => game.open("stash"));
+  action(title, "Игровая лавка", () => game.open("exchange"));
+  const shelf = el("div", null, "storefront-shelf");
+  const gift = el("article", null, "storefront-card gift-card");
+  const crest = gameIcon("chest");
+  const details = el("div", null, "storefront-items");
+  details.append(
+    el("h3", "Ежедневный подарок"),
+    supplyTiles(data.dailyGift.reward),
+  );
+  gift.append(crest, details);
+  action(
+    gift,
+    data.dailyGift.claimed ? "Получен сегодня" : "Забрать бесплатно",
+    async () => {
+      const claim = await game.command("store-gift");
+      await game.open("market");
+      revealSupplies(game, "Подарок получен", claim.data.reward);
+    },
+    { className: "gold storefront-buy", disabled: data.dailyGift.claimed },
+  );
+  shelf.append(gift);
+  for (const pack of data.packs) {
+    const card = el("article", null, "storefront-card");
+    const description = el("div", null, "storefront-items");
+    description.append(el("h3", pack.name), supplyTiles(pack.reward));
+    card.append(gameIcon("chest"), description);
+    action(
+      card,
+      count(pack.rubles) + " ₽",
+      () => packDetails(game, pack, data.demoCheckout),
+      { className: "gold storefront-buy" },
+    );
+    shelf.append(card);
+  }
+  if (data.demoCheckout)
+    root.append(
+      el(
+        "p",
+        "Тестовый магазин · покупки без списания денег",
+        "storefront-note",
+      ),
+    );
+  root.append(shelf);
+}
+
+function packDetails(game, pack, canTest) {
+  game.showPanel(pack.name, (panel) => {
+    const receipt = block(panel, "Состав набора", count(pack.rubles) + " ₽");
+    receipt.append(supplyTiles(pack.reward));
+    if (canTest)
+      action(
+        receipt,
+        "Получить в демо",
+        async () => {
+          const purchase = await game.command("store-test-buy", pack.id);
+          await game.open("market", { keepScroll: true });
+          revealSupplies(game, "Тестовый набор получен", purchase.data.reward);
+        },
+        { className: "gold" },
+      );
+    else receipt.append(el("p", "Оплата пока недоступна.", "muted"));
+  });
+}
+
+function revealSupplies(game, title, supplies) {
+  game.showPanel(title, (panel) => {
+    panel.append(supplyTiles(supplies));
+    action(panel, "В схрон", () => game.open("stash"), { className: "gold" });
+  });
+}
+
+export async function exchange(game, root) {
+  root.classList.add("market-scene");
+  const title = heading(root, "Игровая лавка");
+  action(title, "К наборам", () => game.open("market"));
   action(title, "Схрон", () => game.open("stash"));
   const data = await game.request("estate/market");
   const category = game.marketCategory ?? "resources";
@@ -70,7 +148,7 @@ export async function market(game, root) {
     category,
     (value) => {
       game.marketCategory = value;
-      return game.open("market", { reload: false });
+      return game.open("exchange", { reload: false });
     },
   );
   const shelf = el("div", null, "market-grid");
@@ -123,7 +201,7 @@ function buy(game, offer, data) {
           offer.id,
           quantity.value,
         );
-        await game.open("market", { keepScroll: true });
+        await game.open("exchange", { keepScroll: true });
         toast("Получено " + count(response.data.amount) + " шт.");
       },
       { className: "gold" },
@@ -198,9 +276,9 @@ export async function summoning(game) {
         { className: "gold", disabled: amount < 1 },
       );
       if (!amount)
-        action(card, "Книги в магазине", () => {
+        action(card, "Книги в лавке", () => {
           game.marketCategory = "summon";
-          return game.open("market");
+          return game.open("exchange");
         });
     }
   });
@@ -210,6 +288,7 @@ export async function stash(game, root) {
   root.classList.add("stash-scene");
   const title = heading(root, "Схрон");
   action(title, "Магазин", () => game.open("market"));
+  action(title, "Игровая лавка", () => game.open("exchange"));
   const category = game.stashCategory ?? "resources";
   tabs(
     root,

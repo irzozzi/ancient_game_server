@@ -24,10 +24,10 @@ namespace AncientServer.Services
         internal const string AccountScheme = "GameAccount";
         internal static string AccountAudience(string audience) => audience + ".account";
 
-        public string GenerateAccountToken(GameAccount account) =>
-            Sign(new[] { new Claim("accountId", account.Id) }, AccountAudience(_audience), DateTime.UtcNow.AddHours(_expireHours));
+        public string GenerateAccountToken(GameAccount account, DateTime? limit = null) =>
+            Sign(new[] { new Claim("accountId", account.Id) }, AccountAudience(_audience), Expiration(limit));
 
-        public string GenerateToken(Player player)
+        public string GenerateToken(Player player, DateTime? limit = null)
         {
             var claims = new List<Claim>
             {
@@ -36,7 +36,13 @@ namespace AncientServer.Services
                 new Claim("level", player.Level.ToString())
             };
 
-            return Sign(claims, _audience, DateTime.UtcNow.AddHours(_expireHours));
+            return Sign(claims, _audience, Expiration(limit));
+        }
+
+        private DateTime Expiration(DateTime? limit)
+        {
+            var expiration = DateTime.UtcNow.AddHours(_expireHours);
+            return limit is { } value && value < expiration ? value : expiration;
         }
 
         private string Sign(IEnumerable<Claim> claims, string audience, DateTime expires)

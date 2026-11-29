@@ -1,5 +1,5 @@
-import { $, action, art, el, toast } from "./ui.js?v=7";
-import { atlas, cityName } from "./atlas.js?v=7";
+import { $, action, art, el, toast } from "./ui.js?v=8";
+import { atlas, cityName } from "./atlas.js?v=8";
 
 export function sessionScreens(game, enter, leaveCharacter) {
   const gate = $("#login");
@@ -103,14 +103,15 @@ export function sessionScreens(game, enter, leaveCharacter) {
         const data = await game.request("session/" + next, {
           method: "POST",
           auth: false,
-          body: { login: activeLogin, password: password.value },
+          body: {
+            login: activeLogin,
+            password: password.value,
+            rememberWeb: true,
+          },
         });
         if (!current()) return;
         form.reset();
-        game.accountToken = data.accountToken;
-        game.accountLogin = data.login;
-        sessionStorage.setItem("ancient-account", game.accountToken);
-        await characters();
+        await game.resume(data);
       } catch (error) {
         if (current()) toast(error.message);
       } finally {
@@ -126,8 +127,17 @@ export function sessionScreens(game, enter, leaveCharacter) {
     );
   }
 
-  async function characters() {
-    if (!game.accountToken) return credentials();
+  async function characters(switching = false) {
+    if (!game.accountToken) {
+      activeLogin = game.player?.username ?? activeLogin;
+      leaveCharacter();
+      return credentials();
+    }
+    if (switching)
+      await game.request("session/characters/leave", {
+        method: "POST",
+        auth: "account",
+      });
     leaveCharacter();
     const { board, header, current } = mount(
       "Выбор персонажа",

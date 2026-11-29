@@ -1,0 +1,14 @@
+{
+  "version": "storefront-demo.v1",
+  "gift": {
+    "platinum": 1000,
+    "spirit": 1000,
+    "zlatniki": 50,
+    "boosters": 1
+  },
+  "packs": [
+    { "id": "hearth", "name": "Запасы для очага", "rubles": 999, "reward": { "platinum": 24500, "spirit": 2247, "zlatniki": 0, "boosters": 1 } },
+    { "id": "workshop", "name": "Запасы для мастерских", "rubles": 1999, "reward": { "platinum": 187000, "spirit": 18700, "zlatniki": 0, "boosters": 4 } },
+    { "id": "fortress", "name": "Запасы для крепости", "rubles": 3999, "reward": { "platinum": 519000, "spirit": 51700, "zlatniki": 0, "boosters": 10 } }
+  ]
+}

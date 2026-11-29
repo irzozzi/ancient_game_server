@@ -1,4 +1,4 @@
-import { action, art, el, heading, selectOptions, toast } from "./ui.js?v=7";
+import { action, art, el, heading, selectOptions, toast } from "./ui.js?v=8";
 
 const elements = {
   earth: "Земля",

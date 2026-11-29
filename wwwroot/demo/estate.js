@@ -6,11 +6,12 @@ import {
   count,
   el,
   heading,
+  gameIcon,
   meter,
   names,
   selectOptions,
   toast,
-} from "./ui.js?v=7";
+} from "./ui.js?v=8";
 
 const rooms = [
   { kind: "kapishche", x: 608, y: 49 },
@@ -88,6 +89,64 @@ function roomImage(spec, room) {
   return "assets/" + file + ".png";
 }
 
+function requirements(definition) {
+  const capital =
+    definition.kind === "kapishche"
+      ? definition.unlock
+      : Math.max(definition.unlock, definition.level);
+  const needed = definition.requirements.filter(
+    (entry) => entry.kind !== "kapishche",
+  );
+  const explicitCapital =
+    definition.requirements.find((entry) => entry.kind === "kapishche")
+      ?.level ?? 0;
+  return [
+    ...needed,
+    { kind: "kapishche", level: Math.max(explicitCapital, capital) },
+  ];
+}
+
+export function roomNextStep(game, kind, level, visited = new Set()) {
+  const current = roomFor(game, kind)?.level ?? 0;
+  if (current >= level || visited.has(kind)) return kind;
+  visited.add(kind);
+  const next = game.estateCatalog.content.buildings.find(
+    (entry) => entry.kind === kind && entry.level === current + 1,
+  );
+  const missing =
+    next &&
+    requirements(next).find(
+      (entry) => (roomFor(game, entry.kind)?.level ?? 0) < entry.level,
+    );
+  return missing
+    ? roomNextStep(game, missing.kind, missing.level, visited)
+    : kind;
+}
+
+export async function goToRoom(game, kind) {
+  await game.open("estate");
+  const spec = rooms.find((entry) => entry.kind === kind);
+  if (spec && game.tab === "estate") showRoom(game, spec);
+}
+
+const roomTips = {
+  kapishche:
+    "Уровень капища ограничивает уровни комнат и развитие героев. На определённых уровнях открываются новые комнаты и отряды.",
+  "platinum-workshop":
+    "Собирайте платину для строительства и улучшения комнат.",
+  "spirit-workshop":
+    "Здесь накапливается энергия духа для героев, цехов и лечения.",
+  storage:
+    "Увеличивает буфер каждой мастерской. Как только буфер заполнен, производство ждёт сбора.",
+  "shard-workshop":
+    "Заказывайте осколки для развития героев. Повышайте уровень цеха, чтобы открыть следующие ступени.",
+  "guild-hall": "Позволяет основать гильдию или вступить в существующую.",
+  hospital:
+    "Лечит раненых до полного здоровья. После лечения снова назначьте героя в отряд.",
+  forge: "Здесь можно делать и улучшать экипировку героев.",
+  garrison: "Здесь открываются возможности защиты города отрядами.",
+};
+
 export function estate(game, root) {
   root.classList.add("estate-scene");
   if (!game.estate) {
@@ -108,6 +167,37 @@ export function estate(game, root) {
   const bag = action(shortcuts, "Схрон", () => showInventory(game));
   bag.prepend(art("assets/635b5.png", "button-icon"));
   head.append(shortcuts);
+  const level = roomFor(game, "kapishche").level;
+  const nextCapital = game.estateCatalog.content.buildings.some(
+    (entry) => entry.kind === "kapishche" && entry.level === level + 1,
+  );
+  if (nextCapital) {
+    const next = roomNextStep(game, "kapishche", level + 1);
+    const hint = el("div", null, "estate-hint");
+    const construction = game.estate.operations.find(
+      (operation) => operation.kind === "build",
+    );
+    const target = construction?.roomKind ?? next;
+    const words = construction
+      ? (construction.status === "ready" ? "Заберите " : "Строится ") +
+        (names[target] ?? target).toLowerCase()
+      : next === "kapishche"
+        ? "Готово к улучшению капища"
+        : "Следующий шаг · " + names[next];
+    hint.append(gameIcon("ledger"), el("strong", words));
+    action(
+      hint,
+      "Открыть",
+      () =>
+        showRoom(
+          game,
+          rooms.find((entry) => entry.kind === target),
+        ),
+      { className: "gold" },
+    );
+    action(hint, "Задания", () => game.open("guide"));
+    root.append(hint);
+  }
 
   const landscape = el("div", null, "estate-building");
   landscape.append(art("assets/cc4fa.png", "estate-art"));
@@ -235,6 +325,7 @@ function showRoom(game, spec) {
     panel.append(art(roomImage(spec, room), "room-feature"));
     panel.append(
       el("p", level ? "Уровень " + level : "Свободная комната", "room-plaque"),
+      el("p", roomTips[spec.kind], "room-tip"),
     );
     for (const operation of active.filter(
       (entry) =>
@@ -260,37 +351,71 @@ function showRoom(game, spec) {
         });
     }
     if (next) {
-      const minimumCapital =
-        spec.kind === "kapishche"
-          ? next.unlock
-          : Math.max(next.unlock, next.level);
-      const missing = next.requirements.filter(
-        (entry) => (roomFor(game, entry.kind)?.level || 0) < entry.level,
+      const missing = requirements(next).filter(
+        (entry) => (roomFor(game, entry.kind)?.level ?? 0) < entry.level,
       );
-      if (
-        roomFor(game, "kapishche").level < minimumCapital &&
-        !missing.some((entry) => entry.kind === "kapishche")
-      )
-        missing.unshift({ kind: "kapishche", level: minimumCapital });
       const title = level
         ? "Улучшение до уровня " + next.level
         : "Открыть комнату";
-      const build = block(
-        panel,
-        title,
-        count(next.platinum) + " платины · " + clock(next.seconds),
+      const build = block(panel, title);
+      build.append(
+        el(
+          "p",
+          "Базовая цена " +
+            count(next.platinum) +
+            " платины · время " +
+            clock(next.seconds),
+        ),
       );
-      if (missing.length)
+      if (spec.kind === "kapishche") {
+        const limits = game.estateCatalog.extras.levels.find(
+          (entry) => entry.level === next.level,
+        );
+        const unlocks = game.estateCatalog.content.buildings
+          .filter((entry) => entry.level === 1 && entry.unlock === next.level)
+          .map((entry) => names[entry.kind])
+          .filter(Boolean);
         build.append(
           el(
             "p",
-            "Требуется " +
-              missing
-                .map((entry) => names[entry.kind] + " ур. " + entry.level)
-                .join(", "),
-            "muted",
+            "После улучшения комнаты можно поднимать до ур. " +
+              next.level +
+              ".",
           ),
         );
+        if (limits)
+          build.append(
+            el(
+              "p",
+              "Лимит героя " +
+                limits.heroLevelLimit +
+                " · отрядов " +
+                limits.squads,
+              "muted",
+            ),
+          );
+        if (unlocks.length)
+          build.append(el("p", "Откроются " + unlocks.join(", "), "accent"));
+      }
+      if (missing.length) {
+        const list = el("ul", null, "requirement-list");
+        for (const entry of missing) {
+          const row = el("li");
+          row.append(
+            el("span", names[entry.kind] + " · нужен ур. " + entry.level),
+          );
+          const nextKind = roomNextStep(game, entry.kind, entry.level);
+          if (nextKind !== spec.kind)
+            action(row, "Перейти", () =>
+              showRoom(
+                game,
+                rooms.find((candidate) => candidate.kind === nextKind),
+              ),
+            );
+          list.append(row);
+        }
+        build.append(list);
+      }
       if (construction && construction.roomKind !== spec.kind)
         build.append(el("p", "Строитель занят", "muted"));
       action(
@@ -541,9 +666,17 @@ function showBooster(game, operation, spec) {
       );
       if (!owned.length) {
         block(panel, "Ускорителей нет");
-        action(panel, "Открыть магазин", () => showStore(game), {
-          className: "gold",
-        });
+        action(
+          panel,
+          "Открыть лавку",
+          () => {
+            game.marketCategory = "boost";
+            return game.open("exchange");
+          },
+          {
+            className: "gold",
+          },
+        );
         return;
       }
       const duration = selectOptions(owned, "Ускоритель");

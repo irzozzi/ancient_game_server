@@ -8,7 +8,7 @@ import {
   heading,
   selectOptions,
   toast,
-} from "./ui.js?v=7";
+} from "./ui.js?v=8";
 
 export function openBattle(game, id, from = "campaign") {
   game.battleId = id;

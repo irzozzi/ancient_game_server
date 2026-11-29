@@ -196,6 +196,8 @@ namespace AncientServer.Controllers
                 player.Experience,
                 player.Platinum,
                 player.SpiritEnergy,
+                player.DonationCoins,
+                player.AvatarUrl,
                 player.ContinentId,
                 Continent = continent?.Name ?? "Не выбран",
                 Element = continent?.Element,

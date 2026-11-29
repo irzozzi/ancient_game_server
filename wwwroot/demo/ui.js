@@ -48,6 +48,8 @@ const errors = {
   SUMMON_TYPE_REQUIRED: "Выберите тип призыва.",
   BOOK_REQUIRED: "Нужна книга этого типа.",
   DAILY_LIMIT: "Дневной лимит уже достигнут.",
+  GIFT_CLAIMED: "Сегодня подарок уже получен.",
+  PAYMENTS_UNAVAILABLE: "Сейчас доступен просмотр наборов.",
   TASK_CLAIMED: "Награда уже получена.",
   TASK_INCOMPLETE: "Задание ещё не выполнено.",
   "Failed to fetch": "Связь с сервером прервалась.",
@@ -177,3 +179,24 @@ export function portrait(templateId, name, full = false) {
 }
 
 export const gameIcon = (name) => el("span", null, "game-icon icon-" + name);
+
+export function supplyTiles(reward) {
+  const list = el("ul", null, "supply-tiles");
+  for (const [key, label, icon] of [
+    ["platinum", "Платина", "97f1c"],
+    ["spirit", "Энергия духа", "74275"],
+    ["zlatniki", "Златники", "93112"],
+    ["boosters", "Ускорение 5 мин.", null],
+  ]) {
+    if (!reward[key]) continue;
+    const tile = el("li");
+    tile.title = label;
+    tile.append(
+      icon ? art("assets/" + icon + ".png") : gameIcon("ledger"),
+      el("strong", count(reward[key])),
+      el("small", label),
+    );
+    list.append(tile);
+  }
+  return list;
+}

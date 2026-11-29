@@ -7,19 +7,25 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>Древние</title>
-    <link rel="stylesheet" href="demo.css?v=7" />
-    <link rel="stylesheet" href="adventure.css?v=7" />
+    <link rel="stylesheet" href="demo.css?v=8" />
+    <link rel="stylesheet" href="adventure.css?v=8" />
+    <link rel="stylesheet" href="field-guide.css?v=8" />
   </head>
   <body>
     <section id="login" class="login" aria-label="Аккаунт"></section>
     <div id="game" hidden>
       <header class="hud">
-        <div class="identity">
+        <button
+          type="button"
+          class="identity"
+          data-tab="profile"
+          aria-label="Профиль персонажа"
+        >
           <img src="assets/c5014.png" alt="" />
           <div>
             <strong id="player"></strong><small id="player-level"></small>
           </div>
-        </div>
+        </button>
         <ul id="wallet" aria-label="Ресурсы"></ul>
         <div class="hud-controls">
           <button
@@ -32,11 +38,11 @@
           </button>
           <button
             type="button"
-            id="profile-menu"
-            aria-label="Меню персонажа"
-            title="Меню персонажа"
+            data-tab="guide"
+            aria-label="Задания"
+            title="Задания"
           >
-            ☰
+            <span class="game-icon icon-ledger" aria-hidden="true"></span>
           </button>
         </div>
       </header>
@@ -77,6 +83,6 @@
       <div id="drawer-content"></div>
     </dialog>
     <div id="toast" role="alert" hidden></div>
-    <script type="module" src="demo.js?v=7"></script>
+    <script type="module" src="demo.js?v=8"></script>
   </body>
 </html>

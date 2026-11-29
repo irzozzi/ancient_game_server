@@ -10,15 +10,17 @@ using Npgsql;
 
 namespace AncientServer.Controllers;
 
-[ApiController, Route("api/session")]
+[ApiController, Route("api/session"), ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public sealed class SessionsController(AncientGameContext db, JwtService jwt, TimeProvider clock) : ControllerBase
 {
     private const int CharacterLimit = 8;
+    private readonly WebSessionStore _web = new(db, clock);
     private string? AccountId => User.FindFirst("accountId")?.Value;
     private DbSet<GameAccount> Accounts => db.Set<GameAccount>();
     private DateTime Now => clock.GetUtcNow().UtcDateTime;
 
-    public sealed record Credentials(string? Login, string? Password);
+    public sealed record Credentials(string? Login, string? Password, bool RememberWeb = false);
+    public sealed record ExistingSelection(string? PlayerId);
     public sealed record CharacterRequest(string? Name, int ContinentId, int CityId, string? CommandId);
 
     [HttpPost("register"), EnableRateLimiting("auth")]
@@ -38,7 +40,7 @@ public sealed class SessionsController(AncientGameContext db, JwtService jwt, Ti
         Accounts.Add(account);
         await db.SaveChangesAsync(ct);
         await tx.CommitAsync(ct);
-        return Ok(AccountSession(account));
+        return await SignedInAsync(account, credentials.RememberWeb, ct);
     }
 
     [HttpPost("login"), EnableRateLimiting("auth")]
@@ -51,7 +53,7 @@ public sealed class SessionsController(AncientGameContext db, JwtService jwt, Ti
         var account = await Accounts.AsNoTracking().SingleOrDefaultAsync(a => a.LoginKey == key, ct);
         if (account is not null)
             return PasswordService.VerifyPassword(credentials.Password!, account.PasswordHash)
-                ? Ok(AccountSession(account)) : Unauthorized(new { code = "BAD_CREDENTIALS" });
+                ? await SignedInAsync(account, credentials.RememberWeb, ct) : Unauthorized(new { code = "BAD_CREDENTIALS" });
 
         // A legacy Unity player's first successful sign-in links the same game profile.
         // No profile ID, wallet or progress is moved or regenerated.
@@ -63,8 +65,11 @@ public sealed class SessionsController(AncientGameContext db, JwtService jwt, Ti
         await AccountNames.LockAsync(db, key, ct);
         account = await Accounts.SingleOrDefaultAsync(a => a.LoginKey == key, ct);
         if (account is not null)
+        {
+            await tx.CommitAsync(ct);
             return PasswordService.VerifyPassword(credentials.Password!, account.PasswordHash)
-                ? Ok(AccountSession(account)) : Unauthorized(new { code = "BAD_CREDENTIALS" });
+                ? await SignedInAsync(account, credentials.RememberWeb, ct) : Unauthorized(new { code = "BAD_CREDENTIALS" });
+        }
 
         await GatheringLock.LockPlayerAsync(db, legacy.Id);
         var player = await db.Players.SingleAsync(p => p.Id == legacy.Id, ct);
@@ -75,7 +80,57 @@ public sealed class SessionsController(AncientGameContext db, JwtService jwt, Ti
         player.AccountId = account.Id;
         await db.SaveChangesAsync(ct);
         await tx.CommitAsync(ct);
-        return Ok(AccountSession(account));
+        return await SignedInAsync(account, credentials.RememberWeb, ct);
+    }
+
+    [HttpGet("web")]
+    public async Task<IActionResult> Restore(CancellationToken ct)
+    {
+        var session = await _web.ReadAsync(Request, ct);
+        if (session is null) return Unauthorized();
+        var account = session.AccountId is not { } accountId ? null :
+            await Accounts.AsNoTracking().SingleOrDefaultAsync(a => a.Id == accountId, ct);
+        var player = await FindPlayableAsync(session.PlayerId, ct);
+        if (player is not null && session.AccountId is not null && player.AccountId != session.AccountId) player = null;
+        if (account is null && player is null) return Unauthorized();
+        return Ok(WebView(account, player, session.ExpiresAtUtc));
+    }
+
+    [HttpPost("web/remember-player"), Authorize]
+    public async Task<IActionResult> RememberPlayer(CancellationToken ct)
+    {
+        var limit = ExistingTokenExpiry();
+        var player = await FindPlayableAsync(User.FindFirst("playerId")?.Value, ct);
+        if (limit is null || player is null) return Unauthorized();
+        // A player token may restore this player only, with the original expiry.
+        await _web.BeginAsync(HttpContext, null, player.Id, limit.Value, ct);
+        return Ok(WebView(null, player, limit));
+    }
+
+    [HttpPost("web/remember-account"), Authorize(AuthenticationSchemes = JwtService.AccountScheme)]
+    public async Task<IActionResult> RememberAccount(ExistingSelection selection, CancellationToken ct)
+    {
+        var limit = ExistingTokenExpiry();
+        var account = await Accounts.AsNoTracking().SingleOrDefaultAsync(a => a.Id == AccountId, ct);
+        if (limit is null || account is null) return Unauthorized();
+        var player = await FindPlayableAsync(selection.PlayerId, ct);
+        if (player?.AccountId != account.Id) player = null;
+        await _web.BeginAsync(HttpContext, account.Id, player?.Id, limit.Value, ct);
+        return Ok(WebView(account, player, limit));
+    }
+
+    [HttpPost("web/logout")]
+    public async Task<IActionResult> Logout(CancellationToken ct)
+    {
+        await _web.EndAsync(HttpContext, ct);
+        return NoContent();
+    }
+
+    [HttpPost("characters/leave"), Authorize(AuthenticationSchemes = JwtService.AccountScheme)]
+    public async Task<IActionResult> LeaveCharacter(CancellationToken ct)
+    {
+        await _web.SelectAsync(Request, AccountId!, null, ct);
+        return NoContent();
     }
 
     [HttpGet("characters"), Authorize(AuthenticationSchemes = JwtService.AccountScheme)]
@@ -105,6 +160,7 @@ public sealed class SessionsController(AncientGameContext db, JwtService jwt, Ti
         if (player is null || !Playable(player, Now)) return NotFound(new { code = "NOT_FOUND" });
         player.LastLogin = Now;
         await db.SaveChangesAsync(ct);
+        await _web.SelectAsync(Request, AccountId!, player.Id, ct);
         return Ok(GameSession(player));
     }
 
@@ -125,7 +181,10 @@ public sealed class SessionsController(AncientGameContext db, JwtService jwt, Ti
         {
             if (existing.Username != name || existing.ContinentId != request.ContinentId || existing.CityId != request.CityId)
                 return Conflict(new { code = "COMMAND_REUSED" });
-            return Playable(existing, Now) ? Ok(GameSession(existing)) : NotFound(new { code = "NOT_FOUND" });
+            if (!Playable(existing, Now)) return NotFound(new { code = "NOT_FOUND" });
+            await tx.CommitAsync(ct);
+            await _web.SelectAsync(Request, id, existing.Id, ct);
+            return Ok(GameSession(existing));
         }
         if (await db.Players.CountAsync(p => p.AccountId == id, ct) >= CharacterLimit)
             return Conflict(new { code = "CHARACTER_LIMIT" });
@@ -162,11 +221,45 @@ public sealed class SessionsController(AncientGameContext db, JwtService jwt, Ti
         var provision = await EstateProvisioning.ProvisionAsync(db, player.Id, "settlement-start-v1", clock, ct);
         if (provision.Code != "OK") return Conflict(new { code = provision.Code });
         await tx.CommitAsync(ct);
+        await _web.SelectAsync(Request, id, player.Id, ct);
         return Ok(GameSession(player));
     }
 
-    private object AccountSession(GameAccount account) => new { accountToken = jwt.GenerateAccountToken(account), account.Login };
-    private object GameSession(Player player) => new { token = jwt.GenerateToken(player), playerId = player.Id, player.Username };
+    private async Task<IActionResult> SignedInAsync(GameAccount account, bool remember, CancellationToken ct)
+    {
+        if (!remember) return Ok(new { accountToken = jwt.GenerateAccountToken(account), account.Login });
+        var now = Now;
+        var choices = await db.Players.AsNoTracking().Where(x => x.AccountId == account.Id && x.IsActive &&
+            (!x.PendingDeletion || x.DeletionScheduledAt > now)).Take(2).ToListAsync(ct);
+        var player = choices.Count == 1 ? choices[0] : null;
+        var web = await _web.BeginAsync(HttpContext, account.Id, player?.Id, null, ct);
+        return Ok(WebView(account, player, web.ExpiresAtUtc));
+    }
+
+    private Task<Player?> FindPlayableAsync(string? id, CancellationToken ct)
+    {
+        var now = Now;
+        return id is null ? Task.FromResult<Player?>(null) : db.Players.AsNoTracking().SingleOrDefaultAsync(
+            x => x.Id == id && x.IsActive && (!x.PendingDeletion || x.DeletionScheduledAt > now), ct);
+    }
+
+    private DateTime? ExistingTokenExpiry()
+    {
+        if (!long.TryParse(User.FindFirst("exp")?.Value, out var seconds) || seconds is <= 0 or > 253402300799L)
+            return null;
+        var limit = DateTimeOffset.FromUnixTimeSeconds(seconds).UtcDateTime;
+        return limit > Now ? limit : null;
+    }
+
+    private object WebView(GameAccount? account, Player? player, DateTime? limit) => new
+    {
+        accountToken = account is null ? null : jwt.GenerateAccountToken(account, limit),
+        login = account?.Login,
+        game = player is null ? null : GameSession(player, limit)
+    };
+
+    private object GameSession(Player player, DateTime? limit = null) =>
+        new { token = jwt.GenerateToken(player, limit), playerId = player.Id, player.Username };
 
     private static bool ValidName(string? name) => name is { Length: >= 3 and <= 20 } &&
         name.Any(char.IsLetterOrDigit) && name.All(c => char.IsLetterOrDigit(c) || c is ' ' or '_' or '-' or '.');

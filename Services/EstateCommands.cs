@@ -22,7 +22,7 @@ internal static partial class EstateCommands
     private static void Require([System.Diagnostics.CodeAnalysis.DoesNotReturnIf(false)] bool condition, string code) { if (!condition) throw new Rejected(code); }
 
     public static async Task<EstateReply> ExecuteAsync(AncientGameContext db, string owner, string action,
-        EstateCommand request, TimeProvider clock, CancellationToken ct = default)
+        EstateCommand request, TimeProvider clock, CancellationToken ct = default, bool demoCheckout = false)
     {
         if (string.IsNullOrWhiteSpace(owner) || string.IsNullOrWhiteSpace(request.CommandId) || request.CommandId.Length > 64 ||
             request.TargetId is null || request.TargetId.Length > 64 || request.Value is null || request.Value.Length > 80)
@@ -45,6 +45,10 @@ internal static partial class EstateCommands
             await MaterializeAsync(db, player!, estate!, now, ct);
             object data = action switch
             {
+                "store-gift" when request.TargetId == "" => await StoreRewardAsync(db, player!, request, now, ct),
+                "store-test-buy" when demoCheckout && request.TargetId != "" => await StoreRewardAsync(db, player!, request, now, ct),
+                "store-test-buy" => throw new Rejected("PAYMENTS_UNAVAILABLE"),
+                "guide-claim" => await GuideRewardAsync(db, player!, estate!, request, now, ct),
                 "hero-starter" or "hero-star" or "hero-summon" => await HeroCommandAsync(db, player!, action, request, now, ct),
                 "forge-craft" or "forge-upgrade" or "equipment-equip" => await EquipmentCommandAsync(db, player!, estate!, action, request, ct),
                 "faith-claim" => await ClaimFaithAsync(db, player!, estate!, ct),

@@ -237,6 +237,15 @@ namespace AncientServer.Data
                 e.Property(a => a.PasswordHash).HasMaxLength(100);
                 e.HasIndex(a => a.LoginKey).IsUnique();
             });
+            modelBuilder.Entity<WebSession>(e =>
+            {
+                e.ToTable("WebSessions");
+                e.HasKey(s => s.TokenHash);
+                e.Property(s => s.TokenHash).HasMaxLength(64);
+                e.HasIndex(s => s.ExpiresAtUtc);
+                e.HasOne<GameAccount>().WithMany().HasForeignKey(s => s.AccountId).OnDelete(DeleteBehavior.Cascade);
+                e.HasOne<Player>().WithMany().HasForeignKey(s => s.PlayerId).OnDelete(DeleteBehavior.SetNull);
+            });
             modelBuilder.Entity<CampaignClear>(e =>
             {
                 e.ToTable("CampaignClears");

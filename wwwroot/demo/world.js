@@ -7,8 +7,9 @@ import {
   heading,
   selectOptions,
   toast,
-} from "./ui.js?v=7";
-import { atlas, cityName } from "./atlas.js?v=7";
+} from "./ui.js?v=8";
+import { atlas, cityName } from "./atlas.js?v=8";
+import { landscape } from "./terrain.js?v=8";
 
 const camps = {
   goblin: "Гоблины",
@@ -92,13 +93,9 @@ export async function world(game, root) {
   root.dataset.element = terrain.continent.element;
   const field = el("div", null, "overworld-field");
   field.setAttribute("aria-label", "Открытый мир " + terrain.continent.name);
-  const sky = el("div", null, "overworld-paint elemental-land");
-  sky.dataset.element = terrain.continent.element;
   const plane = el("div", null, "world-plane");
-  const plateau = el("div", null, "world-ground elemental-land");
-  plateau.dataset.element = terrain.continent.element;
-  plane.append(plateau);
-  field.append(sky, plane);
+  const markers = el("div", null, "world-markers");
+  field.append(plane);
   const top = el("header", null, "world-hud");
   const where = el("div", null, "world-location");
   const coords = el("output");
@@ -127,8 +124,7 @@ export async function world(game, root) {
         if (kinds.has(kind)) kinds.delete(kind);
         else kinds.add(kind);
         button.setAttribute("aria-pressed", String(kinds.has(kind)));
-        for (const icon of plane.querySelectorAll("[data-kind=" + kind + "]"))
-          icon.hidden = !kinds.has(kind);
+        renderMarkers();
       },
       { className: "world-control" },
     );
@@ -187,6 +183,7 @@ export async function world(game, root) {
     camera.y = y - ((y - camera.y) * next) / camera.scale;
     camera.scale = next;
     paint();
+    if (Math.round(next * 4) !== renderedZoom) renderMarkers();
   }
   paint();
 
@@ -280,25 +277,114 @@ export async function world(game, root) {
     paint();
   });
 
-  function marker(type, icon, label, x, z, choose, available = true) {
-    const button = action(
-      plane,
-      "",
-      () => {
-        if (game.version === version && performance.now() - movedAt > 230)
-          return choose();
-      },
-      { className: "world-marker marker-" + type },
+  const points = [];
+  let renderedZoom;
+  function marker(
+    kind,
+    icon,
+    label,
+    x,
+    z,
+    choose,
+    available = true,
+    ownPlace = false,
+  ) {
+    const size =
+      kind === "city" ? 90 : ownPlace ? 70 : kind === "estate" ? 58 : 41;
+    points.push({
+      kind,
+      icon,
+      label,
+      x: (x - terrain.centerX) * ratio,
+      y: (z - terrain.centerZ) * ratio,
+      choose,
+      available,
+      ownPlace,
+      size,
+    });
+  }
+  function renderMarkers() {
+    renderedZoom = Math.round(camera.scale * 4);
+    const groups = [];
+    const visible = points.filter((point) =>
+      kinds.has(point.kind === "estate" ? "city" : point.kind),
     );
-    button.dataset.kind = type === "estate" ? "city" : type;
-    button.style.left = (x - terrain.centerX) * ratio + "px";
-    button.style.top = (z - terrain.centerZ) * ratio + "px";
-    button.setAttribute("aria-label", label);
-    button.title = label;
-    button.classList.toggle("unavailable", !available);
-    button.append(gameIcon(icon));
-    if (type === "city" || type === "estate")
-      button.append(el("strong", label));
+    const weight = { city: 4, estate: 3, dungeon: 2, mine: 1, camp: 0 };
+    visible.sort(
+      (a, b) =>
+        Number(b.ownPlace) - Number(a.ownPlace) ||
+        weight[b.kind] - weight[a.kind] ||
+        Number(b.available) - Number(a.available) ||
+        Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y),
+    );
+    for (const point of visible) {
+      const touching = groups.find(({ anchor }) => {
+        const margin = (anchor.size + point.size) / 2 + 9 / camera.scale;
+        return (
+          Math.abs(anchor.x - point.x) < margin &&
+          Math.abs(anchor.y - point.y) < margin
+        );
+      });
+      if (touching) touching.members.push(point);
+      else groups.push({ anchor: point, members: [point] });
+    }
+    markers.replaceChildren();
+    for (const { anchor, members } of groups) {
+      const grouped = members.length > 1;
+      const name =
+        anchor.label + (grouped ? " · объектов рядом " + members.length : "");
+      const button = action(
+        markers,
+        "",
+        () => {
+          if (game.version !== version || performance.now() - movedAt <= 230)
+            return;
+          if (grouped && !anchor.ownPlace) return nearby(members);
+          return anchor.choose();
+        },
+        { className: "world-marker marker-" + anchor.kind },
+      );
+      button.setAttribute("aria-label", anchor.ownPlace ? anchor.label : name);
+      button.title = name;
+      button.style.left = anchor.x + "px";
+      button.style.top = anchor.y + "px";
+      button.style.setProperty("--marker-size", anchor.size + "px");
+      button.classList.toggle(
+        "unavailable",
+        !members.some((entry) => entry.available),
+      );
+      button.append(gameIcon(anchor.icon));
+      if (
+        anchor.ownPlace ||
+        (anchor.kind === "city" && anchor.x === 0 && anchor.y === 0)
+      )
+        button.append(el("strong", anchor.label));
+      if (grouped && !anchor.ownPlace)
+        button.append(el("small", String(members.length), "world-cluster"));
+      if (grouped && anchor.ownPlace) {
+        const adjacent = action(
+          markers,
+          "·" + (members.length - 1),
+          () => nearby(members.slice(1)),
+          { className: "world-adjacent" },
+        );
+        adjacent.setAttribute("aria-label", "Объекты рядом с поселением");
+        adjacent.style.left = anchor.x + anchor.size / 2 + "px";
+        adjacent.style.top = anchor.y + "px";
+      }
+    }
+  }
+  function nearby(members) {
+    game.showPanel("Объекты рядом", (panel) => {
+      const list = el("div", null, "map-locations");
+      for (const entry of members) {
+        const button = action(list, entry.label, entry.choose, {
+          className: "ornate-button",
+        });
+        button.prepend(gameIcon(entry.icon));
+      }
+      panel.append(list);
+    });
   }
 
   for (const city of terrain.cities) {
@@ -308,8 +394,15 @@ export async function world(game, root) {
     for (const place of city.settlements) {
       const [x, z] = placement(city, place.localX, place.localZ);
       if (place.own)
-        marker("estate", "manor", "Ваше поселение", x, z, () =>
-          game.open("estate"),
+        marker(
+          "estate",
+          "manor",
+          "Ваше поселение",
+          x,
+          z,
+          () => game.open("estate"),
+          true,
+          true,
         );
       else
         marker("estate", "manor", "Поселение", x, z, () =>
@@ -359,6 +452,8 @@ export async function world(game, root) {
       }
     }
   }
+  plane.append(landscape(terrain, points, ratio), markers);
+  renderMarkers();
 }
 
 function locationPanel(

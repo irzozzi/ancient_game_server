@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using AncientServer.Data;
 using AncientServer.Models;
 using AncientServer.Models.DTOs;
+using AncientServer.Services;
 
 namespace AncientServer.Controllers
 {
@@ -35,6 +36,16 @@ namespace AncientServer.Controllers
             var player = await _context.Players.FindAsync(playerId);
             if (player == null) return NotFound(new { error = "Игрок не найден" });
 
+            var heroes = await _context.PlayerHeroes.AsNoTracking().Where(x => x.PlayerId == player.Id).ToListAsync();
+            var continent = await _context.Continents.AsNoTracking().Where(x => x.Id == player.ContinentId)
+                .Select(x => x.Name).SingleOrDefaultAsync();
+            var guild = await (from member in _context.Set<GuildMembership>()
+                join entry in _context.Set<Guild>() on member.GuildId equals entry.Id
+                where member.PlayerId == player.Id select entry.Name).SingleOrDefaultAsync();
+            var wins = await _context.Set<Battle>().CountAsync(b => b.PlayerId == player.Id && !b.Active && !b.Cancelled &&
+                b.ProfileId != "dev.combat.v1" && b.FinalResultJson != null &&
+                EF.Functions.JsonContains(b.FinalResultJson, "{\"Outcome\":1}"));
+
             return Ok(new
             {
                 player.Id,
@@ -50,7 +61,12 @@ namespace AncientServer.Controllers
                 player.CreatedAt,
                 player.LastLogin,
                 player.CityId,
-                player.ContinentId
+                player.ContinentId,
+                player.DonationCoins,
+                basePower = decimal.Round(heroes.Sum(GuildActivity.BasePower)),
+                victories = wins,
+                continent,
+                guild
             });
         }
 

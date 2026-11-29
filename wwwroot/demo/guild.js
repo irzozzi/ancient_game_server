@@ -9,9 +9,9 @@ import {
   heading,
   names,
   toast,
-} from "./ui.js?v=7";
-import { cityName } from "./atlas.js?v=7";
-import { travelView } from "./world.js?v=7";
+} from "./ui.js?v=8";
+import { cityName } from "./atlas.js?v=8";
+import { travelView } from "./world.js?v=8";
 
 const roles = { leader: "Лидер", officer: "Офицер", member: "Участник" };
 const areas = [

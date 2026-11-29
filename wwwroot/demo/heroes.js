@@ -11,9 +11,9 @@ import {
   portraits,
   selectOptions,
   toast,
-} from "./ui.js?v=7";
+} from "./ui.js?v=8";
 
-import { summoning } from "./market.js?v=7";
+import { summoning } from "./market.js?v=8";
 
 const rarities = ["", "Зелёный", "Синий", "Фиолетовый", "Золотой", "Красный"];
 const frames = { 1: "59987", 2: "0d4d7", 3: "a6802", 5: "4fff9" };
