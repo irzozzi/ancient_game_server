@@ -11,6 +11,7 @@ import {
   toast,
 } from "./ui.js?v=8";
 import { cityName } from "./atlas.js?v=8";
+import { goToRoom, roomNextStep } from "./estate.js?v=8";
 import { travelView } from "./world.js?v=8";
 
 const roles = { leader: "Лидер", officer: "Офицер", member: "Участник" };
@@ -149,35 +150,90 @@ export async function guild(game, root) {
 async function directory(game, root) {
   const list = el("div", null, "guild-list");
   root.append(list);
-  const owned = game.estate.rooms.some((room) => room.kind === "guild-hall");
+  const hasHall = game.estate.rooms.some(
+    (room) => room.kind === "guild-hall" && room.level > 0,
+  );
+  const price = game.estateCatalog.provisional.guildCreationPlatinum;
   const create = block(
     list,
     "Основать гильдию",
-    "Дом гильдии · " +
-      count(game.estateCatalog.provisional.guildCreationPlatinum) +
-      " платины",
+    price > 0 ? count(price) + " платины" : "Бесплатно",
   );
   create.prepend(gameIcon("guild"));
-  const input = el("input");
-  input.placeholder = "Название гильдии";
-  input.maxLength = 40;
-  input.setAttribute("aria-label", "Название гильдии");
-  create.append(input);
-  const apply = async (command, id, value) => {
+  const apply = async (command, id = "", value = "") => {
     await game.command(command, id, value);
     game.guildPage = "home";
     return game.open("guild");
   };
-  action(create, "Создать", () => apply("guild-create", "", input.value), {
-    className: "gold",
-    disabled: !owned,
-  });
-  if (!owned) action(create, "В поселение", () => game.open("estate"));
+
+  if (!hasHall) {
+    const hall = game.estateCatalog.content.buildings.find(
+      (building) => building.kind === "guild-hall" && building.level === 1,
+    );
+    const requirement = hall
+      ? "Дом гильдии открывается на " + hall.unlock + "-м уровне капища."
+      : "Для создания гильдии нужен дом гильдии.";
+    create.append(el("p", requirement));
+    const building = game.estate.operations.find(
+      (operation) => operation.kind === "build",
+    );
+    const nextRoom = building?.roomKind ?? roomNextStep(game, "guild-hall", 1);
+    if (building)
+      create.append(
+        el("p", "Завершите текущую стройку, чтобы продолжить.", "muted"),
+      );
+    action(
+      create,
+      "Открыть «" + names[nextRoom] + "»",
+      () => goToRoom(game, nextRoom),
+      { className: "gold" },
+    );
+  } else {
+    const form = el("form");
+    const label = el("label", "Название гильдии");
+    const input = el("input");
+    input.name = "name";
+    input.placeholder = "3–40 символов";
+    input.required = true;
+    input.minLength = 3;
+    input.maxLength = 40;
+    label.append(input);
+    const submit = el("button", "Создать", "gold");
+    submit.type = "submit";
+    form.append(label, submit);
+    create.append(form);
+    input.addEventListener("input", () => input.setCustomValidity(""));
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      const name = input.value.trim();
+      if (name.length < 3) {
+        input.setCustomValidity("Введите от 3 до 40 символов.");
+        input.reportValidity();
+        return;
+      }
+      submit.disabled = true;
+      try {
+        await apply("guild-create", "", name);
+        toast("Гильдия создана");
+      } catch (error) {
+        if (error.message === "INVALID_NAME") {
+          input.setCustomValidity(
+            "Введите название от 3 до 40 символов без управляющих знаков.",
+          );
+          input.reportValidity();
+        } else {
+          toast(error.message);
+        }
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  }
+
   for (const item of await game.request("guilds")) {
     const entry = block(list, item.name, "Участники · " + item.members);
-    action(entry, "Вступить", () => apply("guild-join", item.id, ""), {
-      disabled: !owned,
-    });
+    if (hasHall) action(entry, "Вступить", () => apply("guild-join", item.id));
   }
 }
 
