@@ -46,7 +46,7 @@ const biomes = {
   },
 };
 const extent = 1792;
-const raster = 2048;
+export const terrainSize = extent * 2;
 const anchors = [
   [0, 0],
   [1, 0],
@@ -86,15 +86,20 @@ function ground(ctx, palette, coordinates, random) {
   const texture = document.createElement("canvas");
   texture.width = texture.height = 128;
   const paper = texture.getContext("2d");
-  const grain = paper.createImageData(128, 128);
-  for (let i = 0; i < grain.data.length; i += 4) {
-    const light = random() > 0.54 ? 226 : 12;
-    grain.data[i] = grain.data[i + 1] = grain.data[i + 2] = light;
-    grain.data[i + 3] = Math.floor(random() * 41);
+  if (paper) {
+    const grain = paper.createImageData(128, 128);
+    for (let i = 0; i < grain.data.length; i += 4) {
+      const light = random() > 0.54 ? 226 : 12;
+      grain.data[i] = grain.data[i + 1] = grain.data[i + 2] = light;
+      grain.data[i + 3] = Math.floor(random() * 41);
+    }
+    paper.putImageData(grain, 0, 0);
+    const pattern = ctx.createPattern(texture, "repeat");
+    if (pattern) {
+      ctx.fillStyle = pattern;
+      ctx.fillRect(-extent, -extent, extent * 2, extent * 2);
+    }
   }
-  paper.putImageData(grain, 0, 0);
-  ctx.fillStyle = ctx.createPattern(texture, "repeat");
-  ctx.fillRect(-extent, -extent, extent * 2, extent * 2);
   ctx.lineCap = "round";
   const links = new Set();
   for (const town of coordinates) {
@@ -140,17 +145,15 @@ function vegetation() {
   return sprites;
 }
 
-export function landscape(terrain, points, ratio) {
+export function landscape(terrain, points, ratio, raster, onPaint) {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = raster;
-  canvas.className = "map-terrain";
-  canvas.setAttribute("aria-hidden", "true");
   const palette = biomes[terrain.continent.element] ?? biomes.earth;
   const context = canvas.getContext("2d");
   if (!context) return canvas;
   const seed = 815791 + terrain.centerId * 5791;
   const tone = randomFrom(seed);
-  const factor = raster / (extent * 2);
+  const factor = raster / terrainSize;
   context.setTransform(factor, 0, 0, factor, raster / 2, raster / 2);
   const towns = terrain.cities.map((city) => ({
     id: city.id,
@@ -211,7 +214,7 @@ export function landscape(terrain, points, ratio) {
   }
 
   vegetation().then((image) => {
-    if (!image) return;
+    if (!image || !canvas.width) return;
     const width = image.width / 4;
     const height = image.height / 2;
     for (const { px, py, sprite, size } of plants.sort((a, b) => a.py - b.py)) {
@@ -228,6 +231,7 @@ export function landscape(terrain, points, ratio) {
         size,
       );
     }
+    onPaint();
   });
   return canvas;
 }

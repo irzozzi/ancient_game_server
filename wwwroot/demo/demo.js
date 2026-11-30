@@ -1,5 +1,5 @@
 import { $, action, art, block, count, el, heading, toast } from "./ui.js?v=8";
-import { world, worldAtlas } from "./world.js?v=8";
+import { world, worldAtlas } from "./world.js?v=13";
 import { estate } from "./estate.js?v=11";
 import { heroes } from "./heroes.js?v=8";
 import { battle } from "./battle.js?v=8";

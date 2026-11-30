@@ -295,15 +295,6 @@
 .overworld-field.panning {
   cursor: grabbing;
 }
-.world-plane {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 1px;
-  height: 1px;
-  transform-origin: 0 0;
-  will-change: transform;
-}
 .world-hud,
 .world-bottom {
   position: absolute;
@@ -381,6 +372,7 @@
 }
 .world-marker .game-icon {
   --icon-size: 100%;
+  filter: none;
 }
 .world-marker:hover:not(:disabled),
 .world-marker:focus-visible {
@@ -388,7 +380,7 @@
   filter: brightness(1.25);
 }
 .world-marker.unavailable .game-icon {
-  filter: grayscale(0.65) brightness(0.79) drop-shadow(0 2px 3px #000b);
+  opacity: 0.55;
 }
 .world-marker strong {
   width: max-content;

@@ -33,9 +33,11 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 if (builder.Environment.IsEnvironment("PhoneDemo"))
 {
     var database = new NpgsqlConnectionStringBuilder(connectionString);
+    var name = database.Database ?? "";
     if (database.Host != "127.0.0.1" || database.Port != 55432 ||
-        database.Database?.StartsWith("ancient_game_test_phone_", StringComparison.Ordinal) != true)
-        throw new InvalidOperationException("PhoneDemo requires a dedicated loopback phone test database");
+        !(name.StartsWith("ancient_game_test_phone_", StringComparison.Ordinal) ||
+          name.StartsWith("ancient_game_test_http_", StringComparison.Ordinal)))
+        throw new InvalidOperationException("PhoneDemo requires a dedicated loopback demo database");
 }
 var dataSourceBuilder = new NpgsqlDataSourceBuilder(connectionString);
 dataSourceBuilder.EnableDynamicJson();

@@ -31,12 +31,9 @@
 }
 .map-terrain {
   position: absolute;
-  inset: auto;
-  top: -1792px;
-  left: -1792px;
-  width: 3584px;
-  height: 3584px;
-  max-width: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 .world-markers {
