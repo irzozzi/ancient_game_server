@@ -105,11 +105,12 @@ export async function world(game, root) {
   root.dataset.element = terrain.continent.element;
   const field = el("div", null, "overworld-field");
   field.setAttribute("aria-label", "Открытый мир " + terrain.continent.name);
-  const terrainView = el("canvas", null, "map-terrain");
+  const plane = el("div", null, "world-plane");
+  const terrainView = el("div", null, "world-terrain");
   terrainView.setAttribute("aria-hidden", "true");
-  const terrainContext = terrainView.getContext("2d");
   const markers = el("div", null, "world-markers");
-  field.append(terrainView, markers);
+  plane.append(terrainView, markers);
+  field.append(plane);
   const top = el("header", null, "world-hud");
   const where = el("div", null, "world-location");
   const coords = el("output");
@@ -177,60 +178,119 @@ export async function world(game, root) {
     camera.y = (terrain.centerZ - focus[1]) * ratio * camera.scale;
   }
   game.worldCamera = camera;
+  const tileCount = 8;
+  const tilePixels = 256;
+  const tileSize = terrainSize / tileCount;
+  const terrainEdge = terrainSize / 2;
+  const tiles = new Map();
   let terrainBitmap;
+  let terrainChanged = false;
+  let mountedBounds;
+  let width = 0;
+  let height = 0;
   let frame = 0;
   let groups = [];
   let renderedZoom;
-  function paintTerrain(width, height) {
-    if (!terrainContext) return;
-    const density = Math.min(
-      devicePixelRatio || 1,
-      compact ? 1.5 : 2,
-      2400 / Math.max(width, height),
+  function removeTile(key, tile) {
+    tile.remove();
+    tile.width = tile.height = 0;
+    tiles.delete(key);
+  }
+
+  function mountTerrain({ left, right, top, bottom }) {
+    const firstColumn = Math.max(
+      0,
+      Math.floor((left + terrainEdge) / tileSize),
     );
-    const pixelsWide = Math.round(width * density);
-    const pixelsHigh = Math.round(height * density);
-    if (terrainView.width !== pixelsWide || terrainView.height !== pixelsHigh) {
-      terrainView.width = pixelsWide;
-      terrainView.height = pixelsHigh;
+    const lastColumn = Math.min(
+      tileCount,
+      Math.ceil((right + terrainEdge) / tileSize),
+    );
+    const firstRow = Math.max(0, Math.floor((top + terrainEdge) / tileSize));
+    const lastRow = Math.min(
+      tileCount,
+      Math.ceil((bottom + terrainEdge) / tileSize),
+    );
+    for (const [key, tile] of tiles) {
+      const column = key % tileCount;
+      const row = Math.floor(key / tileCount);
+      if (
+        column < firstColumn ||
+        column >= lastColumn ||
+        row < firstRow ||
+        row >= lastRow
+      )
+        removeTile(key, tile);
     }
-    terrainContext.setTransform(density, 0, 0, density, 0, 0);
-    terrainContext.clearRect(0, 0, width, height);
 
-    const size = terrainSize * camera.scale;
-    const left = width / 2 + camera.x - size / 2;
-    const top = height / 2 + camera.y - size / 2;
-    const x = Math.max(0, left);
-    const y = Math.max(0, top);
-    const visibleWidth = Math.min(width, left + size) - x;
-    const visibleHeight = Math.min(height, top + size) - y;
-    if (visibleWidth <= 0 || visibleHeight <= 0) return;
-
-    const sourceScale = terrainBitmap.width / size;
-    terrainContext.drawImage(
-      terrainBitmap,
-      (x - left) * sourceScale,
-      (y - top) * sourceScale,
-      visibleWidth * sourceScale,
-      visibleHeight * sourceScale,
-      x,
-      y,
-      visibleWidth,
-      visibleHeight,
-    );
+    for (let row = firstRow; row < lastRow; row++) {
+      for (let column = firstColumn; column < lastColumn; column++) {
+        const key = row * tileCount + column;
+        const previous = tiles.get(key);
+        if (previous && !terrainChanged) continue;
+        const tile = previous ?? el("canvas", null, "map-terrain");
+        if (!previous) {
+          tile.width = tile.height = tilePixels;
+          tile.style.left = column * tileSize - terrainEdge + "px";
+          tile.style.top = row * tileSize - terrainEdge + "px";
+          tile.style.width = tile.style.height = tileSize + "px";
+        }
+        tile
+          .getContext("2d")
+          ?.drawImage(
+            terrainBitmap,
+            column * tilePixels,
+            row * tilePixels,
+            tilePixels,
+            tilePixels,
+            0,
+            0,
+            tilePixels,
+            tilePixels,
+          );
+        if (!previous) {
+          tiles.set(key, tile);
+          terrainView.append(tile);
+        }
+      }
+    }
+    terrainChanged = false;
   }
 
   function paintFrame() {
     frame = 0;
-    if (!field.isConnected) return;
-    const width = field.clientWidth;
-    const height = field.clientHeight;
-    if (!width || !height) return;
-    const zoomStep = Math.round(camera.scale * 4);
-    if (renderedZoom !== zoomStep) groupMarkers(zoomStep);
+    if (!field.isConnected || !width || !height) return;
+    const { x, y, scale } = camera;
+    plane.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+    const zoomStep = Math.round(scale * 4);
+    const regroup = renderedZoom !== zoomStep;
+    if (regroup) groupMarkers(zoomStep);
 
-    paintTerrain(width, height);
-    paintMarkers(width, height);
+    const left = (-width / 2 - x) / scale;
+    const right = (width / 2 - x) / scale;
+    const top = (-height / 2 - y) / scale;
+    const bottom = (height / 2 - y) / scale;
+    // Keep an extra band ready while the compositor moves the map.
+    const edge = 48 / scale;
+    if (
+      regroup ||
+      !mountedBounds ||
+      left < mountedBounds.left + edge ||
+      right > mountedBounds.right - edge ||
+      top < mountedBounds.top + edge ||
+      bottom > mountedBounds.bottom - edge
+    ) {
+      const buffer = 144 / scale;
+      mountedBounds = {
+        left: left - buffer,
+        right: right + buffer,
+        top: top - buffer,
+        bottom: bottom + buffer,
+      };
+      mountMarkers(mountedBounds);
+      mountTerrain(mountedBounds);
+    } else if (terrainChanged) mountTerrain(mountedBounds);
+
     const position =
       "X:" +
       Math.round(terrain.centerX - camera.x / camera.scale / ratio) +
@@ -260,9 +320,10 @@ export async function world(game, root) {
     return Math.hypot(a.x - b.x, a.y - b.y);
   };
   field.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0) return;
+    if (event.button !== 0 || pointers.size === 2) return;
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    if (pointers.size === 1)
+    if (pointers.size === 1) {
+      movedAt = -Infinity;
       pressed = {
         x: event.clientX,
         y: event.clientY,
@@ -270,7 +331,10 @@ export async function world(game, root) {
         cameraY: camera.y,
         moving: false,
       };
-    if (pointers.size === 2) distance = gap();
+    } else {
+      pressed.moving = true;
+      distance = gap();
+    }
   });
   field.addEventListener("pointermove", (event) => {
     const touch = pointers.get(event.pointerId);
@@ -308,10 +372,19 @@ export async function world(game, root) {
       : null;
     if (!pressed) field.classList.remove("panning");
   }
-  for (const name of ["pointerup", "pointercancel", "lostpointercapture"])
+  for (const name of ["pointerup", "pointercancel"])
     field.addEventListener(name, release);
+  field.addEventListener("lostpointercapture", (event) => {
+    // Implicit touch capture can transfer here from a marker.
+    if (event.target === field) release(event);
+  });
   field.addEventListener("pointerleave", (event) => {
-    if (!field.hasPointerCapture(event.pointerId)) release(event);
+    if (
+      event.target === field &&
+      event.pointerType === "mouse" &&
+      !field.hasPointerCapture(event.pointerId)
+    )
+      release(event);
   });
   field.addEventListener(
     "wheel",
@@ -395,19 +468,15 @@ export async function world(game, root) {
     markers.replaceChildren();
   }
 
-  function paintMarkers(width, height) {
-    const { scale, x, y } = camera;
+  function mountMarkers({ left, right, top, bottom }) {
     for (const group of groups) {
-      const { anchor, members } = group;
-      const left = width / 2 + x + anchor.x * scale;
-      const top = height / 2 + y + anchor.y * scale;
-      const size = anchor.size * scale;
-      const margin = size + 48;
+      const { anchor } = group;
+      const margin = anchor.size + 48;
       if (
-        left < -margin ||
-        left > width + margin ||
-        top < -margin ||
-        top > height + margin
+        anchor.x < left - margin ||
+        anchor.x > right + margin ||
+        anchor.y < top - margin ||
+        anchor.y > bottom + margin
       ) {
         group.button?.remove();
         group.adjacent?.remove();
@@ -415,18 +484,14 @@ export async function world(game, root) {
       }
 
       if (!group.button) createGroupButtons(group);
-      const button = group.button;
-      button.style.left = left + "px";
-      button.style.top = top + "px";
-      button.style.setProperty("--marker-size", size + "px");
-      if (!button.isConnected) markers.append(button);
-
-      if (group.adjacent) {
-        group.adjacent.style.left = left + size / 2 + "px";
-        group.adjacent.style.top = top + "px";
-        if (!group.adjacent.isConnected) markers.append(group.adjacent);
-      }
+      if (!group.button.parentNode) markers.append(group.button);
+      if (group.adjacent && !group.adjacent.parentNode)
+        markers.append(group.adjacent);
     }
+  }
+
+  function canChoose() {
+    return game.version === version && performance.now() - movedAt > 230;
   }
 
   function createGroupButtons(group) {
@@ -438,14 +503,16 @@ export async function world(game, root) {
       markers,
       "",
       () => {
-        if (game.version !== version || performance.now() - movedAt <= 230)
-          return;
+        if (!canChoose()) return;
         if (grouped && !anchor.ownPlace) return nearby(members);
         return anchor.choose();
       },
       { className: "world-marker marker-" + anchor.kind },
     );
     group.button = button;
+    button.style.left = anchor.x + "px";
+    button.style.top = anchor.y + "px";
+    button.style.setProperty("--marker-size", anchor.size + "px");
     button.setAttribute("aria-label", anchor.ownPlace ? anchor.label : name);
     button.title = name;
     button.classList.toggle(
@@ -464,9 +531,13 @@ export async function world(game, root) {
       group.adjacent = action(
         markers,
         "·" + (members.length - 1),
-        () => nearby(members.slice(1)),
+        () => {
+          if (canChoose()) nearby(members.slice(1));
+        },
         { className: "world-adjacent" },
       );
+      group.adjacent.style.left = anchor.x + anchor.size / 2 + "px";
+      group.adjacent.style.top = anchor.y + "px";
       group.adjacent.setAttribute("aria-label", "Объекты рядом с поселением");
     }
   }
@@ -552,18 +623,23 @@ export async function world(game, root) {
     terrain,
     points,
     ratio,
-    compact ? 1024 : 2048,
-    schedulePaint,
+    tileCount * tilePixels,
+    () => {
+      terrainChanged = true;
+      schedulePaint();
+    },
   );
-  const resizeTerrain = new ResizeObserver(() => {
+  const resizeTerrain = new ResizeObserver(([entry]) => {
     if (field.isConnected) {
+      ({ width, height } = entry.contentRect);
+      mountedBounds = undefined;
       schedulePaint();
       return;
     }
     resizeTerrain.disconnect();
     cancelAnimationFrame(frame);
     terrainBitmap.width = terrainBitmap.height = 0;
-    terrainView.width = terrainView.height = 0;
+    for (const [key, tile] of tiles) removeTile(key, tile);
   });
   resizeTerrain.observe(field);
   schedulePaint();

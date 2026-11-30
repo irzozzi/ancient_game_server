@@ -12,7 +12,7 @@ import {
 } from "./ui.js?v=8";
 import { cityName } from "./atlas.js?v=8";
 import { goToRoom, roomNextStep } from "./estate.js?v=11";
-import { travelView } from "./world.js?v=8";
+import { travelView } from "./world.js?v=14";
 
 const roles = { leader: "Лидер", officer: "Офицер", member: "Участник" };
 const areas = [
