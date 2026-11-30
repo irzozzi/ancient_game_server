@@ -1,16 +1,16 @@
 import { $, action, art, block, count, el, heading, toast } from "./ui.js?v=8";
 import { world, worldAtlas } from "./world.js?v=8";
-import { estate } from "./estate.js?v=10";
+import { estate } from "./estate.js?v=11";
 import { heroes } from "./heroes.js?v=8";
 import { battle } from "./battle.js?v=8";
 
 import { sessionScreens } from "./session.js?v=8";
 import { exchange, market, stash } from "./market.js?v=8";
 import { campaign } from "./campaign.js?v=8";
-import { guild } from "./guild.js?v=10";
+import { guild } from "./guild.js?v=11";
 
 import { profile, avatar } from "./profile.js?v=8";
-import { guide } from "./guide.js?v=10";
+import { guide } from "./guide.js?v=11";
 
 const scenes = {
   map: world,
@@ -55,6 +55,57 @@ const app = {
   registeredCommand,
 };
 const session = sessionScreens(app, enter, leaveCharacter);
+
+const fullscreen = $("#fullscreen");
+const installed = matchMedia(
+  "(display-mode: standalone), (display-mode: fullscreen)",
+);
+const phoneInstall =
+  /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const nativeFullscreen =
+  document.fullscreenEnabled &&
+  typeof document.documentElement.requestFullscreen === "function";
+
+function updateFullscreenButton() {
+  const active = Boolean(document.fullscreenElement);
+  const label = active ? "Выйти из полноэкранного режима" : "На весь экран";
+  fullscreen.hidden =
+    !active &&
+    (installed.matches ||
+      navigator.standalone === true ||
+      (!nativeFullscreen && !phoneInstall));
+  fullscreen.setAttribute("aria-label", label);
+  fullscreen.title = label;
+}
+
+fullscreen.addEventListener("click", async () => {
+  if (nativeFullscreen) {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+      return;
+    } catch {
+      if (!phoneInstall) {
+        toast("Браузер не смог включить полноэкранный режим.");
+        return;
+      }
+    }
+  }
+  showPanel("На весь экран", (content) => {
+    const steps = el("ol");
+    for (const step of [
+      "В Chrome нажмите «Поделиться» у адресной строки.",
+      "Выберите «На экран Домой», включите «Открывать как веб‑приложение», если такой переключатель есть, и нажмите «Добавить».",
+      "Откройте «Древние» с домашнего экрана.",
+    ])
+      steps.append(el("li", step));
+    content.append(steps);
+  });
+});
+document.addEventListener("fullscreenchange", updateFullscreenButton);
+installed.addEventListener("change", updateFullscreenButton);
+updateFullscreenButton();
 
 function commandId() {
   return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>

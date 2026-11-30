@@ -362,6 +362,9 @@ textarea {
     justify-self: start;
     max-width: 100%;
   }
+  .estate-hint button {
+    min-height: 44px;
+  }
   .storefront-card,
   .guide-task {
     grid-template-columns: 56px minmax(0, 1fr);

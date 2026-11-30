@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AncientServer.Services;
 
-internal sealed class WebSessionStore(AncientGameContext db, TimeProvider clock)
+internal sealed class WebSessionStore(AncientGameContext db, TimeProvider clock, IHostEnvironment environment)
 {
     private const string Cookie = "ancient.sid";
     private static readonly TimeSpan Lifetime = TimeSpan.FromDays(30);
@@ -64,13 +64,22 @@ internal sealed class WebSessionStore(AncientGameContext db, TimeProvider clock)
 
     private static string Hash(string value) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value)));
 
-    private static CookieOptions Options(HttpContext http)
+    private CookieOptions Options(HttpContext http)
     {
         var host = http.Request.Host.Host;
+        IPAddress.TryParse(host, out var address);
+        var remote = http.Connection.RemoteIpAddress;
         var localHost = host.Equals("localhost", StringComparison.OrdinalIgnoreCase) ||
-            (IPAddress.TryParse(host, out var address) && IPAddress.IsLoopback(address));
-        var loopback = http.Connection.RemoteIpAddress is { } remote && IPAddress.IsLoopback(remote) && localHost;
-        return new CookieOptions { HttpOnly = true, Secure = http.Request.IsHttps || !loopback, SameSite = SameSiteMode.Strict,
+            (address is not null && IPAddress.IsLoopback(address));
+        var loopback = localHost && remote is not null && IPAddress.IsLoopback(remote);
+        // A disposable Wi-Fi demo can retain its test login over HTTP on the bound private address.
+        var phoneDemo = environment.IsEnvironment("PhoneDemo") && address is not null &&
+            address.Equals(http.Connection.LocalIpAddress) && IsPrivateIpv4(address) &&
+            remote is not null && IsPrivateIpv4(remote);
+        return new CookieOptions { HttpOnly = true, Secure = http.Request.IsHttps || !(loopback || phoneDemo), SameSite = SameSiteMode.Strict,
             Path = "/api/session", IsEssential = true };
     }
+
+    private static bool IsPrivateIpv4(IPAddress address) =>
+        address.GetAddressBytes() is [10, _, _, _] or [172, >= 16 and <= 31, _, _] or [192, 168, _, _];
 }

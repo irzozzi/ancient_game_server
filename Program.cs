@@ -29,8 +29,15 @@ builder.Services.AddDataProtection()
     .SetApplicationName("AncientGameServer");
 
 // NpgsqlDataSource с динамическим JSON
-var dataSourceBuilder = new NpgsqlDataSourceBuilder(
-    builder.Configuration.GetConnectionString("DefaultConnection"));
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+if (builder.Environment.IsEnvironment("PhoneDemo"))
+{
+    var database = new NpgsqlConnectionStringBuilder(connectionString);
+    if (database.Host != "127.0.0.1" || database.Port != 55432 ||
+        database.Database?.StartsWith("ancient_game_test_phone_", StringComparison.Ordinal) != true)
+        throw new InvalidOperationException("PhoneDemo requires a dedicated loopback phone test database");
+}
+var dataSourceBuilder = new NpgsqlDataSourceBuilder(connectionString);
 dataSourceBuilder.EnableDynamicJson();
 var dataSource = dataSourceBuilder.Build();
 TraceStartup("data source configured");

@@ -11,10 +11,10 @@ using Npgsql;
 namespace AncientServer.Controllers;
 
 [ApiController, Route("api/session"), ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public sealed class SessionsController(AncientGameContext db, JwtService jwt, TimeProvider clock) : ControllerBase
+public sealed class SessionsController(AncientGameContext db, JwtService jwt, TimeProvider clock, IHostEnvironment environment) : ControllerBase
 {
     private const int CharacterLimit = 8;
-    private readonly WebSessionStore _web = new(db, clock);
+    private readonly WebSessionStore _web = new(db, clock, environment);
     private string? AccountId => User.FindFirst("accountId")?.Value;
     private DbSet<GameAccount> Accounts => db.Set<GameAccount>();
     private DateTime Now => clock.GetUtcNow().UtcDateTime;

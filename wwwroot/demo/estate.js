@@ -94,7 +94,7 @@ const operationLabel = (operation) =>
 function roomImage(spec, room) {
   const file =
     spec.kind === "storage" && room?.level > 1 ? "168f4" : spec.file || "d7995";
-  return "assets/" + file + ".png";
+  return "assets/" + file + ".webp";
 }
 
 function requirements(definition) {
@@ -208,7 +208,7 @@ export function estate(game, root) {
   }
 
   const landscape = el("div", null, "estate-building");
-  landscape.append(art("assets/cc4fa.png", "estate-art"));
+  landscape.append(art("assets/settlement.webp", "estate-art"));
   root.append(landscape);
   for (const spec of rooms) {
     const room = roomFor(game, spec.kind);
@@ -221,7 +221,7 @@ export function estate(game, root) {
     selected.style.setProperty("--room-y", (266 + spec.y - 307) / 22.4 + "%");
     selected.classList.toggle("furnished", !!room);
     selected.append(art(roomImage(spec, room), "room-picture"));
-    if (!room) selected.append(art("assets/48295.png", "room-cover"));
+    if (!room) selected.append(art("assets/48295.webp", "room-cover"));
     if (!room) {
       const lock = el("span", null, "room-lock");
       lock.append(art("assets/f9675.png"));
