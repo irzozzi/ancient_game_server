@@ -1,5 +1,5 @@
 import { action, el, gameIcon, heading, meter, supplyTiles } from "./ui.js?v=8";
-import { goToRoom, roomNextStep } from "./estate.js?v=8";
+import { goToRoom, roomNextStep } from "./estate.js?v=10";
 
 export async function guide(game, root) {
   const { steps } = await game.request("estate/guide");

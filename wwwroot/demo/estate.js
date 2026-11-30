@@ -73,11 +73,19 @@ const boosterDurations = [
 const roomFor = (game, kind) =>
   game.estate.rooms.find((room) => room.kind === kind);
 const labelFor = (spec) => spec.label || names[spec.kind];
+const roomLevelLabel = (room) =>
+  room ? "Уровень " + room.level : "Свободная комната";
 const workNames = {
   build: "Строительство",
   heal: "Лечение",
   shards: "Производство осколков",
 };
+const claimedLabels = {
+  build: "Постройка принята. Строитель свободен.",
+  heal: "Лечение завершено.",
+  shards: "Осколки получены.",
+};
+const operationViews = new WeakMap();
 const operationLabel = (operation) =>
   workNames[operation.kind] +
   " · " +
@@ -162,9 +170,9 @@ export function estate(game, root) {
     "Капище · ур. " + roomFor(game, "kapishche").level,
   );
   const shortcuts = el("div", null, "estate-shortcuts");
-  const store = action(shortcuts, "Магазин", () => showStore(game));
+  const store = action(shortcuts, "Магазин", () => game.open("market"));
   store.prepend(art("assets/2e37a.png", "button-icon"));
-  const bag = action(shortcuts, "Схрон", () => showInventory(game));
+  const bag = action(shortcuts, "Схрон", () => game.open("stash"));
   bag.prepend(art("assets/635b5.png", "button-icon"));
   head.append(shortcuts);
   const level = roomFor(game, "kapishche").level;
@@ -269,23 +277,26 @@ export function estate(game, root) {
     }
     if (finished && root.isConnected && !updating) {
       updating = true;
-      const spec = game.roomPanel;
-      const reopen = document.querySelector("#drawer").open;
       return game
-        .open("estate", { keepPanel: reopen, keepScroll: true })
-        .then(() => {
-          if (
-            reopen &&
-            document.querySelector("#drawer").open &&
-            game.tab === "estate"
-          ) {
-            if (spec && game.roomPanel === spec) showRoom(game, spec);
-            else if (game.operationPanel) {
-              const operation = game.estate.operations.find(
-                (entry) => entry.id === game.operationPanel,
-              );
-              if (operation) showOperation(game, operation);
-            }
+        .open("estate", { keepPanel: true, keepScroll: true })
+        .then((rendered) => {
+          if (!rendered || game.tab !== "estate") return;
+          const drawer = document.querySelector("#drawer[open]");
+          if (!drawer) return;
+          const level = drawer.querySelector("[data-estate-room]");
+          if (level) {
+            const text = roomLevelLabel(
+              roomFor(game, level.dataset.estateRoom),
+            );
+            if (text !== level.textContent) level.textContent = text;
+          }
+          for (const entry of drawer.querySelectorAll(
+            "[data-estate-operation]",
+          )) {
+            const operation = game.estate.operations.find(
+              (item) => item.id === entry.dataset.estateOperation,
+            );
+            operationViews.get(entry)(operation);
           }
         })
         .finally(() => {
@@ -297,18 +308,32 @@ export function estate(game, root) {
   return tick;
 }
 
-function finishInRoom(game, spec, command, target = "", value = "", message) {
-  return game.command(command, target, value).then(async () => {
-    await game.open("estate", { keepPanel: true, keepScroll: true });
-    if (game.tab === "estate" && document.querySelector("#drawer").open)
-      showRoom(game, spec);
-    if (message) toast(message);
+async function updateEstate(game, send, redraw) {
+  const owner = game.owner;
+  const drawer = document.querySelector("#drawer");
+  const title = drawer.querySelector("#drawer-title");
+  await send();
+  if (game.owner !== owner || game.tab !== "estate") return;
+
+  const rendered = await game.open("estate", {
+    keepPanel: true,
+    keepScroll: true,
   });
+  if (rendered && drawer.open && title?.isConnected) redraw?.();
 }
 
-function showRoom(game, spec) {
-  game.roomPanel = spec;
-  game.operationPanel = null;
+function finishInRoom(game, spec, command, target = "", value = "", message) {
+  return updateEstate(
+    game,
+    () => game.command(command, target, value),
+    () => {
+      showRoom(game, spec, { keepScroll: true });
+      if (message) toast(message);
+    },
+  );
+}
+
+function showRoom(game, spec, { keepScroll = false, claimed } = {}) {
   const room = roomFor(game, spec.kind);
   const level = room?.level || 0;
   const next = game.estateCatalog.content.buildings.find(
@@ -321,34 +346,24 @@ function showRoom(game, spec) {
     (entry) => entry.kind === "build",
   );
   const command = (...args) => finishInRoom(game, spec, ...args);
-  game.showPanel(labelFor(spec), (panel) => {
-    panel.append(art(roomImage(spec, room), "room-feature"));
+  const render = (panel) => {
+    const plaque = el("p", roomLevelLabel(room), "room-plaque");
+    plaque.dataset.estateRoom = spec.kind;
     panel.append(
-      el("p", level ? "Уровень " + level : "Свободная комната", "room-plaque"),
+      art(roomImage(spec, room), "room-feature"),
+      plaque,
       el("p", roomTips[spec.kind], "room-tip"),
     );
+    if (claimed)
+      block(panel, operationLabel(claimed), claimedLabels[claimed.kind]);
     for (const operation of active.filter(
       (entry) =>
         entry.kind !== "shards" || entry.snapshot.shardKind === spec.species,
     )) {
-      const entry = block(
-        panel,
-        operationLabel(operation),
-        operation.status === "ready"
-          ? "Готово"
-          : "До " + new Date(operation.readyAtUtc).toLocaleTimeString("ru-RU"),
+      const entry = block(panel, operationLabel(operation));
+      showOperationControls(game, entry, spec, operation, () =>
+        showRoom(game, spec, { keepScroll: true, claimed: operation }),
       );
-      if (operation.status === "ready")
-        action(
-          entry,
-          "Забрать",
-          () => command("claim", operation.id, "", "Готово"),
-          { className: "gold" },
-        );
-      else
-        action(entry, "Ускорить", () => showBooster(game, operation, spec), {
-          className: "ornate-button",
-        });
     }
     if (next) {
       const missing = requirements(next).filter(
@@ -496,10 +511,11 @@ function showRoom(game, spec) {
         className: "gold",
       });
     if (spec.kind === "storage")
-      action(panel, "Посмотреть запасы", () => showInventory(game), {
+      action(panel, "Посмотреть запасы", () => game.open("stash"), {
         className: "gold",
       });
-  });
+  };
+  game.showPanel(labelFor(spec), render, "", { keepScroll });
 }
 
 function showShardControls(game, panel, room, species, command) {
@@ -624,38 +640,69 @@ function showForgeControls(game, panel, command) {
 }
 
 function showOperation(game, operation) {
-  game.roomPanel = null;
-  game.operationPanel = operation.id;
   const spec = rooms.find(
     (entry) =>
       entry.kind === operation.roomKind &&
       (operation.kind !== "shards" ||
         entry.species === operation.snapshot.shardKind),
   );
-  game.showPanel(
-    operationLabel(operation),
-    (panel) => {
-      if (operation.status === "ready")
-        action(
-          panel,
-          "Забрать",
-          () => finishInRoom(game, spec, "claim", operation.id, "", "Готово"),
-          { className: "gold" },
-        );
-      else
-        action(panel, "Ускорить", () => showBooster(game, operation, spec), {
-          className: "ornate-button",
-        });
-    },
-    operation.status === "ready"
-      ? "Готово"
-      : "До " + new Date(operation.readyAtUtc).toLocaleTimeString("ru-RU"),
-  );
+  game.showPanel(operationLabel(operation), (panel) => {
+    showOperationControls(game, panel, spec, operation);
+  });
+}
+
+function showOperationControls(game, parent, spec, operation, redraw) {
+  const entry = el("div");
+  entry.dataset.estateOperation = operation.id;
+  const status = el("p");
+  status.setAttribute("role", "status");
+  entry.append(status);
+
+  let current;
+  const button = action(entry, "", () => {
+    if (current.status !== "ready") return showBooster(game, current, spec);
+    return updateEstate(
+      game,
+      async () => {
+        try {
+          await game.command("claim", current.id);
+        } catch (error) {
+          if (error.message !== "ALREADY_CLAIMED") throw error;
+        }
+        render({ ...current, status: "claimed" });
+      },
+      redraw,
+    );
+  });
+  function render(next) {
+    const previous = current;
+    current = next ?? { ...previous, status: "claimed" };
+    if (
+      previous?.status === current.status &&
+      previous.readyAtUtc === current.readyAtUtc
+    )
+      return;
+
+    if (current.status === "claimed") {
+      status.textContent = claimedLabels[current.kind];
+      button.hidden = true;
+    } else if (current.status === "ready") {
+      status.textContent = "Готово";
+      button.textContent = "Забрать";
+      button.className = "gold";
+    } else {
+      status.textContent =
+        "До " + new Date(current.readyAtUtc).toLocaleTimeString("ru-RU");
+      button.textContent = "Ускорить";
+      button.className = "ornate-button";
+    }
+  }
+  operationViews.set(entry, render);
+  render(operation);
+  parent.append(entry);
 }
 
 function showBooster(game, operation, spec) {
-  game.roomPanel = null;
-  game.operationPanel = null;
   game.showPanel(
     "Ускорить",
     (panel) => {
@@ -690,14 +737,4 @@ function showBooster(game, operation, spec) {
     },
     operationLabel(operation),
   );
-}
-
-function showStore(game) {
-  game.roomPanel = game.operationPanel = null;
-  return game.open("market");
-}
-
-function showInventory(game) {
-  game.roomPanel = game.operationPanel = null;
-  return game.open("stash");
 }

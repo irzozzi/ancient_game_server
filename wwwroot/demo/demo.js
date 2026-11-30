@@ -1,16 +1,16 @@
 import { $, action, art, block, count, el, heading, toast } from "./ui.js?v=8";
 import { world, worldAtlas } from "./world.js?v=8";
-import { estate } from "./estate.js?v=8";
+import { estate } from "./estate.js?v=10";
 import { heroes } from "./heroes.js?v=8";
 import { battle } from "./battle.js?v=8";
 
 import { sessionScreens } from "./session.js?v=8";
 import { exchange, market, stash } from "./market.js?v=8";
 import { campaign } from "./campaign.js?v=8";
-import { guild } from "./guild.js?v=9";
+import { guild } from "./guild.js?v=10";
 
 import { profile, avatar } from "./profile.js?v=8";
-import { guide } from "./guide.js?v=8";
+import { guide } from "./guide.js?v=10";
 
 const scenes = {
   map: world,
@@ -44,7 +44,6 @@ const app = {
   battleId: null,
   version: 0,
   request,
-  refresh,
   open,
   showPanel,
   closePanel,
@@ -177,7 +176,7 @@ function march(squadId, cityId, kind, targetId) {
   });
 }
 
-async function refresh() {
+async function refresh(version) {
   const owner = app.owner;
   const player = await request("game/player/" + encodeURIComponent(owner));
   const [heroData, squadData, heroCatalog, estateData, estateCatalog] =
@@ -188,7 +187,7 @@ async function refresh() {
       player.cityId ? loadEstate() : null,
       player.cityId && (app.estateCatalog || request("estate/catalog")),
     ]);
-  if (app.owner !== owner || !app.token) return;
+  if (version !== app.version || app.owner !== owner || !app.token) return;
   Object.assign(app, {
     player,
     heroes: heroData.heroes,
@@ -242,12 +241,20 @@ async function open(
   app.tab = tab;
   const scroll = keepScroll ? scene.scrollTop : 0;
   if (!keepPanel) closePanel();
+  const previousTick = app.tick;
   app.tick = null;
   if (changed) {
     scene.dataset.screen = tab;
     scene.replaceChildren(el("span", "Загрузка…", "scene-loading"));
   }
-  if (reload) await refresh();
+  if (reload) {
+    try {
+      await refresh(version);
+    } catch (error) {
+      if (version === app.version && !changed) app.tick = previousTick;
+      throw error;
+    }
+  }
   if (version !== app.version || !app.token) return;
   if (tab === "estate" && !app.player.cityId)
     return open("map", { reload: false });
@@ -258,6 +265,7 @@ async function open(
   scene.replaceChildren(root);
   scene.scrollTop = scroll;
   app.tick = tick ?? null;
+  return true;
 }
 
 function updateNav() {
@@ -280,7 +288,13 @@ function updateNav() {
   }
 }
 
-function showPanel(title, build, description = "") {
+function showPanel(
+  title,
+  build,
+  description = "",
+  { keepScroll = false } = {},
+) {
+  const scroll = keepScroll ? drawer.scrollTop : 0;
   panel.replaceChildren();
   const top = el("header", null, "drawer-header");
   const name = el("h2", title);
@@ -293,7 +307,7 @@ function showPanel(title, build, description = "") {
   if (description) panel.append(el("p", description, "muted"));
   build(panel);
   if (!drawer.open) drawer.showModal();
-  drawer.scrollTop = 0;
+  drawer.scrollTop = scroll;
 }
 
 function closePanel() {
@@ -325,8 +339,6 @@ function leaveCharacter() {
     estateCatalog: null,
     selectedHeroId: null,
     selectedSquadId: null,
-    roomPanel: null,
-    operationPanel: null,
     battleId: null,
     battleFrom: null,
     replayRequested: null,

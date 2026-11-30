@@ -11,7 +11,7 @@ import {
   toast,
 } from "./ui.js?v=8";
 import { cityName } from "./atlas.js?v=8";
-import { goToRoom, roomNextStep } from "./estate.js?v=8";
+import { goToRoom, roomNextStep } from "./estate.js?v=10";
 import { travelView } from "./world.js?v=8";
 
 const roles = { leader: "Лидер", officer: "Офицер", member: "Участник" };
