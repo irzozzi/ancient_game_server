@@ -1,7 +1,7 @@
 namespace AncientServer.Services.Combat;
 
 /// <summary>
-/// Сторона боя (задача C03; ai-memory/COMBAT-SPEC.md §7.4). Отряд игрока передаётся как
+/// Сторона боя (задача C03; COMBAT-SPEC.md §7.4). Отряд игрока передаётся как
 /// <see cref="Attacker"/>, противник лагеря/подземелья — как <see cref="Defender"/>; имена сторон
 /// совпадают с исходами боя, поэтому в журнале и результате они однозначны.
 /// </summary>

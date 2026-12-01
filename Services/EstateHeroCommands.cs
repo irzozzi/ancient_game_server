@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AncientServer.Services;
 
-// CODEX completion: provisional acquisition/star rules; player lock and command receipts
+// provisional acquisition/star rules; player lock and command receipts
 // are supplied by EstateCommands. Never accepts a client-selected owner or free balance.
 internal static partial class EstateCommands
 {

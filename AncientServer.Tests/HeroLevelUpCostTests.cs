@@ -20,7 +20,7 @@ namespace AncientServer.Tests;
 [Trait("Category", "Content")]
 public class HeroLevelUpCostTests
 {
-    /// <summary>SHA-256 книги из ai-memory/sources.json (подтверждён D11).</summary>
+    /// <summary>SHA-256 книги из sources.json (подтверждён D11).</summary>
     private const string ExpectedSha256 = "afa58bdde79a6e2dd3ef589bb2aa145313a1cf1a9c2f9d3d60a66d2991c2b37e";
 
     private const string SheetName = "Рост персонажа и звезд";

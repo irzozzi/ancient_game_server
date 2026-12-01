@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace AncientServer.Migrations
 {
     /// <summary>
-    /// H02: таблица экземпляров героев игрока (ai-memory/HERO-OWNERSHIP.md §4, §5, §9).
+    /// H02: таблица экземпляров героев игрока (HERO-OWNERSHIP.md §4, §5, §9).
     ///
     /// Миграция только добавляет таблицу <c>PlayerHeroes</c> и не меняет существующие таблицы:
     /// данные старых игроков не переписываются и не удаляются. Проверено на изолированном

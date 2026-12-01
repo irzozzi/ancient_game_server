@@ -1,6 +1,7 @@
 # .NET / C# — build artifacts
 bin/
 obj/
+/publish/
 *.user
 *.suo
 *.userprefs
@@ -43,10 +44,6 @@ packages/
 # S12: локальный изолированный кластер PostgreSQL для интеграционных тестов
 .test-pg/
 
-# Excel-файлы с чувствительными данными (если нужно)
-# Раскомментируй, если хочешь игнорировать
-# Data/*.xlsx
-
 # Python tooling cache
 __pycache__/
 *.py[cod]
@@ -73,3 +70,4 @@ appsettings.*.json
 # Database exports belong outside the repository
 *.dump
 *.backup
+*.pgdump

@@ -6,7 +6,7 @@ public sealed record EffectiveHeroStats(HeroStats FullHealth, decimal HealthRati
     public decimal MaxHealth => FullHealth.Health;
 
     /// <summary>
-    /// Допуск к бою — **HP &gt; 10 %** (решение владельца 01.11.2026, ai-memory/COMBAT-SPEC.md §3.3,
+    /// Допуск к бою — **HP &gt; 10 %** (решение владельца 01.11.2026, COMBAT-SPEC.md §3.3,
     /// пример E7). Ровно 10 % — уже не допуск: прежнее условие `>= 0.10m` расходилось с принятой
     /// версией спецификации и исправлено в C03. Порог действует только на вход в бой; пересечение
     /// 10 % внутри боя героя не выводит — выбывает он только при HP = 0.

@@ -1,6 +1,6 @@
 namespace AncientServer.Services;
 
-// CODEX-REVIEW: reject an invalid reward before changing persisted state.
+// reject an invalid reward before changing persisted state.
 internal static class RewardBalance
 {
     public static int Add(int balance, int reward)

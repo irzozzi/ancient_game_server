@@ -177,7 +177,7 @@ public sealed class EstateProvisioningTests : IAsyncLifetime
     [PostgresFact]
     public async Task StartingGrant_PreservesEarnedBalances()
     {
-        // CODEX review regression: provisioning must not erase previously earned currency.
+        // provisioning must not erase previously earned currency.
         await AddPlayerAsync(OwnerId, OwnerUsername, platinum: 777, spirit: 5, donation: 3);
 
         var reply = await ProvisionAsync("test-provision-set");

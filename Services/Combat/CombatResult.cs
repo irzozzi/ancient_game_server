@@ -1,7 +1,7 @@
 namespace AncientServer.Services.Combat;
 
 /// <summary>
-/// Исход боя (задача C03; ai-memory/COMBAT-SPEC.md §7). Состав полей задан спецификацией;
+/// Исход боя (задача C03; COMBAT-SPEC.md §7). Состав полей задан спецификацией;
 /// имена DTO для API — зона C05/C06.
 /// </summary>
 public enum CombatOutcome

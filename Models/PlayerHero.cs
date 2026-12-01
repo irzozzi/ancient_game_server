@@ -7,7 +7,7 @@ namespace AncientServer.Models
     /// <summary>
     /// H02: экземпляр героя, принадлежащий игроку.
     ///
-    /// Правила — ai-memory/HERO-OWNERSHIP.md (задача H01): шаблон героя (контент
+    /// Правила — HERO-OWNERSHIP.md (задача H01): шаблон героя (контент
     /// <c>heroes.hero.&lt;slug&gt;</c>) и экземпляр игрока — разные сущности (§2, R-1).
     /// Экземпляр отвечает на вопросы «чей он» и «насколько развит», а не «что это за герой»:
     /// имя, класс, редкость, вид и сезон остаются в шаблоне и здесь не копируются (§4, I-3).
@@ -15,7 +15,7 @@ namespace AncientServer.Models
     /// из класса, редкости, уровня и звёзд (§2, R-2; D07).
     ///
     /// Связь с версией шаблона: <see cref="TemplateId"/> — стабильный ID контента
-    /// (ai-memory/CONTENT-SCHEMA.md §4), <see cref="TemplateVersion"/> — версия набора
+    /// (CONTENT-SCHEMA.md §4), <see cref="TemplateVersion"/> — версия набора
     /// <c>heroes</c>, из которого взят шаблон (§5.2: целое ≥ 1). Обновление набора
     /// не переписывает выданные экземпляры автоматически (§4, I-2).
     ///
@@ -40,7 +40,7 @@ namespace AncientServer.Models
     /// </summary>
     public class PlayerHero
     {
-        /// <summary>Длина <see cref="TemplateId"/> по ai-memory/CONTENT-SCHEMA.md §4.1 (≤ 80).</summary>
+        /// <summary>Длина <see cref="TemplateId"/> по CONTENT-SCHEMA.md §4.1 (≤ 80).</summary>
         public const int TemplateIdMaxLength = 80;
 
         /// <summary>Минимальная версия набора контента (CONTENT-SCHEMA.md §5.2: целое ≥ 1).</summary>

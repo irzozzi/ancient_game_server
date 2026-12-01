@@ -5,7 +5,7 @@ namespace AncientServer.Tests;
 
 /// <summary>
 /// D09: разбор таблицы силы мобов без книги и без БД (`ParseRows`). Ожидаемые значения —
-/// ai-memory/MOB-STATS-SPEC.md §10 (примеры M-EX1…M-EX7) и правила §11.
+/// MOB-STATS-SPEC.md §10 (примеры M-EX1…M-EX7) и правила §11.
 /// </summary>
 [Trait("Category", "Content")]
 public class MobStatsParserTests

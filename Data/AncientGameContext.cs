@@ -78,7 +78,7 @@ namespace AncientServer.Data
                 e.HasOne<Battle>().WithMany().HasForeignKey(x => x.BattleId).OnDelete(DeleteBehavior.Cascade);
                 e.HasOne<Player>().WithMany().HasForeignKey(x => x.OwnerId).OnDelete(DeleteBehavior.Cascade);
             });
-            // CODEX world: durable journeys, one active operation per shared squad.
+            // durable journeys, one active operation per shared squad.
             modelBuilder.Entity<March>(e =>
             {
                 e.HasKey(x => x.Id);
@@ -97,7 +97,7 @@ namespace AncientServer.Data
                     t.HasCheckConstraint("CK_Marches_State", "(\"Active\" AND \"Status\" IN ('outbound','arrived','gathering','battling','returning') AND \"ReturnedAtUtc\" IS NULL) OR (NOT \"Active\" AND \"Status\" = 'returned' AND \"ReturnedAtUtc\" IS NOT NULL)");
                 });
             });
-            // CODEX E: player row locks serialize every estate command across processes.
+            // player row locks serialize every estate command across processes.
             modelBuilder.Entity<EstateOperation>(e =>
             {
                 e.HasKey(x => x.Id);
@@ -341,7 +341,7 @@ namespace AncientServer.Data
                     .OnDelete(DeleteBehavior.Cascade);
             });
 
-            // H02: экземпляры героев игрока (ai-memory/HERO-OWNERSHIP.md §4, §5, §9).
+            // H02: экземпляры героев игрока (HERO-OWNERSHIP.md §4, §5, §9).
             //
             // Шаблон героя здесь не дублируется: имя, класс и редкость живут в контенте
             // `heroes.hero.<slug>`, экземпляр хранит только TemplateId и версию набора

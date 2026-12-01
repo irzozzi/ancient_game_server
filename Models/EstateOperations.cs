@@ -1,6 +1,6 @@
 namespace AncientServer.Models;
 
-// CODEX E: durable snapshots. Never recompute a running operation from patched content.
+// durable snapshots. Never recompute a running operation from patched content.
 public sealed class EstateOperation
 {
     public string Id { get; set; } = Guid.NewGuid().ToString("N");

@@ -255,7 +255,7 @@ namespace AncientServer.Controllers
             if (string.IsNullOrEmpty(playerId))
                 return Unauthorized(new { error = "Токен не содержит playerId" });
 
-            // CODEX E: serialize settlement before the one-time estate grant.
+            // serialize settlement before the one-time estate grant.
             await using var spawnTx = await _context.Database.BeginTransactionAsync();
             await GatheringLock.LockCityAsync(_context, request.CityId);
             await GatheringLock.LockPlayerAsync(_context, playerId);
@@ -477,7 +477,7 @@ namespace AncientServer.Controllers
         [HttpGet("cities/{cityId}")]
         public async Task<IActionResult> GetCity(int cityId)
         {
-            // CODEX-REVIEW: респавн меняет тот же JSONB, что и AttackMob.
+            // респавн меняет тот же JSONB, что и AttackMob.
             // Блокируем город ДО чтения, чтобы не затереть параллельный удар.
             await using var transaction = await _context.Database.BeginTransactionAsync();
             await GatheringLock.LockCityAsync(_context, cityId);

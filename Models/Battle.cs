@@ -1,6 +1,6 @@
 namespace AncientServer.Models;
 
-// CODEX C05/C06: durable state; never send PlannedResultJson/Seed to a running battle's client.
+// durable state; never send PlannedResultJson/Seed to a running battle's client.
 public sealed class Battle
 {
     public string Id { get; set; } = Guid.NewGuid().ToString("N");

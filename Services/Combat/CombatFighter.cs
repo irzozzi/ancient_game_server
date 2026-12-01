@@ -1,7 +1,7 @@
 namespace AncientServer.Services.Combat;
 
 /// <summary>
-/// Боец в бою (задача C03; ai-memory/COMBAT-SPEC.md §3.1, §3.3): неизменяемая часть состояния —
+/// Боец в бою (задача C03; COMBAT-SPEC.md §3.1, §3.3): неизменяемая часть состояния —
 /// сторона, позиция слота, идентификатор и снимок характеристик на начало боя. Текущее HP во время
 /// боя меняется не здесь, а в состоянии симулятора, поэтому один и тот же экземпляр можно
 /// использовать в повторных прогонах с другим seed без «залипания» результата (§8.1).
@@ -81,8 +81,6 @@ public sealed class CombatFighter
         HeroStats fullHealth,
         decimal currentHp)
     {
-        ArgumentNullException.ThrowIfNull(fullHealth);
-
         var effective = HeroHealth.Apply(fullHealth, currentHp);
         if (!effective.CanFight)
             throw new ArgumentOutOfRangeException(

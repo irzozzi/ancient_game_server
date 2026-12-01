@@ -42,7 +42,7 @@ namespace AncientServer.Services
     /// Характеристики героя на одном уровне и с одним числом звёзд. Содержит только числа:
     /// ни сущностей, ни контекста БД, поэтому значение можно посчитать и сравнить без базы.
     ///
-    /// Единицы — по ai-memory/HERO-STATS-SPEC.md §8: `CritChance`, `CritDamage`, `Dodge` — доли
+    /// Единицы — по HERO-STATS-SPEC.md §8: `CritChance`, `CritDamage`, `Dodge` — доли
     /// от 1 (0.068 = 6.8%), остальные поля — баллы характеристики (`Attack`, `Health`,
     /// `Armor`, `MagicResist`), атаки в минуту (`AttackSpeed`), HP/энергия за секунду
     /// (`HealthRegen`, `EnergyRegen`), энергия за удар и за полученный урон
@@ -74,7 +74,7 @@ namespace AncientServer.Services
     ///
     /// Источник чисел — `характеристики new  — 01.07.26.xlsx`
     /// (sha256 286a5b5130e336446451da20de28e2b57a5ffa5e2e67edc876e7e1113f8c3dcc, листы
-    /// `Воитель (new)`, `Охотник (new)`, `Чародей (new)` и `Целитель (new)`), формулы и единицы — ai-memory/HERO-STATS-SPEC.md
+    /// `Воитель (new)`, `Охотник (new)`, `Чародей (new)` и `Целитель (new)`), формулы и единицы — HERO-STATS-SPEC.md
     /// §5–§9, §11–§12:
     /// <list type="bullet">
     /// <item>`ATK(L,s) = ATK(1) × коэф. редкости × 1.032^(L−1) × (1 + 0.1(s−1))`, то же для HP

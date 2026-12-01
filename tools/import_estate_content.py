@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CODEX E: deterministic, read-only XLSX import; no external dependencies.
+"""deterministic, read-only XLSX import; no external dependencies.
 
 Usage: python3 tools/import_estate_content.py --buffs <book> --economy <book> --output <json>
 Unlabelled currencies are explicitly provisional, not inferred from adjacent columns.

@@ -13,7 +13,7 @@ namespace AncientServer.Tests;
 [Trait("Category", "Content")]
 public class CitySheetParserFileTests
 {
-    // SHA-256 книги из ai-memory/sources.json, подтверждён в D03 (CITY-IMPORT-MAP.md §1).
+    // SHA-256 книги из sources.json, подтверждён в D03 (CITY-IMPORT-MAP.md §1).
     private const string ExpectedSha256 = "0e06e7634a5d867e5281e8d472f6ee10400922258b7c21df519a3bd56b758b16";
 
     [CityXlsxFact]

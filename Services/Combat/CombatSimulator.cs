@@ -1,7 +1,7 @@
 namespace AncientServer.Services.Combat;
 
 /// <summary>
-/// Симулятор боя одного отряда (задача C03; ai-memory/COMBAT-SPEC.md §4, §5, §7, §8).
+/// Симулятор боя одного отряда (задача C03; COMBAT-SPEC.md §4, §5, §7, §8).
 /// Что делает этот модуль и что — нет:
 /// <list type="bullet">
 /// <item>входит: расписание ударов `t_k = k × 60/ASPD` с первым ударом `t = 0`, такты с

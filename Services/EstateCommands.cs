@@ -12,7 +12,7 @@ internal sealed record EstateReply(string Code, object? Data = null, bool Replay
 internal sealed record EstateOperationSnapshot(string Version, string ProvisionalVersion, int Platinum,
     int Spirit, int Amount, int Level, decimal SpeedBonus, decimal MissingHealthPercent = 0, decimal ProductionBonus = 0, int ShardTier = 1, string ShardKind = "ordinary", int DonationSpent = 0);
 
-// CODEX E: each entry point owns a short transaction. Lock order: Player -> Guild.
+// each entry point owns a short transaction. Lock order: Player -> Guild.
 internal static partial class EstateCommands
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);

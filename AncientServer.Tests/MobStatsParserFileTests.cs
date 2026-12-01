@@ -13,7 +13,7 @@ namespace AncientServer.Tests;
 [Trait("Category", "Content")]
 public class MobStatsParserFileTests
 {
-    // SHA-256 книги из ai-memory/sources.json.
+    // SHA-256 книги из sources.json.
     private const string ExpectedSha256 = "5c3ebc93b3b7e956b67be8982983c17c530dffc1c04db60d013f74a7519328a6";
 
     private const string FourContinents = "Матория/Гранивент/Термалия/Лумания";

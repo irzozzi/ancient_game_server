@@ -5,10 +5,12 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Npgsql;
+using System.Net;
 using System.Text;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.HttpOverrides;
 
 void TraceStartup(string stage)
 {
@@ -21,7 +23,8 @@ if (Environment.GetEnvironmentVariable("ANCIENT_EF_DESIGN_TIME") == "1") return;
 var builder = WebApplication.CreateBuilder(args);
 TraceStartup("configuration loaded");
 // DataProtection — хранит ключи в папке, чтобы они не терялись при перезапуске
-var keysPath = Path.Combine(builder.Environment.ContentRootPath, "DataProtectionKeys");
+var keysPath = Path.GetFullPath(builder.Configuration["DataProtection:KeysPath"] ?? "DataProtectionKeys",
+    builder.Environment.ContentRootPath);
 Directory.CreateDirectory(keysPath);
 
 builder.Services.AddDataProtection()
@@ -101,12 +104,27 @@ var adminPlayerIds = (builder.Configuration.GetSection("AdminPlayerIds").Get<str
 builder.Services.AddAuthorization(options => options.AddPolicy("GameAdmin", policy =>
     policy.RequireAuthenticatedUser().RequireAssertion(context => adminPlayerIds.Contains(context.User.FindFirst("playerId")?.Value ?? ""))));
 builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 1024 * 1024);
+var trustLoopbackProxy = builder.Configuration.GetValue<bool>("ReverseProxy:TrustLoopback");
+if (trustLoopbackProxy)
+{
+    builder.Services.Configure<ForwardedHeadersOptions>(options =>
+    {
+        options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+        options.ForwardLimit = 1;
+        options.KnownIPNetworks.Clear();
+        options.KnownProxies.Clear();
+        options.KnownProxies.Add(IPAddress.Loopback);
+        options.KnownProxies.Add(IPAddress.IPv6Loopback);
+    });
+}
+var authRequestsPerMinute = builder.Configuration.GetValue("RateLimits:AuthRequestsPerMinute", 20);
+ArgumentOutOfRangeException.ThrowIfNegativeOrZero(authRequestsPerMinute);
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     options.AddPolicy("auth", context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown", _ => new FixedWindowRateLimiterOptions
-        { PermitLimit = 20, Window = TimeSpan.FromMinutes(1), QueueLimit = 0, AutoReplenishment = true }));
+        { PermitLimit = authRequestsPerMinute, Window = TimeSpan.FromMinutes(1), QueueLimit = 0, AutoReplenishment = true }));
 });
 builder.Services.AddControllers();
 builder.Services.AddHostedService<WorldTickWorker>();
@@ -144,6 +162,8 @@ builder.Services.AddSwaggerGen(c =>
 TraceStartup("services registered");
 var app = builder.Build();
 TraceStartup("host built");
+
+if (trustLoopbackProxy) app.UseForwardedHeaders();
 
 app.UseExceptionHandler(handler => handler.Run(async context =>
 {

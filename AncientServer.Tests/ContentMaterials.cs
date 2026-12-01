@@ -3,7 +3,7 @@ using AncientServer.Data;
 
 namespace AncientServer.Tests;
 
-// Portable source fingerprints: no dependency on private ai-memory or absolute home paths.
+// Portable source fingerprints: workbook paths are supplied externally.
 public static class ContentMaterials
 {
     public static IReadOnlyDictionary<string, string> ReadSourceHashes()

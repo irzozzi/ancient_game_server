@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AncientServer.Tests;
 
-// CODEX-REVIEW: GetCity must share the city lock used by attacks.
+// GetCity must share the city lock used by attacks.
 [Collection(PostgresFixture.CollectionName)]
 public sealed class CityRespawnConcurrencyTests : IAsyncLifetime
 {

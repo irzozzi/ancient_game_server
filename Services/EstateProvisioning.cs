@@ -42,7 +42,7 @@ namespace AncientServer.Services
     /// Состав набора — <see cref="EstateStartState.NewPlayer"/>, решение владельца
     /// E-OWNER-DECISIONS-20261106 («Поместье и комнаты B1–B5»), а не ячейка книги.
     ///
-    /// CODEX E review: выдача разрешена после заселения; заработанные балансы сохраняются.
+    /// выдача разрешена после заселения; заработанные балансы сохраняются.
     /// Автоматический вызов подключён к новому заселению; массовой выдачи старым аккаунтам нет.
     /// Восстановление после сбоя доступно отдельным повторяемым запросом. Повтор с другим `commandId` после
     /// выдачи блокируется уникальным поместьем, с тем же `commandId` — replay квитанции.
@@ -159,7 +159,7 @@ namespace AncientServer.Services
             var squad = existingSquad ?? new Squad { PlayerId = owner };
 
             // Повторная выдача запрещена поместьем и квитанцией.
-            // CODEX E review: preserve earned balances; never reset an existing wallet.
+            // preserve earned balances; never reset an existing wallet.
             player.Platinum = checked(player.Platinum + start.Platinum);
             player.SpiritEnergy = checked(player.SpiritEnergy + start.SpiritEnergy);
             player.DonationCoins = checked(player.DonationCoins + start.DonationCoins);

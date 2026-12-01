@@ -4,10 +4,10 @@
 
 ## Запуск
 
-1. Установите .NET 8 и PostgreSQL. Создайте отдельную демонстрационную базу.
+1. Установите .NET 10 SDK и PostgreSQL. Создайте отдельную демонстрационную базу.
 2. Настройте переменные окружения `ConnectionStrings__DefaultConnection`, `Jwt__Key`, `Jwt__Issuer` и `Jwt__Audience` по `appsettings.Example.json`. Для тестового кластера используется порт 55432. Ключ JWT должен содержать не меньше 32 байт.
-3. Выполните `dotnet build` и примените миграции к демонстрационной базе. Для интеграционных тестов используйте отдельную базу с меткой из сценария `scripts/test-db.sh`.
-4. Запустите сервер из корня репозитория командой `ASPNETCORE_ENVIRONMENT=Demo ASPNETCORE_URLS=http://127.0.0.1:5088 dotnet run --no-build`. Проверьте `/health` и откройте демо. Режим `Demo` разрешает тестовое получение наборов для loopback-подключений.
+3. Соберите сервер и примените миграции к демонстрационной базе по [инструкции миграций](DEPLOY-VPS.md#сборка-и-миграции). Для интеграционных тестов используйте отдельную базу с меткой из сценария `scripts/test-db.sh`.
+4. Запустите сервер из корня репозитория командой `ASPNETCORE_ENVIRONMENT=Demo ASPNETCORE_URLS=http://127.0.0.1:5088 dotnet run --project AncientServer.csproj -c Release --no-build --no-launch-profile`. Проверьте `/health` и откройте демо. Режим `Demo` разрешает тестовое получение наборов для loopback-подключений.
 
 ## Тестирование на iPhone через Google Chrome
 

@@ -56,7 +56,7 @@ namespace AncientServer.Services
     }
 
     /// <summary>
-    /// H02: владение и доступ к экземплярам героев игрока (ai-memory/HERO-OWNERSHIP.md §4, §5, §9).
+    /// H02: владение и доступ к экземплярам героев игрока (HERO-OWNERSHIP.md §4, §5, §9).
     ///
     /// Правила, которые реализует этот класс:
     /// <list type="bullet">

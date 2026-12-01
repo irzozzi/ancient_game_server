@@ -1,7 +1,7 @@
 namespace AncientServer.Services.Combat;
 
 /// <summary>
-/// Выбор цели обычной атаки (задача C03; ai-memory/COMBAT-SPEC.md §5.1–§5.3).
+/// Выбор цели обычной атаки (задача C03; COMBAT-SPEC.md §5.1–§5.3).
 /// Порядок приоритетов — решение владельца 01.11.2026:
 /// <list type="number">
 /// <item>сначала живой (`HP &gt; 0`) противник <b>переднего ряда</b> с наименьшим <b>текущим HP</b>;</item>
